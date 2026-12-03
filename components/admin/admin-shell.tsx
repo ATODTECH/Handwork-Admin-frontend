@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import {
+  BanknoteArrowUp,
   BellRing,
   BookOpenCheck,
   ChartColumn,
@@ -33,6 +34,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { useAdvanceCounts } from "@/hooks/admin/use-advances"
 import { useAdminSignOut } from "@/hooks/admin/use-admin-auth"
 import { useAdminNotifications } from "@/hooks/admin/use-notifications"
 import { useStaffMe } from "@/hooks/admin/use-staff"
@@ -40,13 +42,14 @@ import { useAdminSupportCounts } from "@/hooks/admin/use-support"
 import { useAdminReportCounts } from "@/hooks/admin/use-reports"
 import { ROUTES } from "@/lib/routes"
 
-const adminNav = (openReports: number, waiting: number, supportOpen: number): DashboardNavGroup[] => [
+const adminNav = (openReports: number, waiting: number, supportOpen: number, advancesToRelease: number): DashboardNavGroup[] => [
   {
     label: "Manage",
     items: [
       { title: "Dashboard", href: ROUTES.dashboard, icon: LayoutDashboard },
       { title: "Artisans", href: ROUTES.artisans, icon: UserRoundCheck },
       { title: "Payouts", href: ROUTES.payouts, icon: Wallet },
+      { title: "Advances", href: ROUTES.advances, icon: BanknoteArrowUp, badge: advancesToRelease, badgeLabel: "Ready to release" },
       { title: "User management", href: ROUTES.users, icon: Users },
       { title: "Requests and offers", href: ROUTES.requests, icon: ClipboardList },
       { title: "Bookings", href: ROUTES.bookings, icon: BookOpenCheck },
@@ -119,8 +122,9 @@ const AdminShell = ({ children }: { children: React.ReactNode }) => {
   const { data: reportCounts } = useAdminReportCounts()
   const { data: notifications } = useAdminNotifications()
   const { data: supportCounts } = useAdminSupportCounts()
+  const { data: advanceCounts } = useAdvanceCounts()
   return (
-    <DashboardShell nav={adminNav(reportCounts?.open ?? 0, notifications?.needs_action ?? 0, supportCounts?.open ?? 0)} headerActions={<AdminMenu />} onSignOut={signOut} showSupport={false}>
+    <DashboardShell nav={adminNav(reportCounts?.open ?? 0, notifications?.needs_action ?? 0, supportCounts?.open ?? 0, advanceCounts?.awaiting ?? 0)} headerActions={<AdminMenu />} onSignOut={signOut} showSupport={false}>
       {children}
     </DashboardShell>
   )

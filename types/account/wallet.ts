@@ -1,9 +1,9 @@
 /** A withdrawal's progress (`Withdrawal.status` on the API) */
 export type WithdrawalStatus = "PENDING" | "PROCESSING" | "PAID" | "FAILED" | "REJECTED"
 
-/** One line of the artisan's earnings history: money in from a job, or out to their bank */
+/** One line of the artisan's earnings history: money in from a job or an advance, or out to their bank */
 export interface WalletActivity {
-  kind: "earning" | "withdrawal"
+  kind: "earning" | "advance" | "withdrawal"
   id: string
   /** Naira, as a decimal string */
   amount: string

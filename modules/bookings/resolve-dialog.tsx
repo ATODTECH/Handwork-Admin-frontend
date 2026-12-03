@@ -6,6 +6,8 @@ import ChoiceCardGroup, { type ChoiceOption } from "@/components/form/choice-car
 import SubmitButton from "@/components/form/submit-button"
 import TextareaField from "@/components/form/textarea-field"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useResolveBooking } from "@/hooks/admin/use-bookings"
 import { artisanEarnings } from "@/lib/bookings"
@@ -21,26 +23,35 @@ interface ResolveDialogProps {
   onOpenChange: (open: boolean) => void
 }
 
-/** Settles a problem a customer reported: refund them in full, or pay the artisan. Both sides get the note. */
+/** Settles a problem a customer reported: refund them (less any advance, unless it's taken back), or pay the artisan. Both sides get the note. */
 const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
   const [outcome, setOutcome] = useState<ResolveBooking["outcome"]>("refund")
   const [note, setNote] = useState("")
+  const [recoverAdvance, setRecoverAdvance] = useState(false)
   const [touched, setTouched] = useState(false)
   const { mutate, isPending } = useResolveBooking()
   const error = note.trim().length < MIN_NOTE ? `Explain the decision (at least ${MIN_NOTE} characters).` : undefined
   const amount = booking ? bookingAmount(booking) : 0
+  // Advances already paid to the artisan aren't refunded unless staff take them back from the artisan's wallet
+  const paid = booking?.advance ? Number(booking.advance.paid) : amount
+  const advanced = Number(booking?.advance?.released ?? 0)
+  const refund = advanced && !recoverAdvance ? paid - advanced : paid
 
   const options: ChoiceOption<ResolveBooking["outcome"]>[] = [
     {
       value: "refund",
       label: "Refund the customer",
-      description: `Paystack returns ${formatNairaAmount(amount)} to ${booking?.client.name ?? "them"}. The artisan gets nothing.`,
+      description: advanced
+        ? `Paystack returns ${formatNairaAmount(refund)} to ${booking?.client.name ?? "them"}. The artisan already had ${formatNairaAmount(advanced)} as an advance and gets nothing more.`
+        : `Paystack returns ${formatNairaAmount(paid)} to ${booking?.client.name ?? "them"}. The artisan gets nothing.`,
       icon: Undo2,
     },
     {
       value: "release",
       label: "Pay the artisan",
-      description: `${booking?.artisan?.name ?? "The artisan"} gets ${formatNairaAmount(artisanEarnings(amount))} after our fee.`,
+      description: advanced
+        ? `${booking?.artisan?.name ?? "The artisan"} gets the rest of their ${formatNairaAmount(artisanEarnings(amount))}: ${formatNairaAmount(Math.max(artisanEarnings(amount) - advanced, 0))}, after the ${formatNairaAmount(advanced)} advance.`
+        : `${booking?.artisan?.name ?? "The artisan"} gets ${formatNairaAmount(artisanEarnings(amount))} after our fee.`,
       icon: BadgeCheck,
     },
   ]
@@ -49,6 +60,7 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
     if (open) return
     setOutcome("refund")
     setNote("")
+    setRecoverAdvance(false)
     setTouched(false)
     onOpenChange(false)
   }
@@ -57,7 +69,7 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
     event.preventDefault()
     setTouched(true)
     if (error || !booking) return
-    mutate({ id: booking.id, outcome, note: note.trim() }, { onSuccess: () => close(false) })
+    mutate({ id: booking.id, outcome, note: note.trim(), recoverAdvance: outcome === "refund" && recoverAdvance }, { onSuccess: () => close(false) })
   }
 
   return (
@@ -76,6 +88,18 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
           )}
 
           <ChoiceCardGroup name="outcome" legend="Decision" options={options} value={outcome} onValueChange={setOutcome} disabled={isPending} />
+
+          {outcome === "refund" && advanced > 0 && (
+            <Field orientation="horizontal">
+              <Checkbox id="recover-advance" checked={recoverAdvance} disabled={isPending} onCheckedChange={(value) => setRecoverAdvance(value === true)} />
+              <FieldContent>
+                <FieldLabel htmlFor="recover-advance" className="font-normal">
+                  Take the {formatNairaAmount(advanced)} advance back from the artisan and refund it too
+                </FieldLabel>
+                <FieldDescription>Only works if it&apos;s still in their wallet balance.</FieldDescription>
+              </FieldContent>
+            </Field>
+          )}
 
           <TextareaField
             name="resolution-note"

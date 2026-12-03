@@ -1,6 +1,7 @@
 "use client"
 
 import BookingStatusBadge from "@/components/account/bookings/booking-status-badge"
+import AdvanceStatusBadge from "@/components/shared/advance-status-badge"
 import { DetailSheet } from "@/components/shared/detail-sheet"
 import { DetailRow, DetailSection } from "@/components/shared/details-part"
 import { Button } from "@/components/ui/button"
@@ -56,6 +57,26 @@ const BookingSheet = ({ booking, onOpenChange, onResolve }: BookingSheetProps) =
           {booking.agreed_amount && <DetailRow label="Artisan receives">{formatNairaAmount(artisanEarnings(bookingAmount(booking)))}</DetailRow>}
           <DetailRow label="Paystack reference">{booking.payment_reference || null}</DetailRow>
         </DetailSection>
+
+        {booking.advance && booking.advance.requests.length > 0 && (
+          <DetailSection title="Advances">
+            <DetailRow label="Released to the artisan">{formatNairaAmount(booking.advance.released)}</DetailRow>
+            <DetailRow label="Limit (half of what was paid)">{formatNairaAmount(booking.advance.cap)}</DetailRow>
+            <ul className="flex flex-col gap-2 pt-2">
+              {booking.advance.requests.map((request) => (
+                <li key={request.id} className="flex flex-col gap-1.5 rounded-xl border border-hw-grey-200 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-sm font-semibold text-hw-grey-900 tabular-nums">{formatNairaAmount(request.amount)}</span>
+                    <AdvanceStatusBadge status={request.status} viewer="staff" />
+                  </div>
+                  <p className="text-[13px] leading-relaxed whitespace-pre-line text-hw-grey-700">{request.reason}</p>
+                  {request.note && <p className="text-xs text-hw-grey-500">{request.note}</p>}
+                  <p className="text-xs text-hw-grey-500">Asked {formatActivityDate(request.created_at)}</p>
+                </li>
+              ))}
+            </ul>
+          </DetailSection>
+        )}
 
         <DetailSection title="When and where">
           <DetailRow label="Job date">{formatSchedule(booking.scheduled_date, booking.scheduled_time)}</DetailRow>

@@ -11,6 +11,7 @@ import { artisanEarnings, bookingMeta, bookingPrice, bookingTitle, customerPays,
 import { formatActivityDate, formatNairaAmount, formatSchedule } from "@/lib/format"
 import { bookingChatKey, messagesRoute } from "@/lib/routes"
 import type { Booking } from "@/types/account/dashboard"
+import AdvanceSection from "./advance-section"
 import BookingActions from "./booking-actions"
 import BookingProgress from "./booking-progress"
 import BookingStatusBadge, { type BookingViewer } from "./booking-status-badge"
@@ -68,6 +69,8 @@ const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSh
               <DetailRow label="You receive">{formatNairaAmount(artisanEarnings(bookingPrice(booking)))}</DetailRow>
             )}
           </DetailSection>
+
+          <AdvanceSection booking={booking} viewer={viewer} />
 
           <DetailSection title="When and where">
             <DetailRow label="Date">{formatSchedule(booking.scheduled_date, booking.scheduled_time)}</DetailRow>
