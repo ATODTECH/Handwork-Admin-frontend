@@ -20,7 +20,7 @@ import { useSaveRequest } from "@/hooks/account/use-requests"
 import { formLevelError, toFormErrors } from "@/lib/form-errors"
 import { toApiError } from "@/lib/http/errors"
 import { NIGERIAN_STATES } from "@/lib/locations"
-import { CATEGORY_DETAILS, FULFILMENT_OPTIONS, REQUEST_MEDIA, URGENCY_OPTIONS } from "@/lib/requests"
+import { CATEGORY_DETAILS, FULFILMENT_OPTIONS, REQUEST_MEDIA, UNLISTED, URGENCY_OPTIONS } from "@/lib/requests"
 import { requestSchema, type RequestFormValues } from "@/schema/validation-request"
 import type { JobRequest, RequestPayload } from "@/types/account/requests"
 
@@ -30,6 +30,7 @@ const DESCRIPTION_MAX = 5000
 const API_FIELDS: Record<string, Exclude<keyof RequestFormValues, "details">> = {
   category: "categoryId",
   services: "serviceIds",
+  custom_service: "customService",
   title: "title",
   description: "description",
   fulfilment: "fulfilment",
@@ -47,8 +48,10 @@ const STATE_OPTIONS = NIGERIAN_STATES.map((state) => ({ value: state, label: sta
 const amount = (value: string) => (value.trim() ? value.replace(/,/g, "") : null)
 
 const initialValues = (request?: JobRequest): RequestFormValues => ({
-  categoryId: request?.category ?? null,
-  serviceIds: request?.services ?? [],
+  // A typed service with no category was "Not listed"; with one, it was "Something else" in that category
+  categoryId: request?.category ?? (request?.custom_service ? UNLISTED : null),
+  serviceIds: [...(request?.services ?? []), ...(request?.custom_service && request.category ? [UNLISTED] : [])],
+  customService: request?.custom_service ?? "",
   title: request?.title ?? "",
   description: request?.description ?? "",
   details: request?.details ?? {},
@@ -75,10 +78,13 @@ const toPayload = (values: RequestFormValues, provider?: QuoteProvider): Request
   const remote = values.fulfilment === "REMOTE"
   // Only details that were filled in
   const details = Object.fromEntries(Object.entries(values.details).filter(([, value]) => value.trim()))
+  const notListed = values.categoryId === UNLISTED
+  const typed = notListed || values.serviceIds.includes(UNLISTED)
   return {
     title: values.title.trim(),
-    category: values.categoryId,
-    services: values.serviceIds,
+    category: notListed ? null : values.categoryId,
+    services: notListed ? [] : values.serviceIds.filter((id) => id !== UNLISTED),
+    custom_service: typed ? values.customService.trim() : "",
     description: values.description.trim(),
     details,
     fulfilment: values.fulfilment,
@@ -158,7 +164,17 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
 
   const { values, setFieldValue } = formik
   const category = categories.find(({ id }) => id === values.categoryId)
-  const serviceOptions = (category?.service ?? []).map(({ id, name }) => ({ value: id, label: name }))
+  const notListed = values.categoryId === UNLISTED
+  // A quote goes to one provider, so it can only be for what they offer
+  const categoryOptions = [
+    ...categories.map(({ id, name }) => ({ value: id, label: name })),
+    ...(provider ? [] : [{ value: UNLISTED, label: "Not listed / Other" }]),
+  ]
+  const serviceOptions = [
+    ...(category?.service ?? []).map(({ id, name }) => ({ value: id, label: name })),
+    ...(category && !provider ? [{ value: UNLISTED, label: "Something else" }] : []),
+  ]
+  const typesService = notListed || values.serviceIds.includes(UNLISTED)
   const detailFields = category ? CATEGORY_DETAILS[category.name] ?? [] : []
   const submitting = formik.isSubmitting
   const formError = formLevelError(save.error, API_FIELDS)
@@ -177,7 +193,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
             ? `Only ${provider.firstName}'s services are listed. Only ${provider.firstName} will see this request.`
             : isPrivate
               ? "This request was sent to one artisan only."
-              : "Pick the closest service. Artisans who offer it will see your request."
+              : "Pick the closest service. Artisans who offer it will see your request. Can't find it? Choose \"Something else\" or \"Not listed\" and tell us what you need."
         }
       >
         <FieldGroup className="gap-6">
@@ -186,7 +202,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
               {...fieldState(formik, "categoryId")}
               label="Category"
               placeholder={loadingCategories ? "Loading…" : "Choose a category"}
-              options={categories.map(({ id, name }) => ({ value: id, label: name }))}
+              options={categoryOptions}
               value={values.categoryId}
               onValueChange={(id) => {
                 void setFieldValue("categoryId", id)
@@ -202,7 +218,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
               {...fieldState(formik, "serviceIds")}
               multiple
               label="Service"
-              placeholder={category ? "Pick a service" : "Choose a category first"}
+              placeholder={notListed ? "Type it below" : category ? "Pick a service" : "Choose a category first"}
               disabled={!category || submitting}
               options={serviceOptions}
               value={values.serviceIds}
@@ -210,6 +226,20 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
               onTouch={touch(formik, "serviceIds")}
             />
           </div>
+
+          {typesService && (
+            <FormField
+              {...textFieldProps(formik, "customService")}
+              label="What service do you need?"
+              placeholder="e.g. Pool cleaning"
+              maxLength={80}
+              description={
+                notListed
+                  ? "Any approved artisan can see your request and send an offer. Describe the job well below."
+                  : `Artisans who work in ${category?.name ?? "this category"} will see your request.`
+              }
+            />
+          )}
 
           <FormField
             {...textFieldProps(formik, "title")}

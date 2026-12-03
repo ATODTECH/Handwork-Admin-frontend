@@ -15,10 +15,12 @@ import { isApiError } from "@/lib/http/errors"
 import { NIGERIAN_STATES } from "@/lib/locations"
 import RequestCard from "./request-card"
 
-type Scope = "mine" | "all" | "saved"
+type Scope = "mine" | "other" | "all" | "saved"
 
 const SCOPES = [
   { value: "mine", label: "For your services" },
+  // Requests for services we don't list yet, which any provider who can do them may take
+  { value: "other", label: "Other requests" },
   { value: "all", label: "All requests" },
   { value: "saved", label: "Saved" },
 ] as const
@@ -38,6 +40,7 @@ const FindWork = () => {
 
   const feed = useRequestFeed({
     all: scope === "all",
+    other: scope === "other",
     saved: scope === "saved",
     category: category === ANY ? undefined : Number(category),
     state: state === ANY ? undefined : state,
@@ -112,7 +115,9 @@ const FindWork = () => {
                       ? "Try another search, category or state."
                       : scope === "mine"
                         ? "We'll let you know when a customer posts a request for a service you offer. You can also look at all requests."
-                        : "Check back soon."
+                        : scope === "other"
+                          ? "Customers post here when the service they need isn't on our list. Check back soon."
+                          : "Check back soon."
                 }
               />
             }

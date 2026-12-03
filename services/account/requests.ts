@@ -81,11 +81,12 @@ export const requestsService = {
 
 /** The provider side: finding requests and sending offers */
 export const providerRequestsService = {
-  feed: ({ all, saved, category, state, search }: RequestFeedFilters, signal?: AbortSignal) =>
+  feed: ({ all, other, saved, category, state, search }: RequestFeedFilters, signal?: AbortSignal) =>
     accountHttp.get<ProviderRequest[]>("/api/requests/feed", {
       signal,
       params: {
         ...(all && { all: "true" }),
+        ...(other && { other: "true" }),
         ...(saved && { saved: "true" }),
         ...(category && { category }),
         ...(state && { state }),

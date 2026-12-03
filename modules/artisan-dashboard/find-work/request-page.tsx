@@ -10,6 +10,7 @@ import ReportButton from "@/components/account/reports/report-dialog"
 import ChatPanel from "@/components/account/requests/chat-panel"
 import { DetailsGrid, MediaGallery, WhereAndWhen } from "@/components/account/requests/request-facts"
 import SectionCard from "@/components/account/section-card"
+import RequestServiceBadges from "@/components/shared/request-service-badges"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -222,12 +223,11 @@ const RequestView = ({ request }: { request: ProviderRequest }) => {
 
       <SectionCard title="What they need">
         <div className="flex flex-col gap-5">
-          <div className="flex flex-wrap gap-1.5">
-            {request.category && <Badge variant="outline">{request.category.name}</Badge>}
-            {request.services.map(({ id, name }) => (
-              <Badge key={id} variant="secondary">{name}</Badge>
-            ))}
-          </div>
+          <RequestServiceBadges
+            category={request.category?.name ?? (request.custom_service ? null : undefined)}
+            services={request.services.map(({ name }) => name)}
+            customService={request.custom_service}
+          />
           <p className="text-sm leading-relaxed whitespace-pre-line text-hw-grey-700">{request.description}</p>
           <DetailsGrid details={request.details} />
         </div>

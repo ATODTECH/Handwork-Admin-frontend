@@ -39,6 +39,7 @@ export const queryKeys = {
     requests: (status: string) => [...queryKeys.admin.requestsRoot(), status] as const,
     requestCounts: () => [...queryKeys.admin.requestsRoot(), "counts"] as const,
     request: (id: number) => [...queryKeys.admin.requestsRoot(), "detail", id] as const,
+    unlistedServices: () => [...queryKeys.admin.requestsRoot(), "unlisted-services"] as const,
   },
   site: {
     all: ["site"] as const,
@@ -95,6 +96,7 @@ export const mutationKeys = {
     deleteService: ["admin", "services", "delete"] as const,
     resolveReport: ["admin", "reports", "resolve"] as const,
     closeRequest: ["admin", "requests", "close"] as const,
+    assignService: ["admin", "requests", "assign-service"] as const,
     withdrawOffer: ["admin", "offers", "withdraw"] as const,
     updateMe: ["admin", "me", "update"] as const,
     changePassword: ["admin", "me", "password"] as const,

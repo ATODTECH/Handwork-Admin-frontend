@@ -146,23 +146,30 @@ export const sortBySchedule = (bookings: Booking[]) => [...bookings].sort((a, b)
 export const sortByRecent = (bookings: Booking[]) =>
   [...bookings].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
 
+/** An advance request the customer still has to confirm or decline */
+export const advanceAwaitingCustomer = (booking: Booking) => booking.advance?.requests.some(({ status }) => status === "PENDING") ?? false
+
+/** Which group a booking sits in for the customer: an advance waiting on them makes an active job need their action */
+export const customerGroup = (booking: Booking): BookingGroup =>
+  advanceAwaitingCustomer(booking) ? "action" : bookingMeta(booking.status).group
+
 /** The booking that most needs the customer's attention: anything waiting on them first, then the soonest open job */
 export const nextBooking = (bookings: Booking[]) => {
-  const open = bookings.filter(({ status }) => ["active", "action"].includes(bookingMeta(status).group))
-  const due = open.filter(({ status }) => bookingMeta(status).action)
+  const open = bookings.filter((booking) => ["active", "action"].includes(customerGroup(booking)))
+  const due = open.filter((booking) => customerGroup(booking) === "action")
   const pool = due.length ? due : open
   return [...pool].sort((a, b) => scheduleTime(a) - scheduleTime(b))[0]
 }
 
 export const summarizeBookings = (bookings: Booking[]) => ({
-  active: bookings.filter(({ status }) => bookingMeta(status).group === "active").length,
-  needsAction: bookings.filter(({ status }) => bookingMeta(status).group === "action").length,
+  active: bookings.filter((booking) => customerGroup(booking) === "active").length,
+  needsAction: bookings.filter((booking) => customerGroup(booking) === "action").length,
   completed: bookings.filter(({ status }) => bookingMeta(status).group === "done").length,
   totalSpent: bookings.reduce((sum, booking) => sum + bookingAmountPaid(booking), 0),
 })
 
 export const filterByGroup = (bookings: Booking[], group: BookingGroup | "all") =>
-  group === "all" ? bookings : bookings.filter(({ status }) => bookingMeta(status).group === group)
+  group === "all" ? bookings : bookings.filter((booking) => customerGroup(booking) === group)
 
 /** The same statuses in staff's words, for the admin console */
 const STAFF_LABELS: Record<BookingStatus, string> = {

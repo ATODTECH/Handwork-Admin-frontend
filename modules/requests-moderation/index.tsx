@@ -12,6 +12,7 @@ import { useAdminRequestCounts, useAdminRequests } from "@/hooks/admin/use-reque
 import type { RequestFilter, RequestForStaff } from "@/types/admin/requests"
 import { requestColumns } from "./columns"
 import RequestSheet from "./request-sheet"
+import UnlistedServices from "./unlisted-services"
 
 const PAGE_SIZE = 10
 
@@ -20,6 +21,7 @@ const TABS: { value: RequestFilter, label: string }[] = [
   { value: "booked", label: "Offer accepted" },
   { value: "closed", label: "Closed" },
   { value: "draft", label: "Drafts" },
+  { value: "unlisted", label: "Not listed" },
 ]
 
 const EMPTY: Record<RequestFilter, string> = {
@@ -27,11 +29,12 @@ const EMPTY: Record<RequestFilter, string> = {
   booked: "No requests have an accepted offer yet.",
   closed: "No closed requests.",
   draft: "No unpublished drafts.",
+  unlisted: "No open requests for services we don't list.",
 }
 
 const matches = (request: RequestForStaff, terms: string[]) => {
   const haystack = [request.reference, request.title, request.customer.name, request.customer.email, request.city, request.state,
-    ...request.services].join(" ").toLowerCase()
+    ...request.services, request.custom_service].join(" ").toLowerCase()
   return terms.every((term) => haystack.includes(term))
 }
 
@@ -92,6 +95,11 @@ const RequestsModerationIndex = () => {
           />
         </div>
       </div>
+
+      {status === "unlisted" && <UnlistedServices onSearch={(name) => {
+        setQuery(name)
+        setPage(1)
+      }} />}
 
       <DataTable
         label="Requests"

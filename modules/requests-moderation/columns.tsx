@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
 import { formatLocation } from "@/lib/locations"
-import { budgetLabel, STAGE_META } from "@/lib/requests"
+import { budgetLabel, requestServiceLabel, STAGE_META } from "@/lib/requests"
 import { SEMANTIC_TONES } from "@/lib/tones"
 import type { RequestStage } from "@/types/account/requests"
 import type { RequestForStaff } from "@/types/admin/requests"
@@ -40,6 +40,10 @@ export const ReportsBadge = ({ count }: { count: number }) =>
     </Badge>
   ) : null
 
+/** What a request is for: its services, the service the customer typed (marked), or its category */
+export const serviceLabel = ({ services, custom_service, category }: Pick<RequestForStaff, "services" | "custom_service" | "category">) =>
+  requestServiceLabel(services, custom_service ? `${custom_service} (not listed)` : "") || category || "No service"
+
 export const requestColumns = ({ onView }: { onView: (request: RequestForStaff) => void }) =>
   column.columns([
     column.display({
@@ -52,7 +56,7 @@ export const requestColumns = ({ onView }: { onView: (request: RequestForStaff) 
             <span className="truncate">{original.title}</span>
           </span>
           <span className="truncate text-xs text-hw-grey-500">
-            {original.reference} · {original.services.join(", ") || original.category || "No service"}
+            {original.reference} · {serviceLabel(original)}
           </span>
         </div>
       ),

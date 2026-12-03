@@ -1,5 +1,6 @@
 import * as Yup from "yup"
 import { NIGERIAN_STATES } from "@/lib/locations"
+import { UNLISTED } from "@/lib/requests"
 import type { Fulfilment, Urgency } from "@/types/account/requests"
 import { todayIso } from "./validation-booking"
 
@@ -15,7 +16,20 @@ const needsLocation = (fulfilment: Fulfilment) => fulfilment !== "REMOTE"
 // Lengths follow the API: title 5–120, description 20–5,000, address 400
 export const requestSchema = Yup.object({
   categoryId: Yup.number().nullable().required("Choose a category"),
-  serviceIds: Yup.array(Yup.number().required()).min(1, "Pick at least one service").required(),
+  serviceIds: Yup.array(Yup.number().required()).when("categoryId", {
+    // "Not listed" has no services to pick; the service is typed instead
+    is: UNLISTED,
+    then: (schema) => schema.required(),
+    otherwise: (schema) => schema.min(1, "Pick at least one service").required(),
+  }),
+  customService: Yup.string()
+    .trim()
+    .max(80, "Keep it under 80 characters")
+    .when(["categoryId", "serviceIds"], {
+      is: (categoryId: number | null, serviceIds: number[]) => categoryId === UNLISTED || serviceIds?.includes(UNLISTED),
+      then: (schema) => schema.required("Tell us the service you need").min(3, "Name the service in a few words"),
+      otherwise: (schema) => schema.optional(),
+    }),
   title: Yup.string()
     .trim()
     .required("Give your request a title")
@@ -65,8 +79,12 @@ export const requestSchema = Yup.object({
 })
 
 export interface RequestFormValues {
+  /** UNLISTED when the category isn't listed */
   categoryId: number | null
+  /** May hold UNLISTED ("Something else") */
   serviceIds: number[]
+  /** The service typed when it isn't listed */
+  customService: string
   title: string
   description: string
   details: Record<string, string>

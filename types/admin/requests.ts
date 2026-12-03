@@ -2,7 +2,7 @@ import type { Fulfilment, OfferStatus, RequestAttachment, RequestDetails, Reques
 import type { ReportPerson } from "./reports"
 
 /** `?status=` on `GET /api/admin/requests` */
-export type RequestFilter = "open" | "booked" | "closed" | "draft"
+export type RequestFilter = "open" | "booked" | "closed" | "draft" | "unlisted"
 
 export type RequestCounts = Record<RequestFilter | "all", number>
 
@@ -12,7 +12,10 @@ export interface RequestForStaff {
   reference: string
   title: string
   category: string | null
+  category_id: number | null
   services: string[]
+  /** A service we don't list, typed by the customer. Staff move it onto a real one with `assign-service`. */
+  custom_service: string
   customer: ReportPerson
   fulfilment: Fulfilment
   state: string
@@ -69,6 +72,33 @@ export interface RequestDetailForStaff extends RequestForStaff {
   address: string
   attachments: RequestAttachment[]
   offers: OfferForStaff[]
+}
+
+/** From `GET /api/admin/requests/unlisted`: what customers typed, grouped by name and category, most asked for first */
+export interface UnlistedService {
+  name: string
+  category_id: number | null
+  /** Null when the customer chose "Not listed" */
+  category: string | null
+  count: number
+  latest: string
+}
+
+/** Move a request for an unlisted service onto an existing service or a new one */
+export interface AssignServicePayload {
+  id: number
+  service?: number
+  new_service?: string
+  description?: string
+  category?: number | null
+  /** Also move every open or draft request that typed the same name */
+  same_name: boolean
+}
+
+export interface AssignServiceResult {
+  moved: number
+  service: { id: number, name: string }
+  request: RequestDetailForStaff
 }
 
 export interface StaffAction {

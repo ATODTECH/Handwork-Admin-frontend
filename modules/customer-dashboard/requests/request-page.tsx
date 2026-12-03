@@ -8,6 +8,7 @@ import { DetailsGrid, MediaGallery, WhereAndWhen } from "@/components/account/re
 import QueryContent from "@/components/account/query-content"
 import SectionCard from "@/components/account/section-card"
 import ReasonDialog from "@/components/shared/reason-dialog"
+import RequestServiceBadges from "@/components/shared/request-service-badges"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -138,14 +139,11 @@ const RequestDetails = ({ request }: { request: JobRequest }) => {
 
       <SectionCard title="What you need">
         <div className="flex flex-col gap-5">
-          {(category || services.length > 0) && (
-            <div className="flex flex-wrap gap-1.5">
-              {category && <Badge variant="outline">{category.name}</Badge>}
-              {services.map((service) => (
-                <Badge key={service} variant="secondary">{service}</Badge>
-              ))}
-            </div>
-          )}
+          <RequestServiceBadges
+            category={category?.name ?? (request.custom_service ? null : undefined)}
+            services={services}
+            customService={request.custom_service}
+          />
           <p className="text-sm leading-relaxed whitespace-pre-line text-hw-grey-700">{request.description}</p>
           <DetailsGrid details={request.details} />
         </div>

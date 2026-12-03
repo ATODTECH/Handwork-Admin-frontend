@@ -47,6 +47,8 @@ export interface JobRequest {
   title: string
   category: number | null
   services: number[]
+  /** A service we don't list, typed by the customer ("Pool cleaning"). With no category it's "Not listed". */
+  custom_service: string
   description: string
   details: RequestDetails
   fulfilment: Fulfilment
@@ -81,6 +83,7 @@ export interface RequestPayload {
   title: string
   category: number | null
   services: number[]
+  custom_service: string
   description: string
   details: RequestDetails
   fulfilment: Fulfilment
@@ -213,6 +216,8 @@ export interface ProviderRequest {
   title: string
   category: { id: number, name: string } | null
   services: { id: number, name: string }[]
+  /** A service we don't list, typed by the customer */
+  custom_service: string
   description: string
   details: RequestDetails
   fulfilment: Fulfilment
@@ -240,6 +245,8 @@ export interface ProviderRequest {
 export interface RequestFeedFilters {
   /** Every open request, not only those for services the provider offers */
   all?: boolean
+  /** Only requests for services we don't list yet ("Something else" or "Not listed") */
+  other?: boolean
   saved?: boolean
   category?: number
   state?: string
