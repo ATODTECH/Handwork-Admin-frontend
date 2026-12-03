@@ -25,6 +25,7 @@ export const TopBar = () => {
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [hasScrolled, setHasScrolled] = useState(false)
   const [activeDialog, setActiveDialog] = useState<string|null>(null)
   const [current, setCurrent] = useState<string>("")
   const profile = useAccountProfile()
@@ -44,9 +45,12 @@ export const TopBar = () => {
     const handleScroll = () => {
       // Compares scroll position to the full viewport height
       setIsScrolled(window.scrollY >= window.innerHeight)
+      // blur + shadow kick in as soon as the page leaves the top
+      setHasScrolled(window.scrollY > 0)
     }
 
-    window.addEventListener("scroll", handleScroll)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
@@ -57,7 +61,7 @@ export const TopBar = () => {
 
   return (
     <>
-      <header id="topbar" className={`fixed top-0 backdrop-blur-[6px] w-screen max-w-[1920px] py-3 px-4 sm:px-16 xl:px-28 z-20 shadow-md ${isScrolled ? "bg-secondary-blue" : isSolid ? "bg-primary-white" : ""}`}>
+      <header id="topbar" className={`fixed top-0 inset-x-0 mx-auto max-w-[1920px] py-3 px-4 sm:px-16 xl:px-28 z-20 transition-[box-shadow,backdrop-filter] duration-300 ${hasScrolled ? "backdrop-blur-[6px] shadow-md" : isSolid ? "shadow-md" : ""} ${isScrolled ? "bg-secondary-blue" : isSolid ? "bg-primary-white" : ""}`}>
         <nav className="flex flex-row w-full items-center justify-between">
           <Link href="/" className="outline-0">
             <Image src={siteLogo} draggable={false} priority className="h-10 w-auto" alt="Logo" />
