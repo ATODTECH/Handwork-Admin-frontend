@@ -129,3 +129,13 @@ export const budgetLabel = (
 /** A request chat with every message read: what marking it read leaves in the cache */
 export const markAllRead = (thread: RequestThread | undefined) =>
   thread && { ...thread, messages: thread.messages.map((message) => ({ ...message, is_read: true })) }
+
+/**
+ * In the request form, "Not listed" in the Category list and "Something else" in the Service list. Either one
+ * asks the customer to type the service they need; the API stores it as `custom_service`.
+ */
+export const UNLISTED = -1
+
+/** What a request is for: its services' names, or the service the customer typed */
+export const requestServiceLabel = (services: string[], customService: string) =>
+  [...services, ...(customService ? [customService] : [])].join(", ")

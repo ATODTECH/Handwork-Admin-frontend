@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { Bookmark, CalendarDays, Film, ImageIcon, Lock, MapPin, Send, Zap } from "lucide-react"
 import { cn } from "cn"
+import RequestServiceBadges from "@/components/shared/request-service-badges"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { useSaveRequest } from "@/hooks/account/use-provider-requests"
@@ -43,11 +44,7 @@ const RequestCard = ({ request }: { request: ProviderRequest }) => {
           >
             {request.title}
           </Link>
-          <div className="flex flex-wrap gap-1.5">
-            {request.services.map(({ id, name }) => (
-              <Badge key={id} variant="secondary">{name}</Badge>
-            ))}
-          </div>
+          <RequestServiceBadges services={request.services.map(({ name }) => name)} customService={request.custom_service} />
         </div>
         <Button
           variant="ghost"

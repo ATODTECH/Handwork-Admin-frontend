@@ -5,7 +5,9 @@ import {
   adminRequestCountsQuery,
   adminRequestQuery,
   adminRequestsQuery,
+  assignServiceMutation,
   closeRequestMutation,
+  unlistedServicesQuery,
   withdrawOfferMutation,
 } from "@/services/admin/requests"
 import type { RequestFilter } from "@/types/admin/requests"
@@ -13,6 +15,8 @@ import type { RequestFilter } from "@/types/admin/requests"
 export const useAdminRequests = (status: RequestFilter) => useQuery(adminRequestsQuery(status))
 
 export const useAdminRequestCounts = () => useQuery(adminRequestCountsQuery())
+
+export const useUnlistedServices = () => useQuery(unlistedServicesQuery())
 
 export const useAdminRequest = (id: number | null) => useQuery({ ...adminRequestQuery(id ?? 0), enabled: id !== null })
 
@@ -33,6 +37,20 @@ export const useCloseRequest = () => {
     onSuccess: async ({ reference }) => {
       await refresh()
       toast.success(`${reference} closed. We've told the customer and any artisans who offered.`)
+    },
+  })
+}
+
+/** The dialog shows its own errors. A new service shows on the Services page too. */
+export const useAssignService = () => {
+  const refresh = useRefreshModeration()
+  const queryClient = useQueryClient()
+  return useMutation({
+    ...assignServiceMutation(),
+    meta: { silentError: true },
+    onSuccess: async ({ moved, service }) => {
+      await Promise.all([refresh(), queryClient.invalidateQueries({ queryKey: queryKeys.admin.services() })])
+      toast.success(`${moved === 1 ? "Request" : `${moved} requests`} moved to ${service.name}. Artisans who offer it can now find ${moved === 1 ? "it" : "them"}.`)
     },
   })
 }

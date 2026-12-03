@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Ban, Undo2 } from "lucide-react"
+import { ArrowRightLeft, Ban, Undo2 } from "lucide-react"
 import { DetailsGrid, MediaGallery, WhereAndWhen } from "@/components/account/requests/request-facts"
 import { DetailSheet } from "@/components/shared/detail-sheet"
 import { DetailRow, DetailSection } from "@/components/shared/details-part"
@@ -16,7 +16,8 @@ import { completionLabel, includedLabel, NOT_STATED, OFFER_STATUS, validUntilLab
 import { ROUTES } from "@/lib/routes"
 import { SEMANTIC_TONES } from "@/lib/tones"
 import type { OfferForStaff, RequestDetailForStaff } from "@/types/admin/requests"
-import { ReportsBadge, StaffStageBadge } from "./columns"
+import AssignServiceDialog from "./assign-service-dialog"
+import { ReportsBadge, StaffStageBadge, serviceLabel } from "./columns"
 
 const QUICK_REASONS = [
   "Asking to pay outside Handwork Expert",
@@ -79,6 +80,7 @@ const OfferRow = ({ offer, onWithdraw }: { offer: OfferForStaff, onWithdraw: () 
 const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
   const [closing, setClosing] = useState(false)
   const [withdrawing, setWithdrawing] = useState<OfferForStaff | null>(null)
+  const [assigning, setAssigning] = useState(false)
   const close = useCloseRequest()
   const withdraw = useWithdrawOffer()
   const closable = request.status === "DRAFT" || request.status === "OPEN"
@@ -91,7 +93,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
           <div className="flex min-w-0 flex-col gap-1">
             <span className="text-lg font-semibold text-hw-grey-900">{request.title}</span>
             <span className="text-xs text-hw-grey-500">
-              {request.reference} · {request.services.join(", ") || request.category}
+              {request.reference} · {serviceLabel(request)}
               {request.visibility === "PRIVATE" && " · private"}
             </span>
           </div>
@@ -99,6 +101,23 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
         </div>
         <ReportsBadge count={request.open_reports} />
       </div>
+
+      {request.custom_service && (
+        <DetailSection title="Service not on our list">
+          <div className="flex flex-col gap-3">
+            <Text>
+              The customer typed &ldquo;{request.custom_service}&rdquo;
+              {request.category ? ` under ${request.category}, so artisans in that category can see it.` : " and chose “Not listed”, so every approved artisan can see it under Other requests."}
+            </Text>
+            {closable && (
+              <Button variant="outline" className="w-fit" onClick={() => setAssigning(true)}>
+                <ArrowRightLeft data-icon="inline-start" />
+                Move to a listed service
+              </Button>
+            )}
+          </div>
+        </DetailSection>
+      )}
 
       {request.close_reason && (
         <DetailSection title="Why it was closed">
@@ -159,6 +178,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
         )}
       </div>
 
+      {request.custom_service && <AssignServiceDialog request={request} open={assigning} onOpenChange={setAssigning} />}
       <ReasonDialog
         open={closing}
         onOpenChange={setClosing}
