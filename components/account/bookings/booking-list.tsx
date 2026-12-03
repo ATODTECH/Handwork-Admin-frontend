@@ -8,6 +8,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, 
 import { bookingPrice, bookingTitle, priceAboveBudget } from "@/lib/bookings"
 import { formatNairaAmount, formatSchedule, initials } from "@/lib/format"
 import type { Booking } from "@/types/account/dashboard"
+import { AdvanceNotice } from "./advance-section"
 import BookingStatusBadge, { type BookingViewer } from "./booking-status-badge"
 import JobActions from "./job-actions"
 import BookingActions from "./booking-actions"
@@ -57,6 +58,7 @@ const BookingRow = ({ booking, viewer = "customer", onOpen }: BookingViewProps &
         <BookingFacts booking={booking} viewer={viewer} />
       </ItemDescription>
       {booking.description && <p className="line-clamp-1 text-xs text-hw-grey-700">{booking.description}</p>}
+      <AdvanceNotice booking={booking} viewer={viewer} />
     </ItemContent>
     <ItemActions className="w-full flex-wrap justify-between gap-3 sm:w-auto sm:flex-col sm:items-end sm:justify-center">
       <div className="flex items-center gap-3">

@@ -1,3 +1,4 @@
+import type { AdvanceRequest } from "@/types/account/advances"
 import type { BookingStatus } from "@/types/account/dashboard"
 
 /** `?status=` on `GET /api/admin/bookings` (`BOOKING_FILTERS` in the API) */
@@ -39,6 +40,8 @@ export interface BookingForStaff {
   resolved_at: string | null
   resolved_by: string | null
   resolution_note: string
+  /** Advances on a job paid in full up front (null for others) */
+  advance: { paid: string, cap: string, released: string, requests: AdvanceRequest[] } | null
 }
 
 /** Settling a reported problem: pay the artisan, or refund the customer */
@@ -46,4 +49,6 @@ export interface ResolveBooking {
   id: number
   outcome: "release" | "refund"
   note: string
+  /** On a refund: take advances already released back from the artisan's wallet and refund them too */
+  recoverAdvance?: boolean
 }

@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import type { LucideIcon } from "lucide-react"
-import { BadgeCheck, BellRing, CheckCheck, ChevronRight, CircleAlert, Flag, Headset, UserRoundCheck, Wallet, WalletCards } from "lucide-react"
+import { BadgeCheck, BanknoteArrowUp, BellRing, CheckCheck, ChevronRight, CircleAlert, Flag, Headset, UserRoundCheck, Wallet, WalletCards } from "lucide-react"
 import { cn } from "cn"
 import EmptyState from "@/components/account/empty-state"
 import { ListSkeleton } from "@/components/account/query-content"
@@ -23,6 +23,7 @@ const KINDS: Record<StaffNotificationKind, { icon: LucideIcon, tone: SemanticTon
   PROBLEM_REPORTED: { icon: CircleAlert, tone: "danger", label: "Problems to settle" },
   PROBLEM_SETTLED: { icon: BadgeCheck, tone: "success", label: "Problems settled" },
   WITHDRAWAL_REQUESTED: { icon: Wallet, tone: "warning", label: "Payouts to approve" },
+  ADVANCE_REQUESTED: { icon: BanknoteArrowUp, tone: "warning", label: "Advances to release" },
   PAYOUT_FAILED: { icon: WalletCards, tone: "danger", label: "Failed payouts" },
   REPORT: { icon: Flag, tone: "brand", label: "Reports to review" },
   SUPPORT: { icon: Headset, tone: "info", label: "Support requests" },
@@ -32,6 +33,7 @@ const PAGES: Record<StaffNotificationPage, string> = {
   artisans: ROUTES.artisans,
   bookings: ROUTES.bookings,
   payouts: ROUTES.payouts,
+  advances: ROUTES.advances,
   "reported-content": ROUTES.reportedContent,
   support: ROUTES.support,
 }

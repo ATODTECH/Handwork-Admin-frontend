@@ -1,3 +1,5 @@
+import type { BookingAdvance } from "@/types/account/advances"
+
 /**
  * Booking lifecycle, as stored by the API (`BookArtisan.status`). The customer can cancel before paying
  * (Cancelled) and report a problem once paid (Disputed); staff settle it as Released or Refunded.
@@ -60,6 +62,8 @@ export interface Booking {
   referral_discount?: string
   /** The customer's review of this job, once they've left one (fetch it by id for the text) */
   review?: { id: number, star: number } | null
+  /** Advances on a paid job (part of the payment released early), for its customer and artisan */
+  advance?: BookingAdvance | null
   created_at: string
   updated_at: string
 }

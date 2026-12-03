@@ -12,8 +12,8 @@ export const adminBookingsService = {
   /** The booking's chat between customer and artisan, read-only */
   messages: (id: number, signal?: AbortSignal) => http.get<ChatMessage[]>(`/api/admin/bookings/${id}/messages`, { signal }),
   /** Settles a reported problem: pays the artisan, or refunds the customer through Paystack */
-  resolve: ({ id, outcome, note }: ResolveBooking) =>
-    http.post<BookingForStaff>(`/api/admin/bookings/${id}/resolve`, { outcome, note }),
+  resolve: ({ id, outcome, note, recoverAdvance = false }: ResolveBooking) =>
+    http.post<BookingForStaff>(`/api/admin/bookings/${id}/resolve`, { outcome, note, recover_advance: recoverAdvance }),
 }
 
 export const adminBookingsQuery = (status: BookingFilter) =>
