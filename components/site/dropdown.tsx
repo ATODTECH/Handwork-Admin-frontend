@@ -32,8 +32,9 @@ export const DropdownRegister = ({
   onclick:(val: string, mode: string)=> void,
 }) => {
   return (
-    <DropdownMenu>
-      { button ?? 
+    // non-modal: a modal menu locks page scroll and drops the scrollbar, which shifts the fixed header
+    <DropdownMenu modal={false}>
+      { button ??
         <DropdownMenuTrigger
           render={<button className={cn("h-8 w-auto py-2 px-2.5", classNameBtn)} />}
         >
