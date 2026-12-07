@@ -232,6 +232,8 @@ export interface ProviderRequest {
   urgency: Urgency
   /** Sent to this provider only */
   private: boolean
+  /** False when the request is for a service they don't offer: the API refuses their offer. Missing on older API builds */
+  can_offer?: boolean
   customer: { first_name: string, member_since: string }
   attachments: RequestAttachment[]
   stage: RequestStage

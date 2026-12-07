@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect } from "react"
 import PageHeader from "@/components/account/page-header"
 import QueryContent from "@/components/account/query-content"
 import SectionCard from "@/components/account/section-card"
@@ -21,6 +22,13 @@ const SettingsSkeleton = () => (
 /** The signed-in customer's or artisan's own account */
 const AccountSettings = () => {
   const { data: details, isPending, isError, refetch, role } = useAccountDetails()
+  const loaded = Boolean(details)
+
+  // Links like /settings#services arrive before the page has loaded, so the browser can't jump there itself
+  useEffect(() => {
+    if (!loaded || !window.location.hash) return
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "smooth" })
+  }, [loaded])
 
   return (
     <>
@@ -36,7 +44,7 @@ const AccountSettings = () => {
               <DetailsForm details={details} isArtisan={role === "ARTISAN"} />
             </SectionCard>
             {role === "ARTISAN" && details.skill && (
-              <SectionCard title="Your services" description="What customers see on your profile: services, prices, work days and photos.">
+              <SectionCard id="services" title="Your services" description="What customers see on your profile: services, prices, work days and photos.">
                 <WorkSection skill={details.skill} />
               </SectionCard>
             )}

@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, Bookmark, ClipboardX, Lock, Pencil, ShieldCheck, Undo2, Zap } from "lucide-react"
+import { ArrowLeft, Bookmark, ClipboardX, Lock, Pencil, Plus, ShieldCheck, Undo2, Zap } from "lucide-react"
 import { cn } from "cn"
 import EmptyState from "@/components/account/empty-state"
 import QueryContent from "@/components/account/query-content"
@@ -102,6 +102,24 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
         ) : (
           <p className="text-sm text-hw-grey-500">This request isn&apos;t taking offers any more.</p>
         )}
+      </SectionCard>
+    )
+  }
+  if (!offer && request.can_offer === false) {
+    const service = request.services.map(({ name }) => name).join(", ") || request.category?.name || "this service"
+    return (
+      <SectionCard title="You can't send an offer on this request">
+        <div className="flex flex-col items-start gap-4">
+          <p className="text-sm text-hw-grey-700">
+            {request.customer.first_name} asked for <span className="font-medium text-hw-grey-900">{service}</span>, which isn&apos;t one of
+            your services. Add it to your services to send an offer. Only add services you actually do: customers see them on
+            your profile.
+          </p>
+          <Button render={<Link href={ACCOUNT_ROUTES.artisanServices} />} nativeButton={false}>
+            <Plus data-icon="inline-start" />
+            Add to your services
+          </Button>
+        </div>
       </SectionCard>
     )
   }
