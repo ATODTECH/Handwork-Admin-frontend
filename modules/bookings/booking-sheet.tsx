@@ -1,6 +1,7 @@
 "use client"
 
 import BookingStatusBadge from "@/components/account/bookings/booking-status-badge"
+import AdvanceAcknowledgement from "@/components/shared/advance-acknowledgement"
 import AdvanceStatusBadge from "@/components/shared/advance-status-badge"
 import { DetailSheet } from "@/components/shared/detail-sheet"
 import { DetailRow, DetailSection } from "@/components/shared/details-part"
@@ -72,6 +73,7 @@ const BookingSheet = ({ booking, onOpenChange, onResolve }: BookingSheetProps) =
                   <p className="text-[13px] leading-relaxed whitespace-pre-line text-hw-grey-700">{request.reason}</p>
                   {request.note && <p className="text-xs text-hw-grey-500">{request.note}</p>}
                   <p className="text-xs text-hw-grey-500">Asked {formatActivityDate(request.created_at)}</p>
+                  <AdvanceAcknowledgement text={request.acknowledgement} at={request.customer_acknowledged_at} />
                 </li>
               ))}
             </ul>

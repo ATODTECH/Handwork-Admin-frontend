@@ -1,6 +1,7 @@
 "use client"
 
 import SubmitButton from "@/components/form/submit-button"
+import AdvanceAcknowledgement from "@/components/shared/advance-acknowledgement"
 import { DetailRow } from "@/components/shared/details-part"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -40,6 +41,7 @@ const ReleaseDialog = ({ advance, onOpenChange }: ReleaseDialogProps) => {
               <DetailRow label="Advanced before">{formatNairaAmount(advance.job.released)}</DetailRow>
               <DetailRow label="Limit left (half of what was paid)">{formatNairaAmount(advance.job.available)}</DetailRow>
             </div>
+            <AdvanceAcknowledgement text={advance.customer_acknowledgement} at={advance.customer_acknowledged_at} />
           </>
         )}
         <DialogFooter>

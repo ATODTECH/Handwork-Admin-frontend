@@ -16,6 +16,12 @@ export interface AdvanceRequest {
   note: string
   created_at: string
   customer_responded_at: string | null
+  /**
+   * What the customer ticks before confirming (while PENDING), or what they agreed to once they did. Written by the
+   * API and stored word for word, so show it exactly as it is
+   */
+  acknowledgement: string
+  customer_acknowledged_at: string | null
   released_at: string | null
   /** Released straight to the artisan's bank (otherwise it's in their wallet balance) */
   sent_to_bank: boolean

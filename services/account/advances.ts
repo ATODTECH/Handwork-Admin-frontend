@@ -6,7 +6,8 @@ export const advancesService = {
   request: ({ bookingId, amount, reason }: { bookingId: number, amount: number, reason: string }) =>
     accountHttp.post<AdvanceRequest>("/api/advances", { booking: bookingId, amount: String(amount), reason }),
   cancel: (id: number) => accountHttp.post<AdvanceRequest>(`/api/advances/${id}/cancel`),
-  approve: (id: number) => accountHttp.post<AdvanceRequest>(`/api/advances/${id}/approve`),
+  /** `acknowledged`: the customer ticked that they've checked what it's for (the API refuses it otherwise) */
+  approve: (id: number) => accountHttp.post<AdvanceRequest>(`/api/advances/${id}/approve`, { acknowledged: true }),
   decline: ({ id, reason }: { id: number, reason?: string }) =>
     accountHttp.post<AdvanceRequest>(`/api/advances/${id}/decline`, { reason: reason ?? "" }),
 }
