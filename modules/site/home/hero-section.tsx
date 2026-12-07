@@ -2,9 +2,16 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { motion, AnimatePresence, type Variants } from "framer-motion"
+import { ArrowRight, Search } from "lucide-react"
 import { hero1, hero2, hero3, hero4, hero5 } from "@/assets/site"
-import { StoreBadges } from "@/components/site/store-badges"
+// The apps aren't in the stores yet: put the badges back in the hero once they are
+// import { StoreBadges } from "@/components/site/store-badges"
+import { Button } from "@/components/ui/button"
+import { useAccountProfile } from "@/hooks/site/use-auth"
+import { authDialog } from "@/hooks/site/use-auth-dialog"
+import { ACCOUNT_ROUTES } from "@/lib/routes"
 
 const heroImages = [
   {
@@ -108,6 +115,7 @@ const headlineWord: Variants = {
 
 export const HeroSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
+  const profile = useAccountProfile()
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const startRotation = () => {
@@ -210,7 +218,59 @@ export const HeroSection = () => {
               {current.description}
             </motion.h2>
 
-            <StoreBadges className="mt-8 py-3 shadow-xl shadow-black/20" />
+            {/* <StoreBadges className="mt-8 py-3 shadow-xl shadow-black/20" /> */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 flex flex-col gap-4"
+            >
+              <div className="flex flex-col gap-3 425xl:flex-row">
+                {/* Signed in: straight to the form. Signed out: the login dialog, which lands on the form afterwards */}
+                {profile ? (
+                  <Button
+                    size="lg"
+                    className="h-12 rounded-full px-6 text-base shadow-xl shadow-black/20"
+                    render={<Link href={ACCOUNT_ROUTES.customerNewRequest} />}
+                    nativeButton={false}
+                  >
+                    Post a request
+                    <ArrowRight data-icon="inline-end" />
+                  </Button>
+                ) : (
+                  <Button
+                    size="lg"
+                    className="h-12 rounded-full px-6 text-base shadow-xl shadow-black/20"
+                    onClick={() => authDialog.login({ next: ACCOUNT_ROUTES.customerNewRequest })}
+                  >
+                    Post a request
+                    <ArrowRight data-icon="inline-end" />
+                  </Button>
+                )}
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-12 rounded-full border-white/40 bg-white/10 px-6 text-base text-primary-white backdrop-blur-sm hover:bg-white/20 hover:text-primary-white"
+                  render={<Link href="/categories" />}
+                  nativeButton={false}
+                >
+                  <Search data-icon="inline-start" />
+                  Find an artisan
+                </Button>
+              </div>
+              {!profile && (
+                <p className="text-sm text-primary-white/80">
+                  Are you an artisan?{" "}
+                  <button
+                    type="button"
+                    onClick={() => authDialog.register("ARTISAN")}
+                    className="cursor-pointer font-semibold text-primary-white underline-offset-4 hover:underline"
+                  >
+                    Join as a professional
+                  </button>
+                </p>
+              )}
+            </motion.div>
           </div>
 
           {/* Image column: floating photo cards, only visible on larger screens */}

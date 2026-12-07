@@ -9,13 +9,14 @@ import { mutationKeys } from "@/lib/query/keys"
 import { siteAuthService, siteSignInMutation } from "@/services/site/auth"
 import type { AccountLoginRes, LoginType } from "@/types/site/auth"
 import type { RegisterType } from "@/types/site/register"
+import { authDialog } from "./use-auth-dialog"
 
-/** Only follow `?next=` into the signed-in role's own area (prevents open redirects) */
+/** Only follow `?next=` (or the dialog's destination) into the signed-in role's own area (prevents open redirects) */
 const getRedirectTarget = (role: AccountRole, onboarded: boolean) => {
   const home = accountHome(role, onboarded)
   // An artisan mid-onboarding always resumes onboarding first
   if (home !== accountArea(role)) return home
-  const next = new URLSearchParams(window.location.search).get("next")
+  const next = authDialog.next() ?? new URLSearchParams(window.location.search).get("next")
   const area = accountArea(role)
   return next && !next.startsWith("//") && (next === area || next.startsWith(`${area}/`)) ? next : home
 }
@@ -34,7 +35,9 @@ const startSession = (data: AccountSignIn) => {
   const onboarded = data.role === "USER" || data.onboardingComplete
   accountSession.start(data, { role: data.role, name: data.name?.trim() ?? "", onboarded })
   notifyProfileChange()
-  return getRedirectTarget(data.role, onboarded)
+  const target = getRedirectTarget(data.role, onboarded)
+  authDialog.close()
+  return target
 }
 
 export const useSiteSignIn = () => {

@@ -1,5 +1,6 @@
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
-import { CategoryDetailsIndex } from '@/modules/site/categories-details';
+import { CategoryDetailsFromUrl, CategoryDetailsIndex } from '@/modules/site/categories-details';
 import { CATEGORY_LINKS, categoryName } from '@/modules/site/categories-details/data';
 import { siteMetadata } from '@/lib/site-metadata';
 
@@ -26,5 +27,10 @@ export default async function CategoryDetails({ params }: PageProps<'/categories
   const category = categoryName(id);
   if (!category) notFound();
 
-  return <CategoryDetailsIndex id={id} category={category} />
+  // The search a visitor picked arrives in the URL; the page is still prerendered without it
+  return (
+    <Suspense fallback={<CategoryDetailsIndex id={id} category={category} />}>
+      <CategoryDetailsFromUrl id={id} category={category} />
+    </Suspense>
+  )
 }
