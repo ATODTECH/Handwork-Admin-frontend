@@ -13,7 +13,7 @@ export const JoinAsArtisan = () => (
           <Image src={joinAsArtisan} alt="Skilled professionals working as artisans" className="w-full h-full" />
         </div>
         <p className="flex flex-col font-normal text-sm leading-6 425xl:leading-relaxed 425xl:text-xl sm:text-2xl text-primary-text mb-4">
-          Are you a skilled professional looking for more job opportunities? Join ProHandy today and connect with customers in need of your expertise.
+          Are you a skilled professional looking for more job opportunities? Join Handwork Expert today and connect with customers in need of your expertise.
         </p>
         <StoreBadges className="mt-8" />
       </div>

@@ -3,6 +3,20 @@ export type Fulfilment = "ON_SITE" | "DELIVERY" | "REMOTE"
 
 export type Urgency = "FLEXIBLE" | "SOON" | "URGENT"
 
+export type JobType =
+  | "REPAIR"
+  | "INSTALLATION"
+  | "MAINTENANCE"
+  | "NEW_CONSTRUCTION"
+  | "REPLACEMENT"
+  | "CUSTOM_PRODUCTION"
+  | "INSPECTION"
+  | "CONSULTATION"
+  | "OTHER"
+
+/** Who supplies the materials */
+export type MaterialsChoice = "CUSTOMER" | "PROVIDER" | "RECOMMEND" | "NONE"
+
 export type RequestVisibility = "PUBLIC" | "PRIVATE"
 
 /** What's stored on the API */
@@ -51,10 +65,14 @@ export interface JobRequest {
   custom_service: string
   description: string
   details: RequestDetails
+  /** Blank on requests posted before these were asked */
+  job_type: JobType | ""
+  materials: MaterialsChoice | ""
   fulfilment: Fulfilment
   state: string
   city: string
   address: string
+  landmark: string
   budget_min: string | null
   budget_max: string | null
   budget_flexible: boolean
@@ -86,10 +104,13 @@ export interface RequestPayload {
   custom_service: string
   description: string
   details: RequestDetails
+  job_type: JobType | ""
+  materials: MaterialsChoice | ""
   fulfilment: Fulfilment
   state: string
   city: string
   address: string
+  landmark: string
   budget_min: string | null
   budget_max: string | null
   budget_flexible: boolean
@@ -220,11 +241,14 @@ export interface ProviderRequest {
   custom_service: string
   description: string
   details: RequestDetails
+  job_type: JobType | ""
+  materials: MaterialsChoice | ""
   fulfilment: Fulfilment
   state: string
   city: string
   /** Only once their offer is accepted */
   address: string | null
+  landmark: string | null
   budget_min: string | null
   budget_max: string | null
   budget_flexible: boolean
@@ -232,6 +256,8 @@ export interface ProviderRequest {
   urgency: Urgency
   /** Sent to this provider only */
   private: boolean
+  /** False when the request is for a service they don't offer: the API refuses their offer. Missing on older API builds */
+  can_offer?: boolean
   customer: { first_name: string, member_since: string }
   attachments: RequestAttachment[]
   stage: RequestStage

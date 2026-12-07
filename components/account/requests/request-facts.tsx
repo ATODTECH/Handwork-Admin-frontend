@@ -2,8 +2,8 @@ import { CalendarDays, Film, Lock, MapPin, Timer, Wallet } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { formatNairaAmount, formatSchedule } from "@/lib/format"
 import { formatLocation } from "@/lib/locations"
-import { budgetLabel, FULFILMENT_OPTIONS, urgencyLabel } from "@/lib/requests"
-import type { Fulfilment, RequestAttachment, RequestDetails, Urgency } from "@/types/account/requests"
+import { budgetLabel, FULFILMENT_OPTIONS, jobTypeLabel, materialsLabel, urgencyLabel } from "@/lib/requests"
+import type { Fulfilment, JobType, MaterialsChoice, RequestAttachment, RequestDetails, Urgency } from "@/types/account/requests"
 
 export const Fact = ({ icon: Icon, label, children }: { icon: LucideIcon, label: string, children: React.ReactNode }) => (
   <div className="flex items-start gap-3">
@@ -48,9 +48,18 @@ export const MediaGallery = ({ attachments }: { attachments: RequestAttachment[]
   </ul>
 )
 
-/** The category-specific details, e.g. size or vehicle make */
-export const DetailsGrid = ({ details }: { details: RequestDetails }) => {
-  const entries = Object.entries(details)
+interface DetailsGridProps {
+  details: RequestDetails
+  /** Blank on requests posted before these were asked */
+  jobType?: JobType | ""
+  materials?: MaterialsChoice | ""
+}
+
+/** The kind of job, who provides the materials, and the category-specific details, e.g. size or vehicle make */
+export const DetailsGrid = ({ details, jobType = "", materials = "" }: DetailsGridProps) => {
+  const known = [["Kind of job", jobTypeLabel(jobType)], ["Materials", materialsLabel(materials)]]
+    .filter((entry): entry is [string, string] => entry[1] !== null)
+  const entries = [...known, ...Object.entries(details)]
   if (!entries.length) return null
   return (
     <dl className="grid gap-3 sm:grid-cols-2">
@@ -68,8 +77,9 @@ interface WhereAndWhenProps {
   fulfilment: Fulfilment
   state: string
   city: string
-  /** Hidden from providers until their offer is accepted */
+  /** Hidden from providers until their offer is accepted, like the landmark */
   address: string | null
+  landmark?: string | null
   budget_min: string | null
   budget_max: string | null
   budget_flexible: boolean
@@ -82,11 +92,13 @@ export const WhereAndWhen = ({ request, addressHint }: { request: WhereAndWhenPr
   const fulfilment = FULFILMENT_OPTIONS.find(({ value }) => value === request.fulfilment)?.label
   const area = formatLocation(request)
   const where = request.fulfilment === "REMOTE" ? "Remote" : [request.address, area].filter(Boolean).join(", ")
+  const landmark = request.fulfilment === "REMOTE" ? null : request.landmark
 
   return (
     <div className="grid gap-5 sm:grid-cols-2">
       <Fact icon={MapPin} label={fulfilment ?? "Where"}>
         {where || "Not set"}
+        {landmark && <span className="block text-xs text-hw-grey-500">Near {landmark}</span>}
         {addressHint && !request.address && request.fulfilment === "ON_SITE" && (
           <span className="block text-xs text-hw-grey-500">{addressHint}</span>
         )}

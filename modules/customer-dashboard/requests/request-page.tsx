@@ -145,7 +145,7 @@ const RequestDetails = ({ request }: { request: JobRequest }) => {
             customService={request.custom_service}
           />
           <p className="text-sm leading-relaxed whitespace-pre-line text-hw-grey-700">{request.description}</p>
-          <DetailsGrid details={request.details} />
+          <DetailsGrid details={request.details} jobType={request.job_type} materials={request.materials} />
         </div>
       </SectionCard>
 

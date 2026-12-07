@@ -1,6 +1,6 @@
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight, LayoutGrid } from "lucide-react"
+import CategoryVisual from "@/components/shared/category-visual"
 import { ACCOUNT_ROUTES } from "@/lib/routes"
 import { CATEGORY_LINKS } from "@/modules/site/categories-details/data"
 
@@ -9,14 +9,14 @@ const tileClass = "group relative flex aspect-4/3 overflow-hidden rounded-2xl ou
 /** Photo tiles opening Find an artisan, filtered to that category */
 const CategoryGrid = () => (
   <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
-    {CATEGORY_LINKS.map(({ id, name, image }) => (
+    {CATEGORY_LINKS.map(({ id, name, image, icon }) => (
       <Link key={id} href={{ pathname: ACCOUNT_ROUTES.customerArtisans, query: { category: name } }} className={tileClass}>
-        <Image
-          src={image}
-          alt=""
-          fill
+        <CategoryVisual
+          image={image}
+          icon={icon}
           sizes="(min-width: 1024px) 20vw, (min-width: 640px) 30vw, 45vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          imageClassName="transition-transform duration-500 group-hover:scale-105"
+          iconClassName="-translate-y-3"
         />
         <span className="absolute inset-0 bg-linear-to-t from-secondary-blue/90 via-secondary-blue/30 to-transparent" />
         <span className="relative mt-auto flex w-full items-end justify-between gap-2 p-3.5">

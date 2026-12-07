@@ -43,6 +43,7 @@ export const ACCOUNT_ROUTES = {
   artisanReviews: "/dashboard/artisan/reviews",
   artisanMessages: "/dashboard/artisan/messages",
   artisanSettings: "/dashboard/artisan/settings",
+  artisanServices: "/dashboard/artisan/settings#services",
   artisanSupport: "/dashboard/artisan/support",
   artisanRefer: "/dashboard/artisan/refer",
   artisanOnboarding: "/dashboard/artisan/onboarding",

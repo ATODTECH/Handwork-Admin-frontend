@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Bookmark, CalendarDays, Film, ImageIcon, Lock, MapPin, Send, Zap } from "lucide-react"
+import { Ban, Bookmark, CalendarDays, Film, ImageIcon, Lock, MapPin, Send, Zap } from "lucide-react"
 import { cn } from "cn"
 import RequestServiceBadges from "@/components/shared/request-service-badges"
 import { Badge } from "@/components/ui/badge"
@@ -37,6 +37,11 @@ const RequestCard = ({ request }: { request: ProviderRequest }) => {
               </Badge>
             )}
             {request.my_offer && <ProviderOfferBadge offer={request.my_offer} />}
+            {!request.my_offer && request.can_offer === false && (
+              <Badge variant="secondary">
+                <Ban /> Not one of your services
+              </Badge>
+            )}
           </div>
           <Link
             href={artisanRequestRoute(request.id)}

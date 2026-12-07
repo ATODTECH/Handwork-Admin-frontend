@@ -20,7 +20,9 @@ import { useSaveRequest } from "@/hooks/account/use-requests"
 import { formLevelError, toFormErrors } from "@/lib/form-errors"
 import { toApiError } from "@/lib/http/errors"
 import { NIGERIAN_STATES } from "@/lib/locations"
-import { CATEGORY_DETAILS, FULFILMENT_OPTIONS, REQUEST_MEDIA, UNLISTED, URGENCY_OPTIONS } from "@/lib/requests"
+import {
+  CATEGORY_DETAILS, FULFILMENT_OPTIONS, JOB_TYPE_OPTIONS, MATERIALS_OPTIONS, REQUEST_MEDIA, UNLISTED, URGENCY_OPTIONS,
+} from "@/lib/requests"
 import { requestSchema, type RequestFormValues } from "@/schema/validation-request"
 import type { JobRequest, RequestPayload } from "@/types/account/requests"
 
@@ -33,10 +35,13 @@ const API_FIELDS: Record<string, Exclude<keyof RequestFormValues, "details">> = 
   custom_service: "customService",
   title: "title",
   description: "description",
+  job_type: "jobType",
+  materials: "materials",
   fulfilment: "fulfilment",
   state: "state",
   city: "city",
   address: "address",
+  landmark: "landmark",
   budget_min: "budgetMin",
   budget_max: "budgetMax",
   deadline: "deadline",
@@ -55,10 +60,13 @@ const initialValues = (request?: JobRequest): RequestFormValues => ({
   title: request?.title ?? "",
   description: request?.description ?? "",
   details: request?.details ?? {},
+  jobType: request?.job_type ?? "",
+  materials: request?.materials ?? "",
   fulfilment: request?.fulfilment ?? "ON_SITE",
   state: request?.state ?? "",
   city: request?.city ?? "",
   address: request?.address ?? "",
+  landmark: request?.landmark ?? "",
   budgetMin: request?.budget_min ? String(Math.round(Number(request.budget_min))) : "",
   budgetMax: request?.budget_max ? String(Math.round(Number(request.budget_max))) : "",
   budgetFlexible: request?.budget_flexible ?? false,
@@ -87,10 +95,13 @@ const toPayload = (values: RequestFormValues, provider?: QuoteProvider): Request
     custom_service: typed ? values.customService.trim() : "",
     description: values.description.trim(),
     details,
+    job_type: values.jobType,
+    materials: values.materials,
     fulfilment: values.fulfilment,
     state: remote ? "" : values.state,
     city: remote ? "" : values.city.trim(),
     address: values.fulfilment === "ON_SITE" ? values.address.trim() : "",
+    landmark: values.fulfilment === "ON_SITE" ? values.landmark.trim() : "",
     budget_min: amount(values.budgetMin),
     budget_max: amount(values.budgetMax),
     budget_flexible: values.budgetFlexible,
@@ -241,6 +252,15 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
             />
           )}
 
+          <ChoiceCardGroup
+            {...fieldState(formik, "jobType")}
+            legend="What kind of job is it?"
+            columns={3}
+            options={JOB_TYPE_OPTIONS}
+            value={values.jobType}
+            onValueChange={(jobType) => setFieldValue("jobType", jobType)}
+          />
+
           <FormField
             {...textFieldProps(formik, "title")}
             label="Title"
@@ -278,6 +298,15 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
               })}
             </div>
           )}
+
+          <ChoiceCardGroup
+            {...fieldState(formik, "materials")}
+            legend="Who provides the materials?"
+            columns={2}
+            options={MATERIALS_OPTIONS}
+            value={values.materials}
+            onValueChange={(materials) => setFieldValue("materials", materials)}
+          />
         </FieldGroup>
       </SectionCard>
 
@@ -342,6 +371,15 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
               placeholder="House number, street and area"
               autoComplete="street-address"
               description="Only the artisan whose offer you accept will see it."
+            />
+          )}
+          {values.fulfilment === "ON_SITE" && (
+            <FormField
+              {...textFieldProps(formik, "landmark")}
+              label="Nearest landmark (optional)"
+              placeholder="e.g. Opposite Shoprite, behind the mosque"
+              maxLength={120}
+              description="Helps the artisan find you. Shared with the address."
             />
           )}
         </FieldGroup>

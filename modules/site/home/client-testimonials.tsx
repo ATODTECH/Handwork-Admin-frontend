@@ -10,13 +10,13 @@ const testimonials = [
     name: "Emmanuel Samuel",
     image: clientTestimonial1,
     quote:
-      "I had a major plumbing emergency, and ProHandy saved the day, quick response, professional service, and fair pricing.",
+      "I had a major plumbing emergency, and Handwork Expert saved the day, quick response, professional service, and fair pricing.",
   },
   {
     name: "Sarah Johnson",
     image: clientTestimonial2,
     quote:
-      "The electrician was knowledgeable and fixed my wiring issue in no time. I'll definitely use ProHandy again!",
+      "The electrician was knowledgeable and fixed my wiring issue in no time. I'll definitely use Handwork Expert again!",
   },
 ]
 

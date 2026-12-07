@@ -128,7 +128,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
       <DetailSection title="What they need">
         <div className="flex flex-col gap-4">
           <Text>{request.description}</Text>
-          <DetailsGrid details={request.details} />
+          <DetailsGrid details={request.details} jobType={request.job_type} materials={request.materials} />
           {request.attachments.length > 0 && <MediaGallery attachments={request.attachments} />}
         </div>
       </DetailSection>

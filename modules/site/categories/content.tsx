@@ -1,12 +1,12 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
+import CategoryVisual from "@/components/shared/category-visual"
 import { CATEGORY_LINKS } from "@/modules/site/categories-details/data"
 import { Pagination } from "@/components/site/pagination"
 
-const categories = CATEGORY_LINKS.map(({ id, name, image, description }) => ({ name: id, icon: image, category: name, caption: description }))
+const categories = CATEGORY_LINKS.map(({ id, name, image, icon, description }) => ({ name: id, image, icon, category: name, caption: description }))
 
 const PAGE_SIZE = 5
 
@@ -31,7 +31,7 @@ export const CategoriesContent = () => {
               <div className="flex flex-col justify-end w-full sm:max-w-[60%] pb-10">
                 <div className="flex items-center mb-4 gap-4 lg:gap-2">
                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
-                    <Image src={item.icon} alt={item.category} fill sizes="48px" className="object-cover" />
+                    <CategoryVisual image={item.image} icon={item.icon} sizes="48px" iconClassName="size-6" />
                   </div>
                   <span className="text-[1rem] leading-6 tracking-[1.5%] font-bold">{item.category}</span>
                 </div>
@@ -40,8 +40,8 @@ export const CategoriesContent = () => {
                   View All Service
                 </Link>
               </div>
-              <div className="hidden sm:flex relative h-fit lg:h-auto sm:w-[35%] max-w-[40%] rounded-2xl overflow-hidden">
-                <Image src={item.icon} alt={item.category} className="h-full w-full object-cover" />
+              <div className="hidden sm:flex relative aspect-4/3 self-center sm:w-[35%] max-w-[40%] rounded-2xl overflow-hidden">
+                <CategoryVisual image={item.image} icon={item.icon} sizes="(min-width: 640px) 30vw, 0px" />
                 <div className="absolute h-full w-full bg-[#17215333] top-0"></div>
                 <Link
                   href={`/categories/${item.name}`}
