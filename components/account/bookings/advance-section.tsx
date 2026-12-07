@@ -2,19 +2,25 @@
 
 import { useState } from "react"
 import { cn } from "cn"
-import { BanknoteArrowUp, Check, Hourglass, X } from "lucide-react"
+import Link from "next/link"
+import { BanknoteArrowUp, Check, Hourglass, TriangleAlert, X } from "lucide-react"
 import FormField from "@/components/form/form-field"
 import SubmitButton from "@/components/form/submit-button"
 import TextareaField from "@/components/form/textarea-field"
+import AdvanceAcknowledgement from "@/components/shared/advance-acknowledgement"
 import AdvanceStatusBadge from "@/components/shared/advance-status-badge"
 import { DetailRow, DetailSection } from "@/components/shared/details-part"
 import ReasonDialog from "@/components/shared/reason-dialog"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Field, FieldLabel } from "@/components/ui/field"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useApproveAdvance, useCancelAdvance, useDeclineAdvance, useRequestAdvance } from "@/hooks/account/use-advances"
 import { ADVANCE_REASONS, openAdvance } from "@/lib/advances"
 import { artisanEarnings, bookingPrice } from "@/lib/bookings"
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
+import { bookingChatKey, messagesRoute } from "@/lib/routes"
 import type { AdvanceRequest } from "@/types/account/advances"
 import type { Booking } from "@/types/account/dashboard"
 import type { BookingViewer } from "./booking-status-badge"
@@ -115,23 +121,61 @@ const RequestAdvanceDialog = ({ booking, open, onOpenChange }: DialogProps) => {
   )
 }
 
-/** The customer confirms the request is genuine; nothing is released without this */
+/**
+ * The customer confirms the request is genuine; nothing is released without this. They tick that they've checked
+ * with the artisan what it's for: the API stores the wording they agreed to, as evidence if the job goes wrong.
+ */
 const ApproveDialog = ({ booking, request, open, onOpenChange }: DialogProps & { request: AdvanceRequest }) => {
   const { mutate, isPending } = useApproveAdvance()
+  const [checked, setChecked] = useState(false)
+  const artisan = firstName(booking.artisan)
+  const checkboxId = `advance-acknowledge-${request.id}`
+
+  const close = (next: boolean) => {
+    if (next) return
+    setChecked(false)
+    onOpenChange(false)
+  }
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={close}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Release {formatNairaAmount(request.amount)} to {firstName(booking.artisan)}?</DialogTitle>
+          <DialogTitle>Release {formatNairaAmount(request.amount)} to {artisan}?</DialogTitle>
           <DialogDescription>
-            This comes out of the {formatNairaAmount(booking.advance?.paid ?? 0)} you paid. Only confirm if you agreed to it with the
-            artisan. We hold the rest until you confirm the job is done.
+            This comes out of the {formatNairaAmount(booking.advance?.paid ?? 0)} you paid. We hold the rest until you confirm the job
+            is done.
           </DialogDescription>
         </DialogHeader>
-        <p className="rounded-xl bg-secondary px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-hw-grey-900">{request.reason}</p>
+        <div className="flex flex-col gap-1">
+          <span className="text-xs text-hw-grey-500">What {artisan} says it&apos;s for</span>
+          <p className="rounded-xl bg-secondary px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-hw-grey-900">{request.reason}</p>
+        </div>
+
+        <Alert variant="warning">
+          <TriangleAlert />
+          <AlertTitle className="line-clamp-none">Check with {artisan} before you confirm</AlertTitle>
+          <AlertDescription>
+            <p>
+              Once released, the advance is paid to {artisan} before the job is done and can&apos;t easily be taken back. Take a moment
+              to agree exactly what they&apos;re buying: ask for a list of the materials and their prices, and for a photo or receipt
+              once they&apos;ve bought them.
+            </p>
+            <Link href={messagesRoute("customer", bookingChatKey(booking.id))} className="font-medium text-hw-secondary underline-offset-4 hover:underline">
+              Message {artisan}
+            </Link>
+          </AlertDescription>
+        </Alert>
+
+        <Field orientation="horizontal" className="items-start">
+          <Checkbox id={checkboxId} checked={checked} disabled={isPending} onCheckedChange={(value) => setChecked(value === true)} />
+          <FieldLabel htmlFor={checkboxId} className="leading-relaxed font-normal">
+            {request.acknowledgement}
+          </FieldLabel>
+        </Field>
+
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
+          <Button variant="outline" onClick={() => close(false)} disabled={isPending}>
             Not yet
           </Button>
           <SubmitButton
@@ -139,9 +183,10 @@ const ApproveDialog = ({ booking, request, open, onOpenChange }: DialogProps & {
             size="default"
             pending={isPending}
             pendingText="Confirming…"
-            onClick={() => mutate(request.id, { onSuccess: () => onOpenChange(false) })}
+            disabled={!checked || !request.acknowledgement}
+            onClick={() => mutate(request.id, { onSuccess: () => close(false) })}
           >
-            Yes, it&apos;s genuine
+            Confirm and release
           </SubmitButton>
         </DialogFooter>
       </DialogContent>
@@ -163,6 +208,7 @@ const RequestCard = ({ request, viewer, children }: { request: AdvanceRequest, v
       </div>
       <p className="text-[13px] leading-relaxed whitespace-pre-line text-hw-grey-700">{request.reason}</p>
       {request.note && <p className="text-xs text-hw-grey-500">{request.note}</p>}
+      {viewer === "customer" && <AdvanceAcknowledgement who="you" text={request.acknowledgement} at={request.customer_acknowledged_at} />}
       <p className="text-xs text-hw-grey-500">
         Asked {formatActivityDate(request.created_at)}
         {released && request.released_at && ` · Released ${formatActivityDate(request.released_at)}`}

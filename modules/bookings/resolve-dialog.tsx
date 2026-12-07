@@ -5,6 +5,7 @@ import { BadgeCheck, Undo2 } from "lucide-react"
 import ChoiceCardGroup, { type ChoiceOption } from "@/components/form/choice-card-group"
 import SubmitButton from "@/components/form/submit-button"
 import TextareaField from "@/components/form/textarea-field"
+import AdvanceAcknowledgement from "@/components/shared/advance-acknowledgement"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Field, FieldContent, FieldDescription, FieldLabel } from "@/components/ui/field"
@@ -36,6 +37,8 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
   const paid = booking?.advance ? Number(booking.advance.paid) : amount
   const advanced = Number(booking?.advance?.released ?? 0)
   const refund = advanced && !recoverAdvance ? paid - advanced : paid
+  // What the customer ticked before each advance was released: weigh it when deciding
+  const acknowledged = (booking?.advance?.requests ?? []).filter(({ status, customer_acknowledged_at }) => status === "RELEASED" && customer_acknowledged_at)
 
   const options: ChoiceOption<ResolveBooking["outcome"]>[] = [
     {
@@ -85,6 +88,15 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
             <p className="rounded-xl bg-secondary px-4 py-3 text-sm leading-relaxed text-hw-grey-700">
               <span className="font-medium text-hw-grey-900">{booking.client.name}:</span> {booking.dispute_reason}
             </p>
+          )}
+
+          {acknowledged.length > 0 && (
+            <div className="flex flex-col gap-2">
+              <span className="text-xs text-hw-grey-500">Before the advance was released</span>
+              {acknowledged.map((request) => (
+                <AdvanceAcknowledgement key={request.id} text={request.acknowledgement} at={request.customer_acknowledged_at} />
+              ))}
+            </div>
           )}
 
           <ChoiceCardGroup name="outcome" legend="Decision" options={options} value={outcome} onValueChange={setOutcome} disabled={isPending} />

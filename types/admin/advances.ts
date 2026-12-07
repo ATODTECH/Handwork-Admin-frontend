@@ -25,6 +25,9 @@ export interface AdvanceForReview {
   note: string
   created_at: string
   customer_responded_at: string | null
+  /** The words the customer ticked when confirming, stored as they were: evidence if the job goes wrong */
+  customer_acknowledgement: string
+  customer_acknowledged_at: string | null
   reviewed_by: string | null
   reviewed_at: string | null
   released_at: string | null
