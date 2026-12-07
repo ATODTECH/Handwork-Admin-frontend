@@ -8,6 +8,7 @@ import { ChevronDown, ChevronUp, LogOut, Menu, UserRound, X } from "lucide-react
 import { siteLogo } from "@/assets/site"
 import { Button } from "@/components/ui/button"
 import { useAccountProfile, useSignOut } from "@/hooks/site/use-auth"
+import { authDialog, useAuthDialog } from "@/hooks/site/use-auth-dialog"
 import { ACCOUNT_ROUTES } from "@/lib/routes"
 import { CATEGORY_LINKS } from "@/modules/site/categories-details/data"
 import { DropdownButton, DropdownRegister } from "./dropdown"
@@ -26,17 +27,20 @@ export const TopBar = () => {
   const [servicesOpen, setServicesOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [hasScrolled, setHasScrolled] = useState(false)
-  const [activeDialog, setActiveDialog] = useState<string|null>(null)
-  const [current, setCurrent] = useState<string>("")
+  // Shared, so the hero's buttons can open the same dialogs
+  const dialog = useAuthDialog()
   const profile = useAccountProfile()
   const signOut = useSignOut()
-  const isRegisteringUser = current === "Become a User"
-  
+  const isRegisteringUser = dialog.role === "USER"
 
-  const handleDialog = (val:string|null, mode?:string) => {
-    setActiveDialog(val)
-    setCurrent(mode??"")
+  // From the dropdowns: "login" with any mode, or "register" with "Become a User" / "Become a Professional"
+  const handleDialog = (val: string, mode?: string) => {
+    if (val === "register") authDialog.register(mode === "Become a User" ? "USER" : "ARTISAN")
+    else authDialog.login()
   }
+  // Inside the dialogs: switching between them keeps where to land afterwards
+  const switchDialog = (val: string, mode?: string) =>
+    val === "register" ? authDialog.switchTo("register", mode === "Become a User" ? "USER" : "ARTISAN") : authDialog.switchTo("login")
   // category detail pages have no dark hero behind the bar, so it starts solid
   const isSolid = pathname.startsWith("/categories/")
   const isCategories = pathname.startsWith("/categories")
@@ -131,18 +135,18 @@ export const TopBar = () => {
       <DialogRegister
         title={"Welcome Back"}
         desc={"Enter your email and password to access your account"}
-        open={activeDialog === "login"}
-        onOpenChange={(isOpen) => setActiveDialog(isOpen ? "login" : null)}
-        content={<LoginFormField onclick={(val, mode)=> handleDialog(val, mode)} />}
+        open={dialog.open === "login"}
+        onOpenChange={(isOpen) => !isOpen && authDialog.close()}
+        content={<LoginFormField onclick={switchDialog} />}
       />
 
       {/* Dialog Register */}
       <DialogRegister
         title={`Join As A ${isRegisteringUser ? 'User': 'Professional'}`}
         desc={`Registration for ${isRegisteringUser ? 'Customer': 'Artisan'}`}
-        open={activeDialog === "register"}
-        onOpenChange={(isOpen) => setActiveDialog(isOpen ? "register" : null)}
-        content={<RegisterFormField role={isRegisteringUser ? "USER" : "ARTISAN"} onLogin={() => handleDialog("login", "")} />}
+        open={dialog.open === "register"}
+        onOpenChange={(isOpen) => !isOpen && authDialog.close()}
+        content={<RegisterFormField role={dialog.role} onLogin={() => authDialog.switchTo("login")} />}
       />
 
       {/* Mobile drawer */}
@@ -232,9 +236,9 @@ export const TopBar = () => {
                 </>
               ) : (
                 <>
-                  <Link href="/login" onClick={closeDrawer} className="py-2 text-primary-text">Login</Link>
-                  <Link href="/register" onClick={closeDrawer} className="py-2 text-primary-text">Sign up as a User</Link>
-                  <Link href="/register?role=artisan" onClick={closeDrawer} className="py-2 text-primary-text">Become a Professional</Link>
+                  <button type="button" onClick={() => { closeDrawer(); authDialog.login() }} className="py-2 text-left text-primary-text cursor-pointer">Login</button>
+                  <button type="button" onClick={() => { closeDrawer(); authDialog.register("USER") }} className="py-2 text-left text-primary-text cursor-pointer">Sign up as a User</button>
+                  <button type="button" onClick={() => { closeDrawer(); authDialog.register("ARTISAN") }} className="py-2 text-left text-primary-text cursor-pointer">Become a Professional</button>
                 </>
               )}
             </div>

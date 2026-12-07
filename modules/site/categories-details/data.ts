@@ -152,3 +152,23 @@ export const CATEGORY_LINKS: readonly CategoryLink[] = [
 
 /** The category's name for a slug, or undefined for an unknown slug */
 export const categoryName = (id: string) => CATEGORY_LINKS.find((link) => link.id === id)?.name
+
+/** The slug for a category name from the API, if the site has a page for it */
+export const categorySlug = (name: string) => CATEGORY_LINKS.find((link) => link.name.toLowerCase() === name.toLowerCase())?.id
+
+/** Filters a category page opens with, read back from its URL */
+export interface CategoryFilters {
+  query?: string
+  serviceId?: number | null
+  state?: string | null
+}
+
+/** A category page, opened with a search, service or state already chosen */
+export const categoryHref = (slug: string, { query, serviceId, state }: CategoryFilters = {}) => {
+  const params = new URLSearchParams()
+  if (query?.trim()) params.set("q", query.trim())
+  if (serviceId) params.set("service", String(serviceId))
+  if (state) params.set("state", state)
+  const search = params.toString()
+  return search ? `/categories/${slug}?${search}` : `/categories/${slug}`
+}

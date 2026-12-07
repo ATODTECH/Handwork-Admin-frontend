@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation"
 import { Search, SearchX } from "lucide-react"
 import EmptyState from "@/components/account/empty-state"
 import QueryContent from "@/components/account/query-content"
@@ -15,6 +16,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { useArtisans, useCategories } from "@/hooks/account/use-marketplace"
 import { NIGERIAN_STATES } from "@/lib/locations"
 import { filterArtisans } from "@/lib/marketplace"
+import type { CategoryFilters } from "./data"
 
 const PAGE_SIZE = 9
 
@@ -29,12 +31,12 @@ const ResultsSkeleton = () => (
 )
 
 /** Approved artisans offering any service in one category, for visitors; booking signs them in first */
-export const CategoryDetailsIndex = ({ id, category }: { id: string, category: string }) => {
+export const CategoryDetailsIndex = ({ id, category, initial = {} }: { id: string, category: string, initial?: CategoryFilters }) => {
   const artisans = useArtisans()
   const categories = useCategories()
-  const [query, setQuery] = useState("")
-  const [serviceId, setServiceId] = useState<number | null>(null)
-  const [state, setState] = useState<string | null>(null)
+  const [query, setQuery] = useState(initial.query ?? "")
+  const [serviceId, setServiceId] = useState<number | null>(initial.serviceId ?? null)
+  const [state, setState] = useState<string | null>(initial.state ?? null)
   const [page, setPage] = useState(1)
 
   const services = categories.data?.find(({ name }) => name.toLowerCase() === category.toLowerCase())?.service ?? []
@@ -151,4 +153,18 @@ export const CategoryDetailsIndex = ({ id, category }: { id: string, category: s
       </div>
     </section>
   )
+}
+
+/** The category page, opened with the search the visitor chose on /categories (`?q=`, `?service=`, `?state=`) */
+export const CategoryDetailsFromUrl = ({ id, category }: { id: string, category: string }) => {
+  const params = useSearchParams()
+  const serviceId = Number(params.get("service"))
+  const state = params.get("state")
+  const initial: CategoryFilters = {
+    query: params.get("q") ?? "",
+    serviceId: Number.isInteger(serviceId) && serviceId > 0 ? serviceId : null,
+    state: state && (NIGERIAN_STATES as readonly string[]).includes(state) ? state : null,
+  }
+  // Keyed on the URL so a new search from the top bar starts the filters afresh
+  return <CategoryDetailsIndex key={params.toString()} id={id} category={category} initial={initial} />
 }
