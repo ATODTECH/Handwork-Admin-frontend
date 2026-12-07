@@ -58,12 +58,12 @@ const offerSchema = Yup.object({
   validUntil: Yup.string().test("not-past", "Choose today or a later date", (value) => !value || value >= todayIso()),
 })
 
-const fromOffer = (offer: ProviderOffer | null): OfferFormValues => ({
+const fromOffer = (offer: ProviderOffer | null, materialsWanted = false): OfferFormValues => ({
   price: offer ? String(Math.round(Number(offer.price))) : "",
   completionDays: offer ? String(offer.completion_days) : "",
   description: offer?.description ?? "",
   isEstimate: offer?.is_estimate ?? false,
-  materialsIncluded: offer?.materials_included ?? false,
+  materialsIncluded: offer?.materials_included ?? materialsWanted,
   labourIncluded: offer?.labour_included ?? true,
   additionalCharges: offer?.additional_charges ?? "",
   warranty: offer?.warranty ?? "",
@@ -118,18 +118,20 @@ interface OfferFormProps {
   requestId: number
   /** The provider's current offer. Open: the form revises it. Withdrawn or turned down: it pre-fills a new one. */
   offer: ProviderOffer | null
+  /** The customer asked the artisan to provide the materials: a new offer starts with them included */
+  materialsWanted?: boolean
   onDone?: () => void
 }
 
 /** Sending or revising an offer: the price and the terms customers compare */
-const OfferForm = ({ requestId, offer, onDone }: OfferFormProps) => {
+const OfferForm = ({ requestId, offer, materialsWanted, onDone }: OfferFormProps) => {
   const send = useSendOffer()
   const revise = useReviseOffer()
   const revising = offer?.status === "SUBMITTED" || offer?.status === "EXPIRED"
   const error = revising ? revise.error : send.error
 
   const formik = useFormik<OfferFormValues>({
-    initialValues: fromOffer(offer),
+    initialValues: fromOffer(offer, materialsWanted),
     validationSchema: offerSchema,
     onSubmit: async (values, { setErrors }) => {
       const terms = toPayload(values)

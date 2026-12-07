@@ -1,7 +1,7 @@
 import * as Yup from "yup"
 import { NIGERIAN_STATES } from "@/lib/locations"
 import { UNLISTED } from "@/lib/requests"
-import type { Fulfilment, Urgency } from "@/types/account/requests"
+import type { Fulfilment, JobType, MaterialsChoice, Urgency } from "@/types/account/requests"
 import { todayIso } from "./validation-booking"
 
 /** An optional naira amount typed as text */
@@ -41,6 +41,13 @@ export const requestSchema = Yup.object({
     .min(20, "Add a little more detail so artisans can quote properly")
     .max(5000, "Keep it under 5,000 characters"),
   details: Yup.object().default({}),
+  jobType: Yup.mixed<JobType | "">()
+    .oneOf(["REPAIR", "INSTALLATION", "MAINTENANCE", "NEW_CONSTRUCTION", "REPLACEMENT", "CUSTOM_PRODUCTION", "INSPECTION",
+      "CONSULTATION", "OTHER"], "Choose the kind of job")
+    .required("Choose the kind of job"),
+  materials: Yup.mixed<MaterialsChoice | "">()
+    .oneOf(["CUSTOMER", "PROVIDER", "RECOMMEND", "NONE"], "Choose who provides the materials")
+    .required("Choose who provides the materials"),
   fulfilment: Yup.mixed<Fulfilment>().oneOf(["ON_SITE", "DELIVERY", "REMOTE"]).required(),
   state: Yup.string().when("fulfilment", {
     is: needsLocation,
@@ -63,6 +70,7 @@ export const requestSchema = Yup.object({
       then: (schema) => schema.required("Enter the address").min(5, "Enter the full address"),
       otherwise: (schema) => schema.optional(),
     }),
+  landmark: Yup.string().trim().max(120, "Keep it under 120 characters"),
   budgetMin: optionalAmount("Lowest budget"),
   budgetMax: optionalAmount("Highest budget").test(
     "not-below-min",
@@ -88,10 +96,14 @@ export interface RequestFormValues {
   title: string
   description: string
   details: Record<string, string>
+  /** Blank until chosen (and on older requests) */
+  jobType: JobType | ""
+  materials: MaterialsChoice | ""
   fulfilment: Fulfilment
   state: string
   city: string
   address: string
+  landmark: string
   budgetMin: string
   budgetMax: string
   budgetFlexible: boolean

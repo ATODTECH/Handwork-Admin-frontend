@@ -1,4 +1,6 @@
-import type { Fulfilment, OfferStatus, RequestAttachment, RequestDetails, RequestStage, Urgency } from "@/types/account/requests"
+import type {
+  Fulfilment, JobType, MaterialsChoice, OfferStatus, RequestAttachment, RequestDetails, RequestStage, Urgency,
+} from "@/types/account/requests"
 import type { ReportPerson } from "./reports"
 
 /** `?status=` on `GET /api/admin/requests` */
@@ -17,6 +19,8 @@ export interface RequestForStaff {
   /** A service we don't list, typed by the customer. Staff move it onto a real one with `assign-service`. */
   custom_service: string
   customer: ReportPerson
+  job_type: JobType | ""
+  materials: MaterialsChoice | ""
   fulfilment: Fulfilment
   state: string
   city: string
@@ -70,6 +74,7 @@ export interface RequestDetailForStaff extends RequestForStaff {
   description: string
   details: RequestDetails
   address: string
+  landmark: string
   attachments: RequestAttachment[]
   offers: OfferForStaff[]
 }

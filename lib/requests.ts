@@ -1,5 +1,5 @@
 import type { SemanticTone } from "@/lib/tones"
-import type { Fulfilment, JobRequest, RequestStage, RequestThread, Urgency } from "@/types/account/requests"
+import type { Fulfilment, JobRequest, JobType, MaterialsChoice, RequestStage, RequestThread, Urgency } from "@/types/account/requests"
 
 /** Mirrors the API's limits on `POST /api/requests/{id}/attachments` */
 export const REQUEST_MEDIA = {
@@ -28,6 +28,31 @@ export const URGENCY_OPTIONS: { value: Urgency, label: string }[] = [
 ]
 
 export const urgencyLabel = (urgency: Urgency) => URGENCY_OPTIONS.find(({ value }) => value === urgency)?.label ?? urgency
+
+/** Mirrors JobRequest.JOB_TYPE on the API. Emergencies are an urgency, not a job type */
+export const JOB_TYPE_OPTIONS: { value: JobType, label: string }[] = [
+  { value: "REPAIR", label: "Repair" },
+  { value: "INSTALLATION", label: "Installation" },
+  { value: "MAINTENANCE", label: "Maintenance" },
+  { value: "NEW_CONSTRUCTION", label: "New construction" },
+  { value: "REPLACEMENT", label: "Replacement" },
+  { value: "CUSTOM_PRODUCTION", label: "Custom production" },
+  { value: "INSPECTION", label: "Inspection" },
+  { value: "CONSULTATION", label: "Consultation" },
+  { value: "OTHER", label: "Other" },
+]
+
+/** Mirrors JobRequest.MATERIALS on the API */
+export const MATERIALS_OPTIONS: { value: MaterialsChoice, label: string, description: string, short: string }[] = [
+  { value: "CUSTOMER", label: "Labour only", description: "I already have the materials.", short: "Customer has the materials" },
+  { value: "PROVIDER", label: "Labour and materials", description: "The artisan provides the materials.", short: "Artisan provides materials" },
+  { value: "RECOMMEND", label: "Recommend materials", description: "Tell me what to buy.", short: "Wants advice on what to buy" },
+  { value: "NONE", label: "No materials needed", description: "It's labour or advice only.", short: "No materials needed" },
+]
+
+export const jobTypeLabel = (jobType: JobType | "") => JOB_TYPE_OPTIONS.find(({ value }) => value === jobType)?.label ?? null
+
+export const materialsLabel = (materials: MaterialsChoice | "") => MATERIALS_OPTIONS.find(({ value }) => value === materials)?.short ?? null
 
 /**
  * Extra details worth asking for in each category (by the names in the API's catalogue), so providers can
