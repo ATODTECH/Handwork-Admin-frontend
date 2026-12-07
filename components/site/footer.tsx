@@ -7,11 +7,12 @@ const footerLinks = [
   {
     title: "Categories",
     item: [
-      { title: "Fashion and Beauty", url: "/categories/fashion" },
+      { title: "Home repairs", url: "/categories/property" },
+      { title: "Electrical, power and cooling", url: "/categories/electrical" },
       { title: "Automotive", url: "/categories/automotive" },
-      { title: "Export Services", url: "/categories/export" },
-      { title: "Agriculture", url: "/categories/agriculture" },
-      { title: "Logistics and warehousing", url: "/categories/logistics" },
+      { title: "Fashion and crafts", url: "/categories/fashion" },
+      { title: "Beauty and personal care", url: "/categories/beauty" },
+      { title: "All categories", url: "/categories" },
     ],
   },
   {

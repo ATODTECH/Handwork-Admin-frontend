@@ -34,38 +34,80 @@ export const urgencyLabel = (urgency: Urgency) => URGENCY_OPTIONS.find(({ value 
  * quote properly. All optional; they're sent as `details`.
  */
 export const CATEGORY_DETAILS: Record<string, { key: string, placeholder: string }[]> = {
-  "Fashion And Beauty": [
-    { key: "Size or measurements", placeholder: "e.g. UK 12, or chest 40in" },
-    { key: "Fabric or material", placeholder: "e.g. Ankara, or I'll supply it" },
-    { key: "Quantity", placeholder: "e.g. 2" },
-  ],
-  "Home And Property": [
+  "Home Repairs and Maintenance": [
     { key: "Property type", placeholder: "e.g. 3-bedroom flat" },
     { key: "Size or dimensions", placeholder: "e.g. 2m × 1.5m wall" },
-    { key: "Materials", placeholder: "e.g. I have the tiles already" },
+    { key: "Materials", placeholder: "e.g. I have the paint already" },
   ],
-  Automotive: [
+  "Electrical, Power and Cooling": [
+    { key: "Equipment and brand", placeholder: "e.g. 1.5HP LG split AC, 3.5kVA inverter" },
+    { key: "Property type", placeholder: "e.g. 3-bedroom flat" },
+    { key: "What you've noticed", placeholder: "e.g. trips when the AC comes on" },
+  ],
+  "Building and Construction": [
+    { key: "Property type", placeholder: "e.g. bungalow, fence, shop" },
+    { key: "Size or dimensions", placeholder: "e.g. 50m fence, 2-storey" },
+    { key: "Materials", placeholder: "e.g. I have the blocks and sand" },
+  ],
+  "Automotive and Vehicle Repairs": [
     { key: "Make and model", placeholder: "e.g. Toyota Corolla" },
     { key: "Year", placeholder: "e.g. 2012" },
     { key: "What you've noticed", placeholder: "e.g. warning light, noise when braking" },
   ],
-  "Logistics And Warehousing": [
-    { key: "What's being moved", placeholder: "e.g. 20 cartons of drinks" },
+  "Technology and Electronics": [
+    { key: "Device or system", placeholder: "e.g. iPhone 12, HP laptop, office network" },
+    { key: "Quantity", placeholder: "e.g. 5 computers" },
+  ],
+  "Fashion, Clothing and Crafts": [
+    { key: "Size or measurements", placeholder: "e.g. UK 12, or chest 40in" },
+    { key: "Fabric or material", placeholder: "e.g. Ankara, or I'll supply it" },
+    { key: "Quantity", placeholder: "e.g. 2" },
+  ],
+  "Beauty and Personal Care": [
+    { key: "Style", placeholder: "e.g. knotless braids, mid-back length" },
+    { key: "Number of people", placeholder: "e.g. bride and 4 bridesmaids" },
+  ],
+  "Cleaning and Laundry": [
+    { key: "Property type or items", placeholder: "e.g. 3-bedroom flat, 2 sofas" },
+    { key: "How often", placeholder: "e.g. once, or every Saturday" },
+  ],
+  "Food and Catering": [
+    { key: "Number of guests", placeholder: "e.g. 150" },
+    { key: "Menu or dishes", placeholder: "e.g. jollof, fried rice, small chops" },
+  ],
+  "Furniture and Interior Decoration": [
+    { key: "Room or item", placeholder: "e.g. living room, 6-seater dining table" },
+    { key: "Size or dimensions", placeholder: "e.g. 4m × 5m room" },
+  ],
+  "Events, Printing and Media": [
+    { key: "Event type", placeholder: "e.g. wedding, birthday, product launch" },
+    { key: "Number of guests or copies", placeholder: "e.g. 200 guests, 500 flyers" },
+  ],
+  "Agriculture and Outdoor Services": [
+    { key: "Land or farm size", placeholder: "e.g. 2 hectares, a small compound" },
+    { key: "Crop or livestock", placeholder: "e.g. cassava" },
+  ],
+  "Transportation and Logistics": [
+    { key: "What's being moved", placeholder: "e.g. 20 cartons of drinks, a 2-bedroom flat" },
     { key: "Weight or volume", placeholder: "e.g. about 300kg" },
     { key: "From and to", placeholder: "e.g. Ikeja to Lekki" },
+  ],
+  "Professional Experts and Consultants": [
+    { key: "Project or business", placeholder: "e.g. 4-bedroom duplex in Lekki" },
+    { key: "What you need from them", placeholder: "e.g. drawings for approval" },
+  ],
+  "Education and Vocational Training": [
+    { key: "Subject or skill", placeholder: "e.g. JAMB maths, tiling" },
+    { key: "Level and how often", placeholder: "e.g. SS2, twice a week" },
+  ],
+  "Equipment, Rentals and Industrial Services": [
+    { key: "Equipment", placeholder: "e.g. concrete mixer, forklift" },
+    { key: "How long", placeholder: "e.g. 3 days" },
   ],
   "Export Services": [
     { key: "Goods", placeholder: "e.g. dried hibiscus" },
     { key: "Quantity or weight", placeholder: "e.g. 2 tonnes" },
     { key: "Destination country", placeholder: "e.g. Germany" },
-  ],
-  Agriculture: [
-    { key: "Farm size", placeholder: "e.g. 2 hectares" },
-    { key: "Crop or livestock", placeholder: "e.g. cassava" },
-  ],
-  "Tech/IT": [
-    { key: "Device or system", placeholder: "e.g. HP laptop, office network" },
-    { key: "Quantity", placeholder: "e.g. 5 computers" },
   ],
 }
 
