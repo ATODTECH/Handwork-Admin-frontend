@@ -3,6 +3,7 @@ import BookingStatusBadge from "@/components/account/bookings/booking-status-bad
 import { createDataTableColumns } from "@/components/table-data/columns"
 import { formatActivityDate, formatNairaAmount, formatSchedule } from "@/lib/format"
 import type { BookingForStaff } from "@/types/admin/bookings"
+import { CellNote, StatusCell } from "@/components/table-data/status-cell"
 
 const column = createDataTableColumns<BookingForStaff>()
 
@@ -64,10 +65,9 @@ export const bookingColumns = ({ onView, onResolve }: BookingTableActions) =>
     column.accessor("status", {
       header: "Status",
       cell: ({ getValue, row: { original } }) => (
-        <div className="flex max-w-56 flex-col items-start gap-1">
-          <BookingStatusBadge status={getValue()} viewer="staff" />
-          {original.status === "Disputed" && <span className="line-clamp-2 text-xs whitespace-normal text-hw-grey-500">{original.dispute_reason}</span>}
-        </div>
+        <StatusCell badge={<BookingStatusBadge status={getValue()} viewer="staff" />}>
+          {original.status === "Disputed" && <CellNote clamp>{original.dispute_reason}</CellNote>}
+        </StatusCell>
       ),
     }),
     column.display({

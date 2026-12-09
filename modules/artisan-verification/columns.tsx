@@ -29,7 +29,7 @@ export const artisanColumns = (onReview: (artisan: ArtisanForReview) => void) =>
     column.display({
       id: "services",
       header: "Services",
-      meta: { cellClassName: "max-w-64 text-hw-grey-700" },
+      meta: { cellClassName: "max-w-64 whitespace-normal text-hw-grey-700" },
       cell: ({ row: { original } }) => (
         <span className="line-clamp-2">{original.skill?.services.map(({ name }) => name).join(", ") || "Not added yet"}</span>
       ),

@@ -3,6 +3,7 @@ import WithdrawalStatusBadge from "@/components/shared/withdrawal-status-badge"
 import { createDataTableColumns } from "@/components/table-data/columns"
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
 import type { WithdrawalForReview } from "@/types/admin/withdrawals"
+import { CellNote, StatusCell } from "@/components/table-data/status-cell"
 
 const column = createDataTableColumns<WithdrawalForReview>()
 
@@ -50,13 +51,10 @@ export const payoutColumns = ({ onApprove, onReject }: PayoutActions) =>
     column.accessor("status", {
       header: "Status",
       cell: ({ getValue, row: { original } }) => (
-        <div className="flex max-w-56 flex-col items-start gap-1">
-          <WithdrawalStatusBadge status={getValue()} />
-          {original.note && <span className="text-xs text-hw-grey-500">{original.note}</span>}
-          {original.reviewed_by && getValue() !== "PENDING" && (
-            <span className="text-xs text-hw-grey-500">by {original.reviewed_by}</span>
-          )}
-        </div>
+        <StatusCell badge={<WithdrawalStatusBadge status={getValue()} />}>
+          {original.note && <CellNote>{original.note}</CellNote>}
+          {original.reviewed_by && getValue() !== "PENDING" && <CellNote>by {original.reviewed_by}</CellNote>}
+        </StatusCell>
       ),
     }),
     column.display({

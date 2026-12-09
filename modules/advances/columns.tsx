@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button"
 import { createDataTableColumns } from "@/components/table-data/columns"
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
 import type { AdvanceForReview } from "@/types/admin/advances"
+import { CellNote, StatusCell } from "@/components/table-data/status-cell"
 
 const column = createDataTableColumns<AdvanceForReview>()
 
@@ -55,17 +56,16 @@ export const advanceColumns = ({ onRelease, onReject }: AdvanceActions) =>
     column.accessor("status", {
       header: "Status",
       cell: ({ getValue, row: { original } }) => (
-        <div className="flex max-w-56 flex-col items-start gap-1">
-          <AdvanceStatusBadge status={getValue()} viewer="staff" />
-          {original.note && <span className="text-xs text-hw-grey-500">{original.note}</span>}
+        <StatusCell badge={<AdvanceStatusBadge status={getValue()} viewer="staff" />}>
+          {original.note && <CellNote>{original.note}</CellNote>}
           {getValue() === "RELEASED" && (
-            <span className="text-xs text-hw-grey-500">
+            <CellNote>
               {original.sent_to_bank ? "Sent to their bank" : "Added to their balance"}
               {original.reviewed_by && ` · by ${original.reviewed_by}`}
-            </span>
+            </CellNote>
           )}
-          {getValue() === "REJECTED" && original.reviewed_by && <span className="text-xs text-hw-grey-500">by {original.reviewed_by}</span>}
-        </div>
+          {getValue() === "REJECTED" && original.reviewed_by && <CellNote>by {original.reviewed_by}</CellNote>}
+        </StatusCell>
       ),
     }),
     column.display({
