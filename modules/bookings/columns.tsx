@@ -66,7 +66,7 @@ export const bookingColumns = ({ onView, onResolve }: BookingTableActions) =>
       header: "Status",
       cell: ({ getValue, row: { original } }) => (
         <StatusCell badge={<BookingStatusBadge status={getValue()} viewer="staff" />}>
-          {original.status === "Disputed" && <CellNote clamp>{original.dispute_reason}</CellNote>}
+          {original.status === "Disputed" && <CellNote>{original.dispute_reason}</CellNote>}
         </StatusCell>
       ),
     }),

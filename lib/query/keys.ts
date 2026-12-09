@@ -86,6 +86,7 @@ export const mutationKeys = {
     rejectArtisan: ["admin", "artisans", "reject"] as const,
     approveWithdrawal: ["admin", "withdrawals", "approve"] as const,
     rejectWithdrawal: ["admin", "withdrawals", "reject"] as const,
+    checkWithdrawal: ["admin", "withdrawals", "check"] as const,
     releaseAdvance: ["admin", "advances", "release"] as const,
     rejectAdvance: ["admin", "advances", "reject"] as const,
     resolveBooking: ["admin", "bookings", "resolve"] as const,

@@ -49,7 +49,7 @@ const PayoutsIndex = () => {
   const counts = useWithdrawalCounts()
   const withdrawals = list.data ?? []
   const isAdmin = useIsStaffAdmin()
-  const columns = useMemo(() => payoutColumns(isAdmin ? { onApprove: setApproving, onReject: setRejecting } : {}), [isAdmin])
+  const columns = useMemo(() => payoutColumns(isAdmin ? { onApprove: setApproving, onReject: setRejecting, canCheck: true } : {}), [isAdmin])
   const tabs: FilterTab<WithdrawalFilter>[] = TABS.map((tab) => ({ ...tab, count: counts.data?.[tab.value] }))
 
   const lastPage = Math.max(1, Math.ceil(withdrawals.length / PAGE_SIZE))

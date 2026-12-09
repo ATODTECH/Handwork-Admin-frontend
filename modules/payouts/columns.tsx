@@ -1,4 +1,7 @@
+import { RefreshCw } from "lucide-react"
+import SubmitButton from "@/components/form/submit-button"
 import { Button } from "@/components/ui/button"
+import { useCheckWithdrawal } from "@/hooks/admin/use-withdrawals"
 import WithdrawalStatusBadge from "@/components/shared/withdrawal-status-badge"
 import { createDataTableColumns } from "@/components/table-data/columns"
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
@@ -11,9 +14,22 @@ interface PayoutActions {
   /** Left out for Support staff: only admins approve or reject payouts */
   onApprove?: (withdrawal: WithdrawalForReview) => void
   onReject?: (withdrawal: WithdrawalForReview) => void
+  /** Admins can ask Paystack about a withdrawal stuck sending */
+  canCheck?: boolean
 }
 
-export const payoutColumns = ({ onApprove, onReject }: PayoutActions) =>
+/** Its own mutation per row, so only the row being checked shows a spinner */
+const CheckWithPaystackButton = ({ withdrawal }: { withdrawal: WithdrawalForReview }) => {
+  const { mutate, isPending } = useCheckWithdrawal()
+  return (
+    <SubmitButton type="button" variant="outline" size="sm" pending={isPending} pendingText="Checking…" onClick={() => mutate(withdrawal.id)}>
+      <RefreshCw data-icon="inline-start" />
+      Check with Paystack
+    </SubmitButton>
+  )
+}
+
+export const payoutColumns = ({ onApprove, onReject, canCheck = false }: PayoutActions) =>
   column.columns([
     column.display({
       id: "artisan",
@@ -61,7 +77,9 @@ export const payoutColumns = ({ onApprove, onReject }: PayoutActions) =>
       id: "actions",
       meta: { headerClassName: "text-right", cellClassName: "text-right" },
       cell: ({ row: { original } }) =>
-        original.status === "PENDING" &&
+        original.status === "PROCESSING" ? (
+          canCheck && <CheckWithPaystackButton withdrawal={original} />
+        ) : original.status === "PENDING" &&
         (onApprove && onReject ? (
           <div className="flex justify-end gap-2">
             <Button variant="outline" size="sm" onClick={() => onReject(original)}>
