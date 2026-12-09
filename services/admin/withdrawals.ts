@@ -10,6 +10,8 @@ export const adminWithdrawalsService = {
   counts: (signal?: AbortSignal) => http.get<WithdrawalCounts>("/api/admin/withdrawals/counts", { signal }),
   /** Sends the money through Paystack */
   approve: (id: number) => http.post<WithdrawalForReview>(`/api/admin/withdrawals/${id}/approve`),
+  /** Asks Paystack what happened to a withdrawal still sending; it comes back paid, failed (refunded) or still sending */
+  check: (id: number) => http.post<WithdrawalForReview>(`/api/admin/withdrawals/${id}/check`),
   /** Puts the money back in the artisan's wallet */
   reject: ({ id, reason }: { id: number, reason: string }) =>
     http.post<WithdrawalForReview>(`/api/admin/withdrawals/${id}/reject`, { reason }),
@@ -31,6 +33,12 @@ export const approveWithdrawalMutation = () =>
   mutationOptions({
     mutationKey: mutationKeys.admin.approveWithdrawal,
     mutationFn: adminWithdrawalsService.approve,
+  })
+
+export const checkWithdrawalMutation = () =>
+  mutationOptions({
+    mutationKey: mutationKeys.admin.checkWithdrawal,
+    mutationFn: adminWithdrawalsService.check,
   })
 
 export const rejectWithdrawalMutation = () =>
