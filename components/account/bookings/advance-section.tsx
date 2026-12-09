@@ -143,24 +143,20 @@ const ApproveDialog = ({ booking, request, open, onOpenChange }: DialogProps & {
         <DialogHeader>
           <DialogTitle>Release {formatNairaAmount(request.amount)} to {artisan}?</DialogTitle>
           <DialogDescription>
-            This comes out of the {formatNairaAmount(booking.advance?.paid ?? 0)} you paid. We hold the rest until you confirm the job
-            is done.
+            Paid from the {formatNairaAmount(booking.advance?.paid ?? 0)} you paid, before the job is done. We hold the rest.
           </DialogDescription>
         </DialogHeader>
-        <div className="flex flex-col gap-1">
-          <span className="text-xs text-hw-grey-500">What {artisan} says it&apos;s for</span>
-          <p className="rounded-xl bg-secondary px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-hw-grey-900">{request.reason}</p>
-        </div>
+        <p className="rounded-xl bg-secondary px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-hw-grey-900">{request.reason}</p>
 
         <Alert variant="warning">
           <TriangleAlert />
-          <AlertTitle className="line-clamp-none">Check with {artisan} before you confirm</AlertTitle>
+          <AlertTitle>Before you confirm</AlertTitle>
           <AlertDescription>
-            <p>
-              Once released, the advance is paid to {artisan} before the job is done and can&apos;t easily be taken back. Take a moment
-              to agree exactly what they&apos;re buying: ask for a list of the materials and their prices, and for a photo or receipt
-              once they&apos;ve bought them.
-            </p>
+            <ul className="list-disc pl-4">
+              <li>Agree the materials and prices with {artisan}.</li>
+              <li>If you can, meet {artisan} and go to the market together.</li>
+              <li>Ask for a receipt or photo afterwards.</li>
+            </ul>
             <Link href={messagesRoute("customer", bookingChatKey(booking.id))} className="font-medium text-hw-secondary underline-offset-4 hover:underline">
               Message {artisan}
             </Link>
