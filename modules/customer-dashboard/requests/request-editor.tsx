@@ -90,7 +90,7 @@ export const NewRequest = ({ providerId }: { providerId?: string }) =>
     <>
       <div className="flex flex-col gap-2.5">
         <PageBreadcrumb parent={{ label: "My requests", href: ACCOUNT_ROUTES.customerRequests }} current="Post a request" />
-        <h1 className="text-[28px] leading-tight font-bold tracking-tight text-secondary-blue">Post a request</h1>
+        <h1 className="text-[28px] leading-tight font-bold tracking-tight text-secondary-blue">Post a Request</h1>
         <p className="text-[15px] text-[#535E77]">
           Describe the job once. Artisans who offer that service can respond with their price and timing.
         </p>

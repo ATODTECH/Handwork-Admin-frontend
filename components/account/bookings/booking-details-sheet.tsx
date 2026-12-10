@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { MessageSquareText, Phone } from "lucide-react"
+import { MessageSquareText, Phone, Wallet } from "lucide-react"
+import { cn } from "cn"
 import ReportButton from "@/components/account/reports/report-dialog"
 import BookingReview from "@/components/account/reviews/booking-review"
 import { DetailSheet } from "@/components/shared/detail-sheet"
@@ -30,6 +31,14 @@ const Note = ({ title, children }: { title: string, children: React.ReactNode })
   </DetailSection>
 )
 
+/** A labelled amount in the price box */
+const PriceFigure = ({ label, value, className }: { label: string, value: string, className?: string }) => (
+  <div className={cn("flex flex-col gap-1", className)}>
+    <span className="text-xs text-hw-grey-500">{label}</span>
+    <span className="text-lg font-semibold text-secondary-blue tabular-nums sm:text-xl">{value}</span>
+  </div>
+)
+
 /** Everything about one booking, for the customer or the artisan, with what they can do next */
 const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSheetProps) => {
   const isArtisan = viewer === "artisan"
@@ -51,24 +60,36 @@ const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSh
             <JobRequest booking={booking} />
           </div>
 
-          <DetailSection title="Price">
-            <DetailRow label={isArtisan ? "Their budget" : "Your budget"}>{formatNairaAmount(booking.budget)}</DetailRow>
-            {booking.agreed_amount && (
-              <DetailRow label={isArtisan ? "Your price" : "Artisan's price"}>
-                {formatNairaAmount(booking.agreed_amount)}
-                {priceAboveBudget(booking) > 0 && ` (${formatNairaAmount(priceAboveBudget(booking))} above budget)`}
-              </DetailRow>
+          <div className="py-5">
+          <section className="flex flex-col gap-3 rounded-xl bg-[#F3F4F7] p-4">
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-secondary-blue">
+              <Wallet className="size-4" />
+              Price
+            </h4>
+            <div className="grid grid-cols-2 divide-x divide-black/10">
+              <PriceFigure label={isArtisan ? "Their budget" : "Your budget"} value={formatNairaAmount(booking.budget)} />
+              <PriceFigure
+                label={isArtisan ? "Your price" : "Artisan's price"}
+                value={booking.agreed_amount ? formatNairaAmount(booking.agreed_amount) : "Not set yet"}
+                className="pl-4"
+              />
+            </div>
+            {booking.agreed_amount && priceAboveBudget(booking) > 0 && (
+              <p className="text-xs text-hw-grey-500">{formatNairaAmount(priceAboveBudget(booking))} above the budget.</p>
             )}
             {!isArtisan && referralDiscount(booking) > 0 && (
-              <>
+              <div className="border-t border-black/10 pt-2">
                 <DetailRow label="Refer & earn discount" className="text-hw-text-green-solid">−{formatNairaAmount(referralDiscount(booking))}</DetailRow>
                 <DetailRow label={booking.status === "Accepted" ? "You'll pay" : "You paid"}>{formatNairaAmount(customerPays(booking))}</DetailRow>
-              </>
+              </div>
             )}
             {isArtisan && booking.agreed_amount && (
-              <DetailRow label="You receive">{formatNairaAmount(artisanEarnings(bookingPrice(booking)))}</DetailRow>
+              <div className="border-t border-black/10 pt-2">
+                <DetailRow label="You receive">{formatNairaAmount(artisanEarnings(bookingPrice(booking)))}</DetailRow>
+              </div>
             )}
-          </DetailSection>
+          </section>
+          </div>
 
           <AdvanceSection booking={booking} viewer={viewer} />
 

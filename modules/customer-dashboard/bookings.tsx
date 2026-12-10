@@ -1,19 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import Link from "next/link"
-import { Plus } from "lucide-react"
-import BookingList from "@/components/account/bookings/booking-list"
+import CountTabs from "@/components/account/count-tabs"
 import PageHeader from "@/components/account/page-header"
 import QueryContent from "@/components/account/query-content"
 import SectionCard from "@/components/account/section-card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useMyBookings } from "@/hooks/account/use-dashboard"
 import { filterByGroup, sortByRecent, type BookingGroup } from "@/lib/bookings"
-import { ACCOUNT_ROUTES } from "@/lib/routes"
 import NoBookingsYet from "./no-bookings-yet"
+import RecentBookings from "./recent-booking-card"
+import { PostRequestButton } from "./requests"
 
 const TABS: { value: BookingGroup | "all", label: string }[] = [
   { value: "all", label: "All" },
@@ -22,6 +18,9 @@ const TABS: { value: BookingGroup | "all", label: string }[] = [
   { value: "done", label: "Completed" },
   { value: "closed", label: "Closed" },
 ]
+
+// `!`: this project's `cn` doesn't merge Tailwind classes
+const sectionClass = "rounded-xl! ring-black/10!"
 
 const CustomerBookings = () => {
   const { data = [], isPending, isError, refetch } = useMyBookings()
@@ -34,31 +33,16 @@ const CustomerBookings = () => {
     <>
       <PageHeader
         title="My bookings"
-        description="Track every request, pay or turn down prices, confirm finished jobs, and report problems."
-        actions={
-          <Button render={<Link href={ACCOUNT_ROUTES.customerArtisans} />} nativeButton={false}>
-            <Plus data-icon="inline-start" />
-            New booking
-          </Button>
-        }
+        description="Track every job, pay or turn down prices, confirm finished work, and report problems."
+        actions={<PostRequestButton />}
       />
-      <SectionCard title="Bookings" contentClassName="flex flex-col gap-5">
-        <Tabs value={tab} onValueChange={(value) => setTab(value as BookingGroup | "all")}>
-          <div className="-mx-1 overflow-x-auto px-1 pb-1">
-            <TabsList>
-              {TABS.map(({ value, label }) => (
-                <TabsTrigger key={value} value={value} className="gap-2 px-3">
-                  {label}
-                  {!isPending && (
-                    <Badge variant="secondary" className="h-5 min-w-5 px-1.5 tabular-nums">
-                      {filterByGroup(bookings, value).length}
-                    </Badge>
-                  )}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </div>
-        </Tabs>
+      <SectionCard title="Bookings" className={sectionClass} contentClassName="flex flex-col gap-4">
+        <CountTabs
+          label="Bookings by status"
+          tabs={TABS.map((item) => ({ ...item, count: isPending ? undefined : filterByGroup(bookings, item.value).length }))}
+          value={tab}
+          onChange={setTab}
+        />
         <QueryContent
           isPending={isPending}
           isError={isError}
@@ -66,7 +50,7 @@ const CustomerBookings = () => {
           isEmpty={!visible.length}
           empty={<NoBookingsYet title={tab === "all" ? "No bookings yet" : `No ${tabLabel} bookings`} />}
         >
-          <BookingList bookings={visible} />
+          <RecentBookings bookings={visible} panel />
         </QueryContent>
       </SectionCard>
     </>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useState } from "react"
 import { LayoutGrid } from "lucide-react"
 import { AdvanceNotice } from "@/components/account/bookings/advance-section"
 import { BookingFacts } from "@/components/account/bookings/booking-list"
@@ -8,34 +8,29 @@ import BookingDetailsSheet from "@/components/account/bookings/booking-details-s
 import BookingStatusBadge from "@/components/account/bookings/booking-status-badge"
 import CategoryVisual from "@/components/shared/category-visual"
 import { Button } from "@/components/ui/button"
-import { useCategories } from "@/hooks/account/use-marketplace"
+import { useServiceVisuals } from "@/hooks/account/use-service-visuals"
 import { openAdvance } from "@/lib/advances"
 import { bookingMeta, bookingPrice, bookingTitle } from "@/lib/bookings"
 import { formatNairaAmount } from "@/lib/format"
 import { CATEGORY_LINKS } from "@/modules/site/categories-details/data"
 import type { Booking } from "@/types/account/dashboard"
-
-/** Each service name's category photo (or icon), from the API's catalogue */
-const useServiceVisuals = () => {
-  const { data: categories } = useCategories()
-  return useMemo(() => {
-    const visuals = new Map<string, (typeof CATEGORY_LINKS)[number]>()
-    categories?.forEach((category) => {
-      const link = CATEGORY_LINKS.find(({ name }) => name === category.name)
-      if (link) category.service.forEach(({ name }) => visuals.set(name, link))
-    })
-    return visuals
-  }, [categories])
-}
+import { softButton } from "./requests"
 
 interface RecentBookingCardProps {
   booking: Booking
   visual?: (typeof CATEGORY_LINKS)[number]
+  /** The price, note and button in a grey panel (My bookings), rather than beside a rule (the overview) */
+  panel?: boolean
   onOpen: () => void
 }
 
-const RecentBookingCard = ({ booking, visual, onOpen }: RecentBookingCardProps) => {
+const RecentBookingCard = ({ booking, visual, panel, onOpen }: RecentBookingCardProps) => {
   const hasAdvance = !!openAdvance(booking.advance?.requests)
+  const note = hasAdvance ? (
+    <AdvanceNotice booking={booking} viewer="customer" className="font-normal" />
+  ) : (
+    <p className={`line-clamp-3 text-xs leading-snug ${panel ? "text-hw-grey-700" : "font-light text-hw-secondary"}`}>{bookingMeta(booking.status).hint}</p>
+  )
 
   return (
     <article className="flex flex-col gap-4 rounded-xl border border-black/15 bg-white p-3.5 sm:flex-row sm:items-stretch">
@@ -54,25 +49,33 @@ const RecentBookingCard = ({ booking, visual, onOpen }: RecentBookingCardProps) 
         )}
       </div>
 
-      <div className="flex shrink-0 flex-col gap-3 border-t border-black/10 pt-3 sm:w-44 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
-        <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-start">
-          <span className="text-base font-semibold text-hw-grey-900 tabular-nums">{formatNairaAmount(bookingPrice(booking))}</span>
-          <Button size="sm" className="h-7 px-5 text-xs" onClick={onOpen}>
-            Details
-          </Button>
+      {panel ? (
+        <div className="flex shrink-0 flex-col gap-3 border-t border-black/10 pt-3 sm:w-56 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3.5">
+          <div className="flex h-full flex-col items-start gap-2 rounded-lg bg-[#F7F7F9] p-3">
+            <span className="text-lg font-semibold text-hw-grey-900 tabular-nums">{formatNairaAmount(bookingPrice(booking))}</span>
+            {note}
+            <Button variant="secondary" size="sm" className={`mt-auto ${softButton}`} onClick={onOpen}>
+              View details
+            </Button>
+          </div>
         </div>
-        {hasAdvance ? (
-          <AdvanceNotice booking={booking} viewer="customer" className="font-normal" />
-        ) : (
-          <p className="line-clamp-3 text-xs leading-snug font-light text-hw-secondary">{bookingMeta(booking.status).hint}</p>
-        )}
-      </div>
+      ) : (
+        <div className="flex shrink-0 flex-col gap-3 border-t border-black/10 pt-3 sm:w-44 sm:border-t-0 sm:border-l sm:pt-0 sm:pl-5">
+          <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-start">
+            <span className="text-base font-semibold text-hw-grey-900 tabular-nums">{formatNairaAmount(bookingPrice(booking))}</span>
+            <Button size="sm" className="h-7 px-5 text-xs" onClick={onOpen}>
+              Details
+            </Button>
+          </div>
+          {note}
+        </div>
+      )}
     </article>
   )
 }
 
-/** The latest bookings as photo cards; Details opens the full booking */
-const RecentBookings = ({ bookings }: { bookings: Booking[] }) => {
+/** Bookings as photo cards; Details opens the full booking */
+const RecentBookings = ({ bookings, panel }: { bookings: Booking[], panel?: boolean }) => {
   const visuals = useServiceVisuals()
   const [openId, setOpenId] = useState<number | null>(null)
   // Looked up by id, so the sheet shows the booking as it changes (e.g. after paying)
@@ -86,6 +89,7 @@ const RecentBookings = ({ bookings }: { bookings: Booking[] }) => {
             key={booking.id}
             booking={booking}
             visual={visuals.get(booking.services[0])}
+            panel={panel}
             onOpen={() => setOpenId(booking.id)}
           />
         ))}
