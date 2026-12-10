@@ -90,3 +90,4 @@ export { default as gameDev } from "./game-development.webp";
 export { default as ITconsulting } from "./IT-consultant.webp";
 export { default as gadgetRepair } from "./gadgets-repairs.webp";
 export { default as notFoundIcon } from "./not-found.webp";
+export { default as findArtisanHero } from "./find-artisan-hero.jpg";

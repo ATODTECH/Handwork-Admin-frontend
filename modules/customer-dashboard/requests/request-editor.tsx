@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { ArrowLeft, ClipboardX, Lock, UserRoundX } from "lucide-react"
 import EmptyState from "@/components/account/empty-state"
+import PageBreadcrumb from "@/components/account/page-breadcrumb"
 import PageHeader from "@/components/account/page-header"
 import QueryContent from "@/components/account/query-content"
 import { UseAvatar } from "@/components/shared/use-avatar"
@@ -16,7 +17,16 @@ import { artisanName } from "@/lib/marketplace"
 import { isEditable } from "@/lib/requests"
 import { ACCOUNT_ROUTES, customerArtisanRoute } from "@/lib/routes"
 import RequestForm from "./request-form"
+import RequestGuidance from "./request-guidance"
 import { BackToRequests } from "./request-page"
+
+/** The form with "how it works" beside it on wide screens */
+const WithGuidance = ({ providerName, children }: { providerName?: string, children: React.ReactNode }) => (
+  <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_19.5rem]">
+    {children}
+    <RequestGuidance providerName={providerName} />
+  </div>
+)
 
 /** "Request a quote": the same form, sent privately to one provider */
 const QuoteRequest = ({ providerId }: { providerId: string }) => {
@@ -59,9 +69,11 @@ const QuoteRequest = ({ providerId }: { providerId: string }) => {
                   </span>
                 </div>
               </Card>
-              <RequestForm
-                provider={{ id: provider.id, firstName: provider.first_name, serviceIds: provider.skill.services.map(({ id }) => id) }}
-              />
+              <WithGuidance providerName={provider.first_name}>
+                <RequestForm
+                  provider={{ id: provider.id, firstName: provider.first_name, serviceIds: provider.skill.services.map(({ id }) => id) }}
+                />
+              </WithGuidance>
             </>
           )}
         </QueryContent>
@@ -76,12 +88,16 @@ export const NewRequest = ({ providerId }: { providerId?: string }) =>
     <QuoteRequest providerId={providerId} />
   ) : (
     <>
-      <BackToRequests />
-      <PageHeader
-        title="Post a request"
-        description="Describe what you need. Artisans who offer it will send you offers with their price and timing."
-      />
-      <RequestForm />
+      <div className="flex flex-col gap-2.5">
+        <PageBreadcrumb parent={{ label: "My requests", href: ACCOUNT_ROUTES.customerRequests }} current="Post a request" />
+        <h1 className="text-[28px] leading-tight font-bold tracking-tight text-secondary-blue">Post a request</h1>
+        <p className="text-[15px] text-[#535E77]">
+          Describe the job once. Artisans who offer that service can respond with their price and timing.
+        </p>
+      </div>
+      <WithGuidance>
+        <RequestForm />
+      </WithGuidance>
     </>
   )
 

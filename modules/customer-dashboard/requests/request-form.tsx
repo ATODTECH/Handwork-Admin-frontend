@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react"
 import { useFormik } from "formik"
-import { CircleAlert, ShieldCheck } from "lucide-react"
-import SectionCard from "@/components/account/section-card"
+import { ArrowRight, CircleAlert, Lock } from "lucide-react"
+import NumberedSection from "@/components/account/numbered-section"
 import ChoiceCardGroup from "@/components/form/choice-card-group"
 import ComboboxField from "@/components/form/combobox-field"
 import DateField from "@/components/form/date-field"
@@ -47,6 +47,16 @@ const API_FIELDS: Record<string, Exclude<keyof RequestFormValues, "details">> = 
   deadline: "deadline",
   urgency: "urgency",
 }
+
+// The design's 13px navy labels, for every field in the form
+const FORM_LABELS = "[&_[data-slot=field-label]]:text-[13px] [&_[data-slot=field-label]]:font-semibold [&_[data-slot=field-label]]:text-secondary-blue"
+
+const PrivacyNote = ({ children }: { children: React.ReactNode }) => (
+  <p className="flex items-start gap-2 text-xs leading-[18px] text-[#535E77]">
+    <Lock className="mt-0.5 size-3.5 shrink-0" />
+    {children}
+  </p>
+)
 
 const NairaAddon = <span className="text-hw-grey-700">₦</span>
 const STATE_OPTIONS = NIGERIAN_STATES.map((state) => ({ value: state, label: state }))
@@ -196,19 +206,20 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
   }
 
   return (
-    <form noValidate onSubmit={formik.handleSubmit} className="flex flex-col gap-6" aria-busy={submitting}>
-      <SectionCard
-        title="What do you need?"
+    <form noValidate onSubmit={formik.handleSubmit} className={`flex min-w-0 flex-col gap-4 ${FORM_LABELS}`} aria-busy={submitting}>
+      <NumberedSection
+        step={1}
+        title="Job details"
         description={
           provider
             ? `Only ${provider.firstName}'s services are listed. Only ${provider.firstName} will see this request.`
             : isPrivate
               ? "This request was sent to one artisan only."
-              : "Pick the closest service. Artisans who offer it will see your request. Can't find it? Choose \"Something else\" or \"Not listed\" and tell us what you need."
+              : "Choose the closest service. If you can't find it, select “Something else” or “Not listed”."
         }
       >
-        <FieldGroup className="gap-6">
-          <div className="grid gap-6 sm:grid-cols-2">
+        <FieldGroup className="gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-3">
             <ComboboxField
               {...fieldState(formik, "categoryId")}
               label="Category"
@@ -254,8 +265,8 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
 
           <ChoiceCardGroup
             {...fieldState(formik, "jobType")}
+            variant="pill"
             legend="What kind of job is it?"
-            columns={3}
             options={JOB_TYPE_OPTIONS}
             value={values.jobType}
             onValueChange={(jobType) => setFieldValue("jobType", jobType)}
@@ -270,13 +281,13 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
 
           <TextareaField
             {...textFieldProps(formik, "description")}
-            label="Describe it"
-            placeholder="What's needed, what's wrong, what you've tried, anything an artisan should know to give you a fair price."
+            label="Description"
+            placeholder="Describe what you need, what you've tried, and anything that could affect the price."
             maxLength={DESCRIPTION_MAX}
           />
 
           {detailFields.length > 0 && (
-            <div className="grid gap-6 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-3">
               {detailFields.map(({ key, placeholder }) => {
                 const id = `detail-${key.replace(/\W+/g, "-").toLowerCase()}`
                 return (
@@ -301,6 +312,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
 
           <ChoiceCardGroup
             {...fieldState(formik, "materials")}
+            variant="tile"
             legend="Who provides the materials?"
             columns={2}
             options={MATERIALS_OPTIONS}
@@ -308,13 +320,101 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
             onValueChange={(materials) => setFieldValue("materials", materials)}
           />
         </FieldGroup>
-      </SectionCard>
+      </NumberedSection>
 
-      <SectionCard
+      <NumberedSection step={2} title="Location">
+        <FieldGroup className="gap-5">
+          <ChoiceCardGroup
+            {...fieldState(formik, "fulfilment")}
+            variant="tile"
+            legend="How should it be done?"
+            columns={3}
+            options={FULFILMENT_OPTIONS}
+            value={values.fulfilment}
+            onValueChange={(fulfilment) => setFieldValue("fulfilment", fulfilment)}
+          />
+          {values.fulfilment !== "REMOTE" && (
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-3">
+              <ComboboxField
+                {...fieldState(formik, "state")}
+                label={values.fulfilment === "DELIVERY" ? "Deliver to (state)" : "State"}
+                placeholder="Choose the state"
+                options={STATE_OPTIONS}
+                value={values.state || null}
+                onValueChange={(state) => setFieldValue("state", state ?? "")}
+                onTouch={touch(formik, "state")}
+              />
+              <FormField {...textFieldProps(formik, "city")} label="City or area" placeholder="e.g. Yaba" maxLength={60} />
+            </div>
+          )}
+          {values.fulfilment === "ON_SITE" && (
+            <>
+              <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_16rem] sm:gap-3">
+                <FormField
+                  {...textFieldProps(formik, "address")}
+                  label="Address"
+                  placeholder="House number, street and area"
+                  autoComplete="street-address"
+                />
+                <FormField
+                  {...textFieldProps(formik, "landmark")}
+                  label="Nearest landmark (optional)"
+                  placeholder="e.g. Opposite Shoprite"
+                  maxLength={120}
+                />
+              </div>
+              <PrivacyNote>Only the artisan whose offer you accept will see your address and landmark.</PrivacyNote>
+            </>
+          )}
+        </FieldGroup>
+      </NumberedSection>
+
+      <NumberedSection step={3} title="Budget and timing" optional description="A budget and preferred date help artisans send realistic offers.">
+        <FieldGroup className="gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 sm:gap-3">
+            <FormField {...textFieldProps(formik, "budgetMin", { digits: true })} label="Lowest budget" placeholder="10000" startAddon={NairaAddon} />
+            <FormField {...textFieldProps(formik, "budgetMax", { digits: true })} label="Highest budget" placeholder="25000" startAddon={NairaAddon} />
+          </div>
+          <Field orientation="horizontal">
+            <Checkbox
+              id="budgetFlexible"
+              checked={values.budgetFlexible}
+              disabled={submitting}
+              onCheckedChange={(checked) => setFieldValue("budgetFlexible", checked === true)}
+            />
+            <FieldLabel htmlFor="budgetFlexible" className="font-medium!">
+              My budget is flexible for the right artisan
+            </FieldLabel>
+          </Field>
+          <div className="grid gap-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-3">
+            <DateField
+              {...fieldState(formik, "deadline")}
+              label="Needed by"
+              disablePast
+              value={values.deadline}
+              onValueChange={(deadline) => setFieldValue("deadline", deadline)}
+              onTouch={touch(formik, "deadline")}
+            />
+            <ChoiceCardGroup
+              {...fieldState(formik, "urgency")}
+              variant="pill"
+              optionClassName="min-h-11! px-3!"
+              legend="How urgent is it?"
+              options={URGENCY_OPTIONS}
+              value={values.urgency}
+              onValueChange={(urgency) => setFieldValue("urgency", urgency)}
+            />
+          </div>
+        </FieldGroup>
+      </NumberedSection>
+
+      <NumberedSection
+        step={4}
         title="Photos and videos"
-        description={`Show ${provider ? provider.firstName : "artisans"} what you need, so they can quote without visiting first. Optional, but it gets better offers.`}
+        optional
+        description={`A clear photo or short video can help ${provider ? provider.firstName : "artisans"} quote without visiting first.`}
       >
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3">
           <MediaDropzone
             name="media"
             label="Add photos or videos"
@@ -332,97 +432,9 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
               setMedia((items) => items.map((item) => (item.key === key ? { ...item, private: !item.private } : item)))
             }
           />
-          <p className="flex items-start gap-2 text-xs text-hw-grey-500">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-hw-secondary" />
-            Leave out faces, documents, house numbers and anything else personal. Mark a file private to show it only to the
-            artisan you choose.
-          </p>
+          <PrivacyNote>Leave out faces, documents and house numbers. Mark a file private to show it only to the artisan you choose.</PrivacyNote>
         </div>
-      </SectionCard>
-
-      <SectionCard title="Where">
-        <FieldGroup className="gap-6">
-          <ChoiceCardGroup
-            {...fieldState(formik, "fulfilment")}
-            legend="How should it be done?"
-            columns={3}
-            options={FULFILMENT_OPTIONS}
-            value={values.fulfilment}
-            onValueChange={(fulfilment) => setFieldValue("fulfilment", fulfilment)}
-          />
-          {values.fulfilment !== "REMOTE" && (
-            <div className="grid gap-6 sm:grid-cols-2">
-              <ComboboxField
-                {...fieldState(formik, "state")}
-                label={values.fulfilment === "DELIVERY" ? "Deliver to (state)" : "State"}
-                placeholder="Choose the state"
-                options={STATE_OPTIONS}
-                value={values.state || null}
-                onValueChange={(state) => setFieldValue("state", state ?? "")}
-                onTouch={touch(formik, "state")}
-              />
-              <FormField {...textFieldProps(formik, "city")} label="City or area" placeholder="e.g. Yaba" maxLength={60} />
-            </div>
-          )}
-          {values.fulfilment === "ON_SITE" && (
-            <FormField
-              {...textFieldProps(formik, "address")}
-              label="Address"
-              placeholder="House number, street and area"
-              autoComplete="street-address"
-              description="Only the artisan whose offer you accept will see it."
-            />
-          )}
-          {values.fulfilment === "ON_SITE" && (
-            <FormField
-              {...textFieldProps(formik, "landmark")}
-              label="Nearest landmark (optional)"
-              placeholder="e.g. Opposite Shoprite, behind the mosque"
-              maxLength={120}
-              description="Helps the artisan find you. Shared with the address."
-            />
-          )}
-        </FieldGroup>
-      </SectionCard>
-
-      <SectionCard title="Budget and timing" description="Both are optional, but they help artisans send realistic offers.">
-        <FieldGroup className="gap-6">
-          <div className="grid gap-6 sm:grid-cols-2">
-            <FormField {...textFieldProps(formik, "budgetMin", { digits: true })} label="Lowest budget" placeholder="10000" startAddon={NairaAddon} />
-            <FormField {...textFieldProps(formik, "budgetMax", { digits: true })} label="Highest budget" placeholder="25000" startAddon={NairaAddon} />
-          </div>
-          <Field orientation="horizontal">
-            <Checkbox
-              id="budgetFlexible"
-              checked={values.budgetFlexible}
-              disabled={submitting}
-              onCheckedChange={(checked) => setFieldValue("budgetFlexible", checked === true)}
-            />
-            <FieldLabel htmlFor="budgetFlexible" className="font-normal">
-              My budget is flexible for the right artisan
-            </FieldLabel>
-          </Field>
-          <div className="grid gap-6 sm:grid-cols-2">
-            <DateField
-              {...fieldState(formik, "deadline")}
-              label="Needed by (optional)"
-              disablePast
-              value={values.deadline}
-              onValueChange={(deadline) => setFieldValue("deadline", deadline)}
-              onTouch={touch(formik, "deadline")}
-              description="A preference: nothing is agreed until you accept an offer."
-            />
-          </div>
-          <ChoiceCardGroup
-            {...fieldState(formik, "urgency")}
-            legend="How urgent is it?"
-            columns={3}
-            options={URGENCY_OPTIONS}
-            value={values.urgency}
-            onValueChange={(urgency) => setFieldValue("urgency", urgency)}
-          />
-        </FieldGroup>
-      </SectionCard>
+      </NumberedSection>
 
       {formError && (
         <p role="alert" className="flex items-start gap-2 rounded-lg bg-[#FFF0EF] px-3 py-2.5 text-sm text-[#C2271D]">
@@ -431,34 +443,47 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
         </p>
       )}
 
-      <div className="flex flex-col-reverse justify-end gap-3 border-t border-hw-border pt-5 sm:flex-row">
-        {published ? (
-          <SubmitButton pending={submitting} pendingText="Saving…" className="h-11 w-full px-5 sm:w-auto" onClick={() => chooseIntent("draft")}>
-            Save changes
-          </SubmitButton>
-        ) : (
-          <>
-            <SubmitButton
-              variant="outline"
-              pending={submitting && pendingIntent === "draft"}
-              pendingText="Saving…"
-              disabled={submitting}
-              className="h-11 w-full px-5 sm:w-auto"
-              onClick={() => chooseIntent("draft")}
-            >
-              Save as draft
+      <div className="flex flex-col gap-3 rounded-xl border border-[#E0E5F0] bg-white px-4 py-3 sm:flex-row sm:items-center">
+        <div className="flex flex-1 flex-col gap-0.5">
+          {published ? (
+            <p className="text-[13px] font-semibold text-secondary-blue">Artisans who already sent an offer are told about your changes.</p>
+          ) : (
+            <>
+              <p className="text-[13px] font-semibold text-secondary-blue">Not ready to publish?</p>
+              <p className="text-xs text-[#535E77]">Save a draft and finish it later.</p>
+            </>
+          )}
+        </div>
+        <div className="flex flex-col-reverse gap-2 sm:flex-row">
+          {published ? (
+            <SubmitButton pending={submitting} pendingText="Saving…" className="h-10.5 w-full px-4 sm:w-auto" onClick={() => chooseIntent("draft")}>
+              Save changes
             </SubmitButton>
-            <SubmitButton
-              pending={submitting && pendingIntent === "publish"}
-              pendingText={provider ? "Sending…" : "Publishing…"}
-              disabled={submitting}
-              className="h-11 w-full px-5 sm:w-auto"
-              onClick={() => chooseIntent("publish")}
-            >
-              {provider ? `Send to ${provider.firstName}` : isPrivate ? "Send request" : "Publish request"}
-            </SubmitButton>
-          </>
-        )}
+          ) : (
+            <>
+              <SubmitButton
+                variant="outline"
+                pending={submitting && pendingIntent === "draft"}
+                pendingText="Saving…"
+                disabled={submitting}
+                className="h-10.5 w-full px-4 sm:w-auto"
+                onClick={() => chooseIntent("draft")}
+              >
+                Save as draft
+              </SubmitButton>
+              <SubmitButton
+                pending={submitting && pendingIntent === "publish"}
+                pendingText={provider ? "Sending…" : "Publishing…"}
+                disabled={submitting}
+                className="h-10.5 w-full px-4 sm:w-auto"
+                onClick={() => chooseIntent("publish")}
+              >
+                {provider ? `Send to ${provider.firstName}` : isPrivate ? "Send request" : "Publish request"}
+                {!(submitting && pendingIntent === "publish") && <ArrowRight data-icon="inline-end" />}
+              </SubmitButton>
+            </>
+          )}
+        </div>
       </div>
     </form>
   )

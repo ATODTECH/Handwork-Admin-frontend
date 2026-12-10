@@ -6,10 +6,15 @@ import { CATEGORY_LINKS } from "@/modules/site/categories-details/data"
 
 const tileClass = "group relative flex aspect-4/3 overflow-hidden rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-hw-primary/50"
 
+interface CategoryGridProps {
+  /** Show only the first few categories, without the "Browse all" tile */
+  limit?: number
+}
+
 /** Photo tiles opening Find an artisan, filtered to that category */
-const CategoryGrid = () => (
-  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
-    {CATEGORY_LINKS.map(({ id, name, image, icon }) => (
+const CategoryGrid = ({ limit }: CategoryGridProps) => (
+  <div className={`grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-5 ${limit ? "" : "sm:grid-cols-3"}`}>
+    {CATEGORY_LINKS.slice(0, limit).map(({ id, name, image, icon }) => (
       <Link key={id} href={{ pathname: ACCOUNT_ROUTES.customerArtisans, query: { category: name } }} className={tileClass}>
         <CategoryVisual
           image={image}
@@ -25,14 +30,14 @@ const CategoryGrid = () => (
         </span>
       </Link>
     ))}
-    <Link href={ACCOUNT_ROUTES.customerArtisans} className={`${tileClass} items-center justify-center bg-[#FEF1ED] text-hw-primary ring-1 ring-hw-primary/15`}>
+    {!limit && <Link href={ACCOUNT_ROUTES.customerArtisans} className={`${tileClass} items-center justify-center bg-[#FEF1ED] text-hw-primary ring-1 ring-hw-primary/15`}>
       <span className="flex flex-col items-center gap-2 text-sm font-semibold">
         <span className="flex size-11 items-center justify-center rounded-xl bg-white shadow-sm transition-transform group-hover:scale-110">
           <LayoutGrid className="size-5" />
         </span>
         Browse all
       </span>
-    </Link>
+    </Link>}
   </div>
 )
 

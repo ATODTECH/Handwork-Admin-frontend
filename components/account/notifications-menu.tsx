@@ -14,7 +14,7 @@ const NotificationsMenu = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" size="icon" className="relative rounded-full" aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`} />}
+        render={<Button variant="ghost" size="icon" className="relative size-9.5 rounded-lg bg-[#F7F8FF] hover:bg-[#ECEEFB]" aria-label={`Notifications${unread ? `, ${unread} unread` : ""}`} />}
       >
         <Bell className="size-5" />
         {unread > 0 && (
