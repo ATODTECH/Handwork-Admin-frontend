@@ -1,11 +1,10 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ChevronDown, ChevronUp, LogOut, Menu, UserRound, X } from "lucide-react"
-import { siteLogo } from "@/assets/site"
+import { LogoMark } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { useAccountProfile, useSignOut } from "@/hooks/site/use-auth"
 import { authDialog, useAuthDialog } from "@/hooks/site/use-auth-dialog"
@@ -67,8 +66,8 @@ export const TopBar = () => {
     <>
       <header id="topbar" className={`fixed top-0 inset-x-0 mx-auto max-w-[1920px] py-3 px-4 sm:px-16 xl:px-28 z-20 transition-[box-shadow,backdrop-filter] duration-300 ${hasScrolled ? "backdrop-blur-[6px] shadow-md" : isSolid ? "shadow-md" : ""} ${isScrolled ? "bg-secondary-blue" : isSolid ? "bg-primary-white" : ""}`}>
         <nav className="flex flex-row w-full items-center justify-between">
-          <Link href="/" className="outline-0">
-            <Image src={siteLogo} draggable={false} priority className="h-10 w-auto" alt="Logo" />
+          <Link href="/" className="outline-0" aria-label="Handwork Expert home">
+            <LogoMark className={`h-10 ${isSolid && !isScrolled ? "text-secondary-blue" : "text-white"}`} />
           </Link>
           {/* Desktop nav */}
           <div className={`hidden lg:flex items-center text-sm font-medium gap-8 ${isSolid && !isScrolled ? "text-gray-900" : "text-primary-white"}`}>
@@ -155,8 +154,8 @@ export const TopBar = () => {
           <div className="absolute inset-0 bg-black/50" onClick={closeDrawer} />
           <div className="relative h-full w-fit min-w-70 flex flex-col gap-2 bg-primary-white shadow-xl overflow-y-auto">
             <div className="flex justify-between items-center p-4 bg-secondary-blue">
-              <Link href="/" onClick={closeDrawer}>
-                <Image src={siteLogo} className="h-10 w-auto" alt="Logo" />
+              <Link href="/" onClick={closeDrawer} aria-label="Handwork Expert home">
+                <LogoMark className="h-10 text-white" />
               </Link>
               <button
                 onClick={closeDrawer}

@@ -1,6 +1,8 @@
 import Image from "next/image"
 import { joinAsArtisan } from "@/assets/site"
-import { StoreBadges } from "@/components/site/store-badges"
+import { JoinButton } from "@/components/site/join-button"
+// The mobile apps aren't out yet; bring the badges back when they are
+// import { StoreBadges } from "@/components/site/store-badges"
 
 export const JoinAsArtisan = () => (
   <section className="flex flex-col items-center w-full px-4 py-10 p-16 sm:px-16 xl:px-28 425xl:mb-12 sm:mb-28.5">
@@ -15,7 +17,8 @@ export const JoinAsArtisan = () => (
         <p className="flex flex-col font-normal text-sm leading-6 425xl:leading-relaxed 425xl:text-xl sm:text-2xl text-primary-text mb-4">
           Are you a skilled professional looking for more job opportunities? Join Handwork Expert today and connect with customers in need of your expertise.
         </p>
-        <StoreBadges className="mt-8" />
+        {/* <StoreBadges className="mt-8" /> */}
+        <JoinButton role="ARTISAN" label="Create your artisan profile" className="mt-6 self-center sm:self-start" />
       </div>
       {/* main image */}
       <div className="hidden sm:flex w-60 425xl:w-75 sm:w-[45%] h-auto">

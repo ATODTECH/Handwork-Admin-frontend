@@ -30,7 +30,7 @@ const AdminLogin = () => {
   return (
     <main className="flex min-h-screen items-center justify-center bg-hw-grey-200/40 px-4 py-10">
       <div className="flex w-full max-w-md flex-col items-center gap-8">
-        <LogoIndex />
+        <LogoIndex className="h-12" />
         <Card className="w-full">
           <CardHeader>
             <CardTitle className="text-xl text-hw-grey-900">Sign in to Admin</CardTitle>

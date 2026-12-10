@@ -3,7 +3,7 @@ import { siteMetadata } from '@/lib/site-metadata';
 
 export const metadata = siteMetadata({
   title: "About Us",
-  description: "Learn about Handwork Expert — our mission to connect users with trusted, verified artisans across Nigeria for reliable, professional home and business services.",
+  description: "Learn about Handwork Expert: a Nigerian marketplace connecting customers with skilled artisans for services and custom-made products, and helping artisans grow their businesses.",
   path: "/about-us",
 });
 

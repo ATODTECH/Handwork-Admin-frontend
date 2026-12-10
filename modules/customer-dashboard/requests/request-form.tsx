@@ -209,7 +209,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
     <form noValidate onSubmit={formik.handleSubmit} className={`flex min-w-0 flex-col gap-4 ${FORM_LABELS}`} aria-busy={submitting}>
       <NumberedSection
         step={1}
-        title="Job details"
+        title="Request Details"
         description={
           provider
             ? `Only ${provider.firstName}'s services are listed. Only ${provider.firstName} will see this request.`
@@ -369,7 +369,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
         </FieldGroup>
       </NumberedSection>
 
-      <NumberedSection step={3} title="Budget and timing" optional description="A budget and preferred date help artisans send realistic offers.">
+      <NumberedSection step={3} title="Budget & Timing" optional description="A budget and preferred date help artisans send realistic offers.">
         <FieldGroup className="gap-5">
           <div className="grid gap-5 sm:grid-cols-2 sm:gap-3">
             <FormField {...textFieldProps(formik, "budgetMin", { digits: true })} label="Lowest budget" placeholder="10000" startAddon={NairaAddon} />
@@ -410,7 +410,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
 
       <NumberedSection
         step={4}
-        title="Photos and videos"
+        title="Photos & Videos"
         optional
         description={`A clear photo or short video can help ${provider ? provider.firstName : "artisans"} quote without visiting first.`}
       >

@@ -1,15 +1,15 @@
 "use client"
 
-import { useRef, useState } from "react";
-import Image from "next/image";
+import { useState } from "react";
 import { FormikHelpers, useFormik } from "formik";
+import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 
-import { newsletter, callerIcon, emailIcon, locationIcon } from "@/assets/site";
 import { JoinNetwork } from "@/components/site/join-network";
+import { SITE_CONTACT, WHATSAPP_URL } from "@/lib/site-contact";
 
-import { ContactUsType, FieldConfig, FieldName, SubscribeType } from "@/types/site/contact-us";
-import { validationSchema, validationSubSchema } from "@/schema/validation-site";
-import { useContact, useSubscribe } from "@/hooks/site/use-contact";
+import { ContactUsType, FieldConfig, FieldName } from "@/types/site/contact-us";
+import { validationSchema } from "@/schema/validation-site";
+import { useContact } from "@/hooks/site/use-contact";
 
 const FIELDS: FieldConfig[] = [
   { name: "name", label: "Name" },
@@ -96,12 +96,77 @@ function Field({
 
 
 
+interface ContactMethod {
+  icon: LucideIcon
+  title: string
+  description: string
+  /** The detail itself: a number, address or link */
+  detail?: React.ReactNode
+  iconClassName?: string
+}
+
+const linkClass = "font-medium text-secondary-blue underline decoration-dotted underline-offset-4 hover:text-secondary-orange"
+
+const METHODS: ContactMethod[] = [
+  {
+    icon: Phone,
+    title: "Call us",
+    description: "Speak with our customer support team.",
+    detail: (
+      <>
+        <a href={`tel:${SITE_CONTACT.phone}`} className={linkClass}>{SITE_CONTACT.phone}</a>
+        <span className="mt-1 block text-primary-text">{SITE_CONTACT.hours.days}, {SITE_CONTACT.hours.time}</span>
+      </>
+    ),
+  },
+  {
+    icon: MessageCircle,
+    title: "Chat on WhatsApp",
+    description: "Get help straight from your phone.",
+    detail: <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>Start a chat</a>,
+    iconClassName: "bg-[#1DA851]",
+  },
+  {
+    icon: Mail,
+    title: "Email us",
+    description: "For enquiries, help and feedback.",
+    detail: <a href={`mailto:${SITE_CONTACT.email}`} className={`${linkClass} break-all`}>{SITE_CONTACT.email}</a>,
+  },
+  {
+    icon: MapPin,
+    title: "Our location",
+    description: "Connecting customers and skilled professionals across Nigeria.",
+    detail: (
+      <>
+        <span className="block font-medium text-primary-text">{SITE_CONTACT.city}</span>
+        <span className="block">{SITE_CONTACT.address}</span>
+      </>
+    ),
+  },
+]
+
+/** Phone, WhatsApp, email and address, one under the other */
+const ContactMethods = () => (
+  <ul className="flex flex-col divide-y divide-black/8 rounded-2xl border border-black/8 px-5 shadow-[0px_4px_25px_#0000000D] sm:px-6">
+    {METHODS.map(({ icon: Icon, title, description, detail, iconClassName = "bg-secondary-blue" }) => (
+      <li key={title} className="flex items-start gap-4 py-5 sm:py-6">
+        <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl text-primary-white ${iconClassName}`}>
+          <Icon className="size-5" />
+        </span>
+        <div className="flex min-w-0 flex-col gap-1 text-sm text-primary-text/75">
+          <span className="text-base font-semibold text-primary-text">{title}</span>
+          <span>{description}</span>
+          {detail && <div className="mt-1">{detail}</div>}
+        </div>
+      </li>
+    ))}
+  </ul>
+)
+
 export const ContentContactIndex = () => {
   const { mutate: contactSubmit, isPending: isSavingContact } = useContact()
-  const { mutate: subscribeUser, isPending: isSavingSubscribe } = useSubscribe()
   const [focusedField, setFocusedField] = useState<FieldName | null>(null);
-  const subRef = useRef<HTMLInputElement>(null)
-  
+
   const formik = useFormik<ContactUsType>({
     initialValues: {
       name: "",
@@ -113,18 +178,6 @@ export const ContentContactIndex = () => {
     onSubmit: async (values: ContactUsType, { resetForm }: FormikHelpers<ContactUsType>) => {
       contactSubmit(values)
       resetForm();
-    },
-  });
-
-  const subscribe = useFormik<SubscribeType>({
-    initialValues: {
-      email: "",
-    },
-    validationSchema: validationSubSchema,
-    onSubmit: async (values: SubscribeType, { resetForm }: FormikHelpers<SubscribeType>) => {
-      subscribeUser(values)
-      if (subRef.current) subRef.current.value = ""
-      resetForm()
     },
   });
 
@@ -144,87 +197,36 @@ export const ContentContactIndex = () => {
       onChange={formik.handleChange}
     />
   );
-  
+
   return (
     <section className="w-full flex flex-col items-center relative px-4 p-16 sm:px-16 xl:px-28">
       <div className="flex flex-col w-full lg:max-w-[90%] items-center bg-primary-white">
-        <div className="flex flex-col w-[90%] md:w-full my-26">
-          <h3 id="report" className="font-semibold text-center sm:text-start text-2xl 425xl:text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-14 tracking-[2%] text-secondary-orange mb-6.25">GET IN TOUCH</h3>
-          <div className="flex flex-col items-center md:items-start md:flex-row justify-between w-full gap-15 rounded-[25px] ">
-            <div className="w-full ">
-              <form 
-              noValidate
-              onSubmit={formik.handleSubmit}>
-                <div className="flex flex-col gap-x-4 sm:flex-row">
-                  {FIELDS.map(renderField)}
-                </div>
-                {renderField(EMAIL_FIELD)}
-                {renderField(MESSAGE_FIELD)}
-                <button
-                  type="submit"
-                  disabled={formik.isSubmitting || isSavingContact || isSavingSubscribe}
-                  className="w-fit rounded-xl tracking-[2%] mt-4 bg-secondary-blue px-10 py-3 text-sm font-bold text-white transition-opacity disabled:cursor-not-allowed hover:opacity-90"
-                >
-                  Submit
-                </button>
-              </form>
-            </div>
-            <div className="relative overflow-hidden rounded-2xl h-auto w-[90%] md:w-140 my-16 md:my-0">
-              <Image
-              src={newsletter}
-              alt="newsletter"
-              className="relative w-full h-full object-cover object-top-left"/>
-              {/* change back to form */}
-              <form noValidate onSubmit={subscribe.handleSubmit} className="absolute flex flex-col -bottom-6 left-1/2 -translate-1/2 w-[85%] gap-2">
-                <input type="email" name="email" id="email" placeholder="Email" ref={subRef} onChange={subscribe.handleChange}
-                className=" bg-primary-white outline-0 text-sm py-3 px-2 rounded-xl placeholder:text-black placeholder:text-sm" />
-                <button type="submit" disabled={subscribe.isSubmitting || isSavingSubscribe || isSavingContact} className=" w-full rounded-xl tracking-[2%] bg-secondary-blue px-10 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 cursor-pointer disabled:cursor-not-allowed">Subscribe</button>
-              </form>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-col sm:grid items-center justify-center sm:grid-cols-2 lg:grid-cols-3 gap-6.25 lg:gap-11.25 w-full 425xl:w-auto max-w-[90%] md:max-w-full text-[1rem] my-16">
-          <div className="flex flex-col justify-between h-full max-h-120.5 w-full max-w-75 lg:max-w-130.75 py-8.5 425xl:py-10.5 px-5 text-primary-white rounded-[15px] bg-secondary-blue">
-            <div className="flex self-center items-center w-fit mb-6 lg:mb-10.5 p-2 gap-4">
-              <div className=" h-auto w-12 ">
-                <Image src={callerIcon} alt="contact us" className="w-full h-full object-cover" />
-              </div>
-              <span className=" text-[1rem] font-bold break-all">+23430601026</span>
-            </div>
-            <div className="flex flex-col h-full gap-2">
-              <p className=" font-normal text-sm ">
-                Monday to Friday: 8:00am - 5:30pm
-              </p>
-              <p className=" font-normal text-sm ">
-                Saturdays: 8:00am - 5:30pm
-              </p>
-            </div>
-          </div>
-          <div className="flex flex-col justify-between items-center h-full max-h-120.5 w-full max-w-75 lg:max-w-130.75 py-8.5 425xl:py-10.5 px-5 text-primary-white rounded-[15px] bg-[#B9C0DB] ">
-            <div className="flex items-center w-fit mb-6 lg:mb-10.5 p-2 gap-4">
-              <div className=" h-auto w-12 ">
-                <Image src={emailIcon} alt="email" className="w-full h-full object-cover" />
-              </div>
-              <span className=" text-[1rem] font-bold break-all">support@handworkexpert.com</span>
-            </div>
-            <p className=" font-normal text-sm">
-              Have questions or need assistance? Reach out to us, we’re here to help.
-            </p>
-          </div>
-          <div className="flex flex-col justify-between items-center h-full max-h-120.5 w-full max-w-75 lg:max-w-130.75 py-8.5 425xl:py-10.5 px-5 text-primary-white rounded-[15px] sm:col-span-2 sm:mx-auto lg:col-span-1 lg:mx-0 bg-[#5627194D] ">
-            <div className="flex items-center w-fit mb-6 lg:mb-10.5 p-2 gap-4">
-              <div className=" h-auto w-12 ">
-                <Image src={locationIcon} alt="location" className="w-full h-full object-cover" />
-              </div>
-              <span className=" text-[1rem] font-bold break-all">Location: Lagos. NG</span>
-            </div>
-            <p className=" font-normal text-sm">
-              No 40, Babs-williams close, off san bus stop. Lekki
-            </p>
-          </div>
-        </div>
+        <div className="grid w-full items-start gap-10 my-16 sm:my-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+          <ContactMethods />
 
-        {/* map was here previously */}
+          <div id="report" className="flex scroll-mt-24 flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <h2 className="font-semibold text-2xl 425xl:text-3xl sm:text-4xl text-secondary-orange">Get in Touch</h2>
+              <p className="text-sm leading-6 text-primary-text/80 425xl:text-base 425xl:leading-7">
+                Whether you&rsquo;re looking for an expert, posting a custom request, managing a booking, growing your business or dealing with a problem, we&rsquo;re here to help. Send us a message and our support team will get back to you as soon as possible.
+              </p>
+            </div>
+            <form noValidate onSubmit={formik.handleSubmit} className="flex flex-col gap-1">
+              <div className="flex flex-col gap-x-4 sm:flex-row">
+                {FIELDS.map(renderField)}
+              </div>
+              {renderField(EMAIL_FIELD)}
+              {renderField(MESSAGE_FIELD)}
+              <button
+                type="submit"
+                disabled={formik.isSubmitting || isSavingContact}
+                className="mt-4 w-full rounded-lg bg-secondary-orange px-10 py-3.5 text-base font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-fit cursor-pointer"
+              >
+                Send message
+              </button>
+            </form>
+          </div>
+        </div>
 
         <JoinNetwork />
       </div>

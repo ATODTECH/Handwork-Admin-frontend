@@ -37,7 +37,7 @@ const StepCard = ({ image, title, description }: { image: StaticImageData, title
 )
 
 export const HowItWorks = () => (
-  <section className="w-full p-16 px-4 py-10 sm:px-16 xl:px-28 lg:mt-12">
+  <section id="how-it-works" className="scroll-mt-24 w-full p-16 px-4 py-10 sm:px-16 xl:px-28 lg:mt-12">
     <div className="flex flex-col my-16.25 sm:my-16.25">
       <h3 className="font-semibold text-center text-2xl 425xl:text-3xl sm:text-4xl lg:text-[2.75rem] text-secondary-orange mb-6.25">How It Works</h3>
       <div className="flex justify-center py-6 sm:py-12 sm:px-4 max-w-360 mx-auto">

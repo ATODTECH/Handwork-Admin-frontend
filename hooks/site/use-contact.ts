@@ -14,6 +14,6 @@ export const useSubscribe = () =>
   useMutation({
     ...subscribeMutation(),
     onSuccess: () => {
-      toast.success("Message successfully sent")
+      toast.success("Thanks for subscribing. Look out for our updates in your inbox.")
     },
   })
