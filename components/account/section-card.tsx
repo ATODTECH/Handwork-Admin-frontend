@@ -9,15 +9,16 @@ interface SectionCardProps {
   /** Top-right slot, e.g. a "View all" link */
   action?: React.ReactNode
   className?: string
+  titleClassName?: string
   contentClassName?: string
   children: React.ReactNode
 }
 
 /** A titled dashboard panel */
-const SectionCard = ({ id, title, description, action, className, contentClassName, children }: SectionCardProps) => (
+const SectionCard = ({ id, title, description, action, className, titleClassName, contentClassName, children }: SectionCardProps) => (
   <Card id={id} className={cn("gap-5 rounded-2xl shadow-none ring-hw-border", id && "scroll-mt-24", className)}>
     <CardHeader>
-      <CardTitle className="text-base font-semibold text-hw-grey-900">{title}</CardTitle>
+      <CardTitle className={cn("text-base font-semibold text-hw-grey-900", titleClassName)}>{title}</CardTitle>
       {description && <CardDescription>{description}</CardDescription>}
       {action && <CardAction>{action}</CardAction>}
     </CardHeader>

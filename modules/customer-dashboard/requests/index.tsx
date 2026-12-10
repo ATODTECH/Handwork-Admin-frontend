@@ -26,8 +26,13 @@ const TABS: { value: RequestGroup, label: string }[] = [
   { value: "closed", label: "Closed" },
 ]
 
-export const PostRequestButton = ({ label = "Post a request" }: { label?: string }) => (
-  <Button render={<Link href={ACCOUNT_ROUTES.customerNewRequest} />} nativeButton={false}>
+interface PostRequestButtonProps {
+  label?: string
+  variant?: React.ComponentProps<typeof Button>["variant"]
+}
+
+export const PostRequestButton = ({ label = "Post a request", variant }: PostRequestButtonProps) => (
+  <Button variant={variant} render={<Link href={ACCOUNT_ROUTES.customerNewRequest} />} nativeButton={false}>
     <Plus data-icon="inline-start" />
     {label}
   </Button>

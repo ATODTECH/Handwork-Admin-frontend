@@ -9,12 +9,11 @@ import { ACCOUNT_ROUTES } from "@/lib/routes"
 
 const customerNav = (unread: number, supportUnread: number): DashboardNavGroup[] => [
   {
-    label: "Menu",
     items: [
-      { title: "Overview", href: ACCOUNT_ROUTES.customerHome, icon: LayoutDashboard, exact: true },
+      { title: "Dashboard", href: ACCOUNT_ROUTES.customerHome, icon: LayoutDashboard, exact: true },
+      { title: "Find an artisan", href: ACCOUNT_ROUTES.customerArtisans, icon: Search },
       { title: "My requests", href: ACCOUNT_ROUTES.customerRequests, icon: ClipboardList },
       { title: "My bookings", href: ACCOUNT_ROUTES.customerBookings, icon: CalendarCheck },
-      { title: "Find an artisan", href: ACCOUNT_ROUTES.customerArtisans, icon: Search },
       { title: "Messages", href: ACCOUNT_ROUTES.customerMessages, icon: MessageSquareText, badge: unread },
       { title: "Payments", href: ACCOUNT_ROUTES.customerPayments, icon: CreditCard },
     ],
@@ -33,7 +32,7 @@ const CustomerShell = ({ children }: { children: React.ReactNode }) => {
   const unread = useUnreadMessages()
   const supportUnread = useUnreadTickets()
   return (
-    <DashboardShell nav={customerNav(unread, supportUnread)} supportHref={ACCOUNT_ROUTES.customerSupport}>
+    <DashboardShell nav={customerNav(unread, supportUnread)} showSupport={false}>
       {children}
     </DashboardShell>
   )

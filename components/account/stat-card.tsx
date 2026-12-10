@@ -13,19 +13,20 @@ interface StatCardProps {
   loading?: boolean
 }
 
+/** A headline figure: icon and label, then the number */
 const StatCard = ({ label, value, hint, icon: Icon, tone, loading }: StatCardProps) => (
-  <Card className="relative gap-3 rounded-2xl p-4 shadow-none ring-hw-border transition-shadow hover:shadow-md sm:gap-4 sm:p-5">
-    <div className="flex items-start justify-between gap-3">
-      <span className="text-xs text-hw-grey-500 sm:text-sm">{label}</span>
-      <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-xl sm:size-10", SEMANTIC_TONES[tone].icon)}>
-        <Icon className="size-5" />
+  <Card className="gap-2 rounded-lg p-4 shadow-none ring-black/10 sm:p-5">
+    <div className="flex items-center gap-3 sm:gap-4">
+      <span className={cn("flex size-7.5 shrink-0 items-center justify-center rounded-md", SEMANTIC_TONES[tone].icon)}>
+        <Icon className="size-4.5" />
       </span>
+      <span className="text-xs text-hw-grey-700 sm:text-sm">{label}</span>
     </div>
     <div className="flex flex-col gap-1">
       {loading ? (
-        <Skeleton className="h-8 w-20" />
+        <Skeleton className="h-9 w-20" />
       ) : (
-        <span className="text-xl font-semibold tracking-tight text-hw-grey-900 tabular-nums sm:text-2xl">{value}</span>
+        <span className="text-2xl font-medium tracking-tight text-hw-grey-900 tabular-nums sm:text-3xl">{value}</span>
       )}
       {hint && <span className="hidden text-xs text-hw-grey-500 sm:block">{hint}</span>}
     </div>

@@ -15,7 +15,8 @@ export interface DashboardNavItem {
 }
 
 export interface DashboardNavGroup {
-  label: string
+  /** Heading above the group; leave out for the main menu */
+  label?: string
   items: DashboardNavItem[]
 }
 

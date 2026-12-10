@@ -28,12 +28,12 @@ const UserMenu = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" className="h-10 gap-2 rounded-full px-1.5 sm:pr-3" />}>
-        <Avatar className="size-8">
+      <DropdownMenuTrigger render={<Button variant="ghost" className="h-9.5 gap-2 rounded-full bg-[#F7F8FF] px-1 hover:bg-[#ECEEFB] sm:pr-3" />}>
+        <Avatar className="size-7.5">
           {details?.profile_image && <AvatarImage src={details.profile_image} alt="" />}
           <AvatarFallback className="bg-secondary-blue text-xs font-semibold text-white">{initials(name)}</AvatarFallback>
         </Avatar>
-        <span className="hidden max-w-36 truncate text-sm font-medium text-hw-grey-900 sm:inline">{name}</span>
+        <span className="hidden max-w-36 truncate text-xs font-medium text-[#35383F] sm:inline">{name}</span>
         <ChevronDown className="hidden size-4 text-hw-grey-500 sm:inline" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">

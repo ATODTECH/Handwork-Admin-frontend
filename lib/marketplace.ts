@@ -38,3 +38,23 @@ export const filterArtisans = (artisans: PublicArtisan[], categories: ServiceCat
     return terms.every((term) => haystack.includes(term))
   })
 }
+
+export type ArtisanSort = "rating" | "reviews" | "price"
+
+export const ARTISAN_SORTS: { value: ArtisanSort, label: string }[] = [
+  { value: "rating", label: "Top rated" },
+  { value: "reviews", label: "Most reviewed" },
+  { value: "price", label: "Lowest price" },
+]
+
+const rating = (artisan: PublicArtisan) => artisan.review_summary?.average ?? 0
+const reviewCount = (artisan: PublicArtisan) => artisan.review_summary?.count ?? 0
+const startingPrice = (artisan: PublicArtisan) => (artisan.skill ? Number(artisan.skill.base_charge) : Infinity)
+
+/** A sorted copy; ties fall back to the number of reviews */
+export const sortArtisans = (artisans: PublicArtisan[], sort: ArtisanSort) =>
+  [...artisans].sort((a, b) => {
+    if (sort === "price") return startingPrice(a) - startingPrice(b)
+    if (sort === "rating") return rating(b) - rating(a) || reviewCount(b) - reviewCount(a)
+    return reviewCount(b) - reviewCount(a) || rating(b) - rating(a)
+  })
