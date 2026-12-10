@@ -1,11 +1,10 @@
 "use client"
 
 import { Fragment } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Headset, LogOut } from "lucide-react"
-import { logo } from "@/assets"
+import { Logo } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import {
   Sidebar,
@@ -59,10 +58,7 @@ const AppSidebar = ({ nav, onSignOut, showSupport = true, supportHref = "/contac
       <div className="contents font-site">
         <SidebarHeader className="px-3 pt-5 pb-3">
           <Link href="/" className="flex items-center gap-2 overflow-hidden" aria-label="Handwork Expert home">
-            <Image src={logo} alt="" className="h-9 w-auto shrink-0" priority />
-            <span className="truncate text-lg font-semibold tracking-tight text-white group-data-[collapsible=icon]:hidden">
-              HandworkExpert
-            </span>
+            <Logo tone="light" className="h-9 group-data-[collapsible=icon]:h-7" />
           </Link>
         </SidebarHeader>
 

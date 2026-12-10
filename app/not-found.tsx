@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
-import { notFoundIcon, siteLogo } from "@/assets/site"
+import { notFoundIcon } from "@/assets/site"
+import { Logo } from "@/components/logo"
 import { GoBackButton } from "@/components/site/go-back-button"
 
 const NotFound = () => {
@@ -9,7 +10,7 @@ const NotFound = () => {
       <header className="fixed top-0 backdrop-blur-[6px] w-screen max-w-[1920px] py-3 px-4 sm:px-16 xl:px-28 z-20 shadow-md bg-primary-white">
         <nav className="flex flex-row w-full items-center justify-between">
           <Link href="/" className="outline-0">
-            <Image src={siteLogo} draggable={false} className="h-10 w-auto" alt="Logo" />
+            <Logo className="h-10" />
           </Link>
           <div className="w-[21%] py-6"></div>
         </nav>

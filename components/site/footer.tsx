@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { siteLogo } from "@/assets/site"
+import { Logo } from "@/components/logo"
 import { ACCOUNT_ROUTES } from "@/lib/routes"
 import { SITE_CONTACT, WHATSAPP_URL } from "@/lib/site-contact"
 import { NewsletterForm } from "./newsletter-form"
@@ -59,8 +59,8 @@ export const Footer = () => (
     {/* Brand and newsletter */}
     <div className="grid w-full gap-10 border-b border-white/15 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
       <div className="flex flex-col gap-4">
-        <Link href="/" className="w-fit">
-          <Image src={siteLogo} alt="Handwork Expert home" className="h-14 w-auto" />
+        <Link href="/" className="w-fit" aria-label="Handwork Expert home">
+          <Logo tone="light" className="h-12" />
         </Link>
         <p className="text-2xl font-semibold">
           Trusted Hands. <span className="text-secondary-orange">Expert Work.</span>
@@ -95,7 +95,7 @@ export const Footer = () => (
     </div>
 
     <div className="flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:text-sm">
-      <span>© {new Date().getFullYear()} Handwork Expert. All rights reserved.</span>
+      <span>&copy; {new Date().getFullYear()} Handwork Expert. All rights reserved.</span>
       <span>{SITE_CONTACT.city}</span>
     </div>
 
