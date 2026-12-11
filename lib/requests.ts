@@ -1,19 +1,14 @@
 import type { SemanticTone } from "@/lib/tones"
+import { DOCUMENT_UPLOAD } from "@/lib/uploads"
 import type { Fulfilment, JobRequest, JobType, MaterialsChoice, RequestStage, RequestThread, Urgency } from "@/types/account/requests"
 
 /** Mirrors the API's limits on `POST /api/requests/{id}/attachments` */
 export const REQUEST_MEDIA = {
   image: { accept: ["image/jpeg", "image/png", "image/webp"], maxBytes: 10 * 1024 * 1024, max: 8 },
   video: { accept: ["video/mp4", "video/quicktime", "video/webm"], maxBytes: 50 * 1024 * 1024, max: 2 },
-  hint: "Photos (JPG, PNG, WebP) up to 10MB, videos (MP4, MOV, WebM) up to 50MB",
+  document: { accept: DOCUMENT_UPLOAD.accept, maxBytes: 10 * 1024 * 1024, max: 3 },
+  hint: `Photos (JPG, PNG, WebP) up to 10MB, videos (MP4, MOV, WebM) up to 50MB, documents (${DOCUMENT_UPLOAD.label}) up to 10MB`,
 } as const
-
-export const mediaKind = (type: string): "IMAGE" | "VIDEO" | null =>
-  (REQUEST_MEDIA.image.accept as readonly string[]).includes(type)
-    ? "IMAGE"
-    : (REQUEST_MEDIA.video.accept as readonly string[]).includes(type)
-      ? "VIDEO"
-      : null
 
 export const FULFILMENT_OPTIONS: { value: Fulfilment, label: string, description: string }[] = [
   { value: "ON_SITE", label: "At my place", description: "The artisan comes to you." },

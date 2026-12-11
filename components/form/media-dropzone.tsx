@@ -3,11 +3,13 @@
 import { useEffect, useId, useRef, useState } from "react"
 import { Check, Film, ImagePlus, Lock, LockOpen, X } from "lucide-react"
 import { cn } from "cn"
+import DocumentTile from "@/components/shared/document-tile"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
+import { acceptsFile, fileNameFromUrl } from "@/lib/uploads"
 import FieldFrame, { fieldErrorId } from "./field-frame"
 
-export type MediaKind = "IMAGE" | "VIDEO"
+export type MediaKind = "IMAGE" | "VIDEO" | "DOCUMENT"
 
 /** A saved file (`url`) or one picked and not uploaded yet (`file`) */
 export interface MediaItem {
@@ -24,6 +26,7 @@ export interface MediaItem {
 export interface MediaLimits {
   image: { accept: readonly string[], maxBytes: number, max: number }
   video: { accept: readonly string[], maxBytes: number, max: number }
+  document: { accept: readonly string[], maxBytes: number, max: number }
   hint: string
 }
 
@@ -40,19 +43,22 @@ interface MediaDropzoneProps {
   disabled?: boolean
 }
 
-const kindOf = (type: string, limits: MediaLimits): MediaKind | null =>
-  limits.image.accept.includes(type) ? "IMAGE" : limits.video.accept.includes(type) ? "VIDEO" : null
+const LIMIT_KEYS = { IMAGE: "image", VIDEO: "video", DOCUMENT: "document" } as const
+const KIND_LABELS = { IMAGE: "Photo", VIDEO: "Video", DOCUMENT: "Document" } as const
+
+const kindOf = (file: File, limits: MediaLimits): MediaKind | null =>
+  (Object.keys(LIMIT_KEYS) as MediaKind[]).find((kind) => acceptsFile(file, limits[LIMIT_KEYS[kind]].accept)) ?? null
 
 /** A preview URL: the saved file's, or a local one for a picked file, released when it unmounts */
 const usePreviewUrl = (item: MediaItem) => {
   const [localUrl, setLocalUrl] = useState<string>()
   useEffect(() => {
-    if (!item.file) return
+    if (!item.file || item.kind === "DOCUMENT") return
     const objectUrl = URL.createObjectURL(item.file)
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL must be created and revoked with the effect
     setLocalUrl(objectUrl)
     return () => URL.revokeObjectURL(objectUrl)
-  }, [item.file])
+  }, [item.file, item.kind])
   return item.file ? localUrl : item.url ?? undefined
 }
 
@@ -66,7 +72,7 @@ interface TileProps {
 
 const MediaTile = ({ item, index, onRemove, onTogglePrivate, disabled }: TileProps) => {
   const url = usePreviewUrl(item)
-  const label = item.file?.name ?? `${item.kind === "VIDEO" ? "Video" : "Photo"} ${index + 1}`
+  const label = item.file?.name ?? (item.kind === "DOCUMENT" && item.url ? fileNameFromUrl(item.url) : `${KIND_LABELS[item.kind]} ${index + 1}`)
   const uploading = item.progress !== undefined && item.progress < 100
   const saved = !item.file
 
@@ -80,6 +86,7 @@ const MediaTile = ({ item, index, onRemove, onTogglePrivate, disabled }: TilePro
         {url && item.kind === "VIDEO" && (
           <video src={url} className="size-full object-cover" muted playsInline preload="metadata" aria-label={label} />
         )}
+        {item.kind === "DOCUMENT" && <DocumentTile name={label} href={item.file ? undefined : url} />}
         {item.kind === "VIDEO" && (
           <span className="absolute top-2 left-2 flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">
             <Film className="size-3" /> Video
@@ -123,7 +130,7 @@ const MediaTile = ({ item, index, onRemove, onTogglePrivate, disabled }: TilePro
 }
 
 /**
- * Photos and videos for a request: click or drop, previews, type/size/count checks, a private switch per file
+ * Photos, videos and documents for a request: click or drop, previews, type/size/count checks, a private switch per file
  * and upload progress. The form uploads the files; this only shows them.
  */
 const MediaDropzone = ({ name, label, description, items, limits, onAdd, onRemove, onTogglePrivate, disabled }: MediaDropzoneProps) => {
@@ -133,22 +140,23 @@ const MediaDropzone = ({ name, label, description, items, limits, onAdd, onRemov
   const [rejection, setRejection] = useState<string | null>(null)
   const images = items.filter(({ kind }) => kind === "IMAGE").length
   const videos = items.filter(({ kind }) => kind === "VIDEO").length
-  const canAdd = images < limits.image.max || videos < limits.video.max
+  const documents = items.filter(({ kind }) => kind === "DOCUMENT").length
+  const canAdd = images < limits.image.max || videos < limits.video.max || documents < limits.document.max
 
   const addFiles = (picked: FileList | null) => {
     if (!picked?.length) return
-    const room = { IMAGE: limits.image.max - images, VIDEO: limits.video.max - videos }
+    const room = { IMAGE: limits.image.max - images, VIDEO: limits.video.max - videos, DOCUMENT: limits.document.max - documents }
     const accepted: { file: File, kind: MediaKind }[] = []
     const problems = new Set<string>()
 
     for (const file of Array.from(picked)) {
-      const kind = kindOf(file.type, limits)
+      const kind = kindOf(file, limits)
       if (!kind) {
         problems.add(`Some files were skipped. Use ${limits.hint}.`)
-      } else if (file.size > (kind === "IMAGE" ? limits.image.maxBytes : limits.video.maxBytes)) {
+      } else if (file.size > limits[LIMIT_KEYS[kind]].maxBytes) {
         problems.add(`Some files were too big. Use ${limits.hint}.`)
       } else if (room[kind] <= 0) {
-        problems.add(`You can add up to ${limits.image.max} photos and ${limits.video.max} videos.`)
+        problems.add(`You can add up to ${limits.image.max} photos, ${limits.video.max} videos and ${limits.document.max} documents.`)
       } else {
         room[kind] -= 1
         accepted.push({ file, kind })
@@ -165,7 +173,7 @@ const MediaDropzone = ({ name, label, description, items, limits, onAdd, onRemov
         id={name}
         name={name}
         type="file"
-        accept={[...limits.image.accept, ...limits.video.accept].join(",")}
+        accept={[...limits.image.accept, ...limits.video.accept, ...limits.document.accept].join(",")}
         multiple
         disabled={disabled}
         className="sr-only"
@@ -223,7 +231,7 @@ const MediaDropzone = ({ name, label, description, items, limits, onAdd, onRemov
             <span className="font-medium text-hw-primary">Click to upload</span> or drag and drop
           </span>
           <span id={hintId} className="text-xs text-hw-grey-500">
-            {limits.hint} · {images}/{limits.image.max} photos, {videos}/{limits.video.max} videos
+            {limits.hint} · {images}/{limits.image.max} photos, {videos}/{limits.video.max} videos, {documents}/{limits.document.max} documents
           </span>
         </button>
       )}

@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Ban, Bookmark, CalendarDays, Film, ImageIcon, Lock, MapPin, Send, Zap } from "lucide-react"
+import { Ban, Bookmark, CalendarDays, FileText, Film, ImageIcon, Lock, MapPin, Send, Zap } from "lucide-react"
 import { cn } from "cn"
 import RequestServiceBadges from "@/components/shared/request-service-badges"
 import { Badge } from "@/components/ui/badge"
@@ -18,7 +18,8 @@ import ProviderOfferBadge from "./provider-offer-badge"
 const RequestCard = ({ request }: { request: ProviderRequest }) => {
   const save = useSaveRequest()
   const images = request.attachments.filter(({ kind }) => kind === "IMAGE").length
-  const videos = request.attachments.length - images
+  const videos = request.attachments.filter(({ kind }) => kind === "VIDEO").length
+  const documents = request.attachments.filter(({ kind }) => kind === "DOCUMENT").length
   const where = request.fulfilment === "REMOTE" ? "Remote" : formatLocation(request)
 
   return (
@@ -90,6 +91,12 @@ const RequestCard = ({ request }: { request: ProviderRequest }) => {
           <span className="flex items-center gap-1">
             <Film className="size-3.5" />
             {videos}
+          </span>
+        )}
+        {documents > 0 && (
+          <span className="flex items-center gap-1">
+            <FileText className="size-3.5" />
+            {documents}
           </span>
         )}
         <span className="flex items-center gap-1">

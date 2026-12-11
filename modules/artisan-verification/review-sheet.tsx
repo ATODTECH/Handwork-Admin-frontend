@@ -2,6 +2,7 @@
 
 import { ExternalLink } from "lucide-react"
 import { DetailSheet } from "@/components/shared/detail-sheet"
+import DocumentTile from "@/components/shared/document-tile"
 import { DetailRow, DetailSection } from "@/components/shared/details-part"
 import { UseAvatar } from "@/components/shared/use-avatar"
 import VerificationBadge from "@/components/shared/verification-badge"
@@ -11,6 +12,7 @@ import { useApproveArtisan } from "@/hooks/admin/use-artisan-review"
 import { availabilityLabel, ID_DOCUMENT_LABELS } from "@/lib/artisans"
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
 import { formatLocation } from "@/lib/locations"
+import { fileNameFromUrl, isDocumentUrl } from "@/lib/uploads"
 import type { ArtisanForReview } from "@/types/admin/artisans"
 import { fullName } from "./columns"
 
@@ -59,9 +61,17 @@ const ReviewSheet = ({ artisan, onOpenChange, onRequestChanges }: ReviewSheetPro
             <DetailRow label="Document type">{artisan.document_type && ID_DOCUMENT_LABELS[artisan.document_type]}</DetailRow>
             {artisan.document ? (
               <div className="flex flex-col gap-2 pt-2">
-                <ImageLink src={artisan.document} alt={`ID document for ${fullName(artisan)}`} className="block aspect-4/3 w-full" />
+                {isDocumentUrl(artisan.document) ? (
+                  <DocumentTile
+                    name={fileNameFromUrl(artisan.document)}
+                    href={artisan.document}
+                    className="aspect-4/3 w-full overflow-hidden rounded-lg border border-hw-border"
+                  />
+                ) : (
+                  <ImageLink src={artisan.document} alt={`ID document for ${fullName(artisan)}`} className="block aspect-4/3 w-full" />
+                )}
                 <a href={artisan.document} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs font-medium text-hw-secondary">
-                  Open full size <ExternalLink className="size-3" />
+                  {isDocumentUrl(artisan.document) ? "Open document" : "Open full size"} <ExternalLink className="size-3" />
                 </a>
               </div>
             ) : (

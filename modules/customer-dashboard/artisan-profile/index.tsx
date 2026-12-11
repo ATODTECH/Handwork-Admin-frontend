@@ -132,7 +132,7 @@ const ArtisanProfile = ({ id }: { id: string }) => {
 
   return (
     <>
-      <PageBreadcrumb parent={{ label: "Find an artisan", href: ACCOUNT_ROUTES.customerArtisans }} current="Artisan profile" />
+      <PageBreadcrumb parent={{ label: "Find an Artisan", href: ACCOUNT_ROUTES.customerArtisans }} current="Artisan profile" />
       {notFound ? (
         <EmptyState
           icon={UserRoundX}

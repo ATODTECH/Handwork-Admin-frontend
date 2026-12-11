@@ -1,7 +1,9 @@
 import { CalendarDays, Film, Lock, MapPin, Timer, Wallet } from "lucide-react"
+import DocumentTile from "@/components/shared/document-tile"
 import type { LucideIcon } from "lucide-react"
 import { formatNairaAmount, formatSchedule } from "@/lib/format"
 import { formatLocation } from "@/lib/locations"
+import { fileNameFromUrl } from "@/lib/uploads"
 import { budgetLabel, FULFILMENT_OPTIONS, jobTypeLabel, materialsLabel, urgencyLabel } from "@/lib/requests"
 import type { Fulfilment, JobType, MaterialsChoice, RequestAttachment, RequestDetails, Urgency } from "@/types/account/requests"
 
@@ -17,7 +19,7 @@ export const Fact = ({ icon: Icon, label, children }: { icon: LucideIcon, label:
   </div>
 )
 
-/** A request's photos (open full size) and videos (play in place), with private ones marked */
+/** A request's photos (open full size), videos (play in place) and documents (open in a new tab), with private ones marked */
 export const MediaGallery = ({ attachments }: { attachments: RequestAttachment[] }) => (
   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
     {attachments.map((attachment, index) => (
@@ -31,6 +33,7 @@ export const MediaGallery = ({ attachments }: { attachments: RequestAttachment[]
         {attachment.url && attachment.kind === "VIDEO" && (
           <video src={attachment.url} controls playsInline preload="metadata" className="size-full bg-black object-contain" aria-label={`Video ${index + 1}`} />
         )}
+        {attachment.url && attachment.kind === "DOCUMENT" && <DocumentTile name={fileNameFromUrl(attachment.url)} href={attachment.url} />}
         <div className="pointer-events-none absolute top-2 left-2 flex gap-1">
           {attachment.kind === "VIDEO" && (
             <span className="flex items-center gap-1 rounded-full bg-black/60 px-2 py-0.5 text-[11px] text-white">

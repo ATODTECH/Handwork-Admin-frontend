@@ -242,6 +242,14 @@
   background: #fff;
   color: var(--color-primary-text);
 }
+.hw-tour .driver-popover-footer button.hw-tour-skip {
+  border-color: transparent;
+  color: #6b6b7b;
+}
+.hw-tour .driver-popover-footer button.hw-tour-skip:hover {
+  color: var(--color-primary-text);
+  background: #f3f4f8;
+}
 .hw-tour .driver-popover-footer button.driver-popover-next-btn {
   border-color: var(--color-hw-primary);
   background: var(--color-hw-primary);

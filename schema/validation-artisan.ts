@@ -1,12 +1,20 @@
 import * as Yup from "yup"
 import { NIGERIAN_STATES } from "@/lib/locations"
+import { acceptsFile, DOCUMENT_UPLOAD } from "@/lib/uploads"
 import type { IdDocumentType, WorkAvailability } from "@/types/account/artisan"
 
-/** The API stores uploads as Django ImageFields, so only raster images */
+/** Profile and work photos: the API stores them as Django ImageFields, so only raster images */
 export const IMAGE_UPLOAD = {
   accept: ["image/jpeg", "image/png", "image/webp"],
   maxBytes: 5 * 1024 * 1024,
   label: "JPG, PNG or WEBP, up to 5MB",
+} as const
+
+/** The ID can also be a document, e.g. a NIN slip downloaded as a PDF */
+export const ID_UPLOAD = {
+  accept: [...IMAGE_UPLOAD.accept, ...DOCUMENT_UPLOAD.accept],
+  maxBytes: 5 * 1024 * 1024,
+  label: `A photo (JPG, PNG, WEBP) or a document (${DOCUMENT_UPLOAD.label}), up to 5MB`,
 } as const
 
 export const MAX_WORK_PHOTOS = 3
@@ -30,7 +38,10 @@ export const identitySchema = Yup.object({
     .required("NIN is required")
     .matches(/^\d{11}$/, "NIN must be exactly 11 digits"),
   documentType: Yup.mixed<IdDocumentType>().oneOf(["DL", "PSP", "NIN"]).required("Choose a document type"),
-  document: imageFile.required("Upload a photo of your ID"),
+  document: Yup.mixed<File>()
+    .test("type", `Upload a photo, or a ${DOCUMENT_UPLOAD.label} file`, (file) => !file || acceptsFile(file, ID_UPLOAD.accept))
+    .test("size", "Your ID must be 5MB or smaller", (file) => !file || file.size <= ID_UPLOAD.maxBytes)
+    .required("Upload a photo or document of your ID"),
 })
 
 // `User.state` and `User.city` are 40 characters on the API

@@ -257,7 +257,7 @@ const RequestView = ({ request }: { request: ProviderRequest }) => {
       </SectionCard>
 
       {request.attachments.length > 0 && (
-        <SectionCard title="Photos and videos">
+        <SectionCard title="Photos, videos and documents">
           <MediaGallery attachments={request.attachments} />
         </SectionCard>
       )}

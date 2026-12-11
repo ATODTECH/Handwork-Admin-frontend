@@ -57,6 +57,7 @@ export const queryKeys = {
     wallet: () => [...queryKeys.account.all, "wallet"] as const,
     conversations: () => [...queryKeys.account.all, "conversations"] as const,
     profile: () => [...queryKeys.account.all, "profile"] as const,
+    tours: () => [...queryKeys.account.all, "tours"] as const,
     messages: (bookingId: number) => [...queryKeys.account.all, "messages", bookingId] as const,
     requests: () => [...queryKeys.account.all, "requests"] as const,
     request: (id: number) => [...queryKeys.account.requests(), id] as const,
