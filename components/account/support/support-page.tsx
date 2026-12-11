@@ -5,6 +5,7 @@ import { CircleCheckBig, LifeBuoy, Plus, SendHorizontal } from "lucide-react"
 import { cn } from "cn"
 import EmptyState from "@/components/account/empty-state"
 import PageHeader from "@/components/account/page-header"
+import TakeTourButton from "@/components/account/support/take-tour-button"
 import QueryContent from "@/components/account/query-content"
 import SectionCard from "@/components/account/section-card"
 import { DetailSheet } from "@/components/shared/detail-sheet"
@@ -126,7 +127,7 @@ const TicketRow = ({ ticket, onOpen }: { ticket: SupportTicket, onOpen: () => vo
 )
 
 /** Help & support for customers and artisans: their requests to our team, and a way to open a new one */
-const SupportPage = () => {
+const SupportPage = ({ role }: { role: "customer" | "artisan" }) => {
   const { data = [], isPending, isError, refetch } = useTickets()
   const [creating, setCreating] = useState(false)
   const [openId, setOpenId] = useState<number | null>(null)
@@ -139,10 +140,13 @@ const SupportPage = () => {
         title="Help & support"
         description="Questions about a booking, a payment or your account? Ask our team here."
         actions={
-          <Button onClick={() => setCreating(true)}>
-            <Plus data-icon="inline-start" />
-            New request
-          </Button>
+          <>
+            <TakeTourButton role={role} />
+            <Button onClick={() => setCreating(true)}>
+              <Plus data-icon="inline-start" />
+              New request
+            </Button>
+          </>
         }
       />
       <QueryContent

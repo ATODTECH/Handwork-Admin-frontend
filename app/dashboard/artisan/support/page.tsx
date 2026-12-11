@@ -5,6 +5,6 @@ export const metadata: Metadata = {
   title: "Help & support",
 }
 
-const HelpPage = () => <SupportPage />
+const HelpPage = () => <SupportPage role="artisan" />
 
 export default HelpPage

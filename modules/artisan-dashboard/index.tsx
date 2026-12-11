@@ -15,9 +15,13 @@ import {
 } from "lucide-react"
 import DashboardShell from "@/components/account/dashboard-shell"
 import type { DashboardNavGroup } from "@/components/account/nav"
+import ProductTour from "@/components/account/product-tour"
+import { useArtisanApproved } from "@/hooks/account/use-artisan-onboarding"
 import { useUnreadMessages } from "@/hooks/account/use-messages"
 import { useUnreadTickets } from "@/hooks/account/use-support"
 import { ACCOUNT_ROUTES } from "@/lib/routes"
+import { ARTISAN_TOUR, ARTISAN_TOUR_ID } from "@/lib/tours"
+import ReviewBanner from "./review-banner"
 
 const artisanNav = (unread: number, supportUnread: number): DashboardNavGroup[] => [
   {
@@ -46,8 +50,12 @@ const artisanNav = (unread: number, supportUnread: number): DashboardNavGroup[] 
 export const ArtisanShell = ({ children }: { children: React.ReactNode }) => {
   const unread = useUnreadMessages()
   const supportUnread = useUnreadTickets()
+  // Most pages are locked until staff approve the artisan, so the tour waits until then
+  const approved = useArtisanApproved()
   return (
     <DashboardShell nav={artisanNav(unread, supportUnread)} supportHref={ACCOUNT_ROUTES.artisanSupport}>
+      <ReviewBanner />
+      <ProductTour id={ARTISAN_TOUR_ID} steps={ARTISAN_TOUR} autoStartPath={ACCOUNT_ROUTES.artisanHome} enabled={approved} />
       {children}
     </DashboardShell>
   )

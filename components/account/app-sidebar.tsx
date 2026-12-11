@@ -74,7 +74,7 @@ const AppSidebar = ({ nav, onSignOut, showSupport = true, supportHref = "/contac
                 <SidebarGroupContent>
                   <SidebarMenu className="gap-1">
                     {group.items.map((item) => (
-                      <SidebarMenuItem key={item.title} className={activeMarker}>
+                      <SidebarMenuItem key={item.title} className={activeMarker} data-tour-nav={item.href}>
                         <SidebarMenuButton
                           size="lg"
                           tooltip={item.title}
