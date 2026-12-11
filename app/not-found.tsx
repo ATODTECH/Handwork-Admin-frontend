@@ -10,7 +10,7 @@ const NotFound = () => {
       <header className="fixed top-0 backdrop-blur-[6px] w-screen max-w-[1920px] py-3 px-4 sm:px-16 xl:px-28 z-20 shadow-md bg-primary-white">
         <nav className="flex flex-row w-full items-center justify-between">
           <Link href="/" className="outline-0">
-            <Logo className="h-10" />
+            <Logo className="h-16" />
           </Link>
           <div className="w-[21%] py-6"></div>
         </nav>
