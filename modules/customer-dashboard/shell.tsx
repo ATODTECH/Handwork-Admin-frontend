@@ -3,9 +3,11 @@
 import { CalendarCheck, ClipboardList, CreditCard, Gift, LayoutDashboard, LifeBuoy, MessageSquareText, Search, UserRoundCog } from "lucide-react"
 import DashboardShell from "@/components/account/dashboard-shell"
 import type { DashboardNavGroup } from "@/components/account/nav"
+import ProductTour from "@/components/account/product-tour"
 import { useUnreadMessages } from "@/hooks/account/use-messages"
 import { useUnreadTickets } from "@/hooks/account/use-support"
 import { ACCOUNT_ROUTES } from "@/lib/routes"
+import { CUSTOMER_TOUR, CUSTOMER_TOUR_ID } from "@/lib/tours"
 
 const customerNav = (unread: number, supportUnread: number): DashboardNavGroup[] => [
   {
@@ -33,6 +35,7 @@ const CustomerShell = ({ children }: { children: React.ReactNode }) => {
   const supportUnread = useUnreadTickets()
   return (
     <DashboardShell nav={customerNav(unread, supportUnread)} showSupport={false}>
+      <ProductTour id={CUSTOMER_TOUR_ID} steps={CUSTOMER_TOUR} autoStartPath={ACCOUNT_ROUTES.customerHome} />
       {children}
     </DashboardShell>
   )

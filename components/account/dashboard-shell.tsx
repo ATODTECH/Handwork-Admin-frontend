@@ -34,7 +34,7 @@ const DashboardShell = ({ nav, headerActions, onSignOut, showSupport, supportHre
           <SidebarTrigger className="-ml-1 self-center text-hw-grey-700 [&_svg]:size-5!" />
           <Separator orientation="vertical" className="h-auto!" />
           <span className="self-center truncate text-sm font-medium text-hw-grey-700">{active?.title ?? "Dashboard"}</span>
-          <div className="ml-auto flex items-center gap-2 sm:gap-3">
+          <div className="ml-auto flex items-center gap-2 sm:gap-3" data-tour="header-actions">
             {headerActions ?? (
               <>
                 <NotificationsMenu />

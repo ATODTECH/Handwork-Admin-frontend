@@ -17,6 +17,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.4.0",
     "date-fns": "^4.4.0",
+    "driver.js": "^1.14.0",
     "formik": "^2.4.9",
     "framer-motion": "^13.1.0",
     "lucide-react": "^1.47.0",

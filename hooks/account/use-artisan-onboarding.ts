@@ -47,6 +47,12 @@ export const useOnboardingProgress = () => {
   return { ...query, isPending: query.isPending || !userId, completed, current, completedCount }
 }
 
+/** Onboarded and approved by staff: until then most artisan pages are locked */
+export const useArtisanApproved = () => {
+  const { data: profile } = useOnboardingProgress()
+  return !!profile?.onboardingComplete && profile.verification_status === "APPROVED"
+}
+
 export const useServiceOptions = () => useQuery(serviceOptionsQuery())
 
 export const useBanks = () => useQuery(banksQuery())
