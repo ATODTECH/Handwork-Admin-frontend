@@ -41,7 +41,7 @@ export type RequestStage =
 /** A photo or video on a request. `url` is a signed link that expires after about 15 minutes. */
 export interface RequestAttachment {
   id: number
-  kind: "IMAGE" | "VIDEO"
+  kind: "IMAGE" | "VIDEO" | "DOCUMENT"
   url: string | null
   content_type: string
   size: number

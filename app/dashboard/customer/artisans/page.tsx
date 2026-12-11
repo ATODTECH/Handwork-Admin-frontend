@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import FindArtisan from "@/modules/customer-dashboard/find-artisan"
 
 export const metadata: Metadata = {
-  title: "Find an artisan",
+  title: "Find an Artisan",
 }
 
 /** `?category=` comes from the overview's category tiles */

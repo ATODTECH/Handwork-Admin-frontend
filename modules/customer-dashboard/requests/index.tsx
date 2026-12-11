@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ClipboardList, Film, ImageIcon, MapPin, Plus } from "lucide-react"
+import { ClipboardList, FileText, Film, ImageIcon, MapPin, Plus } from "lucide-react"
 import CountTabs from "@/components/account/count-tabs"
 import EmptyState from "@/components/account/empty-state"
 import PageHeader from "@/components/account/page-header"
@@ -42,7 +42,7 @@ export const PostRequestButton = ({ label = "Post a request", variant }: PostReq
   </Button>
 )
 
-/** The first photo, with how many photos and videos there are; an icon tile when there are none */
+/** The first photo, with how many attachments there are; an icon tile when there are no photos */
 const RequestThumbnail = ({ request }: { request: JobRequest }) => {
   const photo = request.attachments.find(({ kind, url }) => kind === "IMAGE" && url)?.url
   const count = request.attachments.length
@@ -59,7 +59,13 @@ const RequestThumbnail = ({ request }: { request: JobRequest }) => {
       )}
       {count > 0 && (
         <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-medium text-white">
-          {request.attachments.some(({ kind }) => kind === "IMAGE") ? <ImageIcon className="size-3" /> : <Film className="size-3" />}
+          {request.attachments.some(({ kind }) => kind === "IMAGE") ? (
+            <ImageIcon className="size-3" />
+          ) : request.attachments.some(({ kind }) => kind === "VIDEO") ? (
+            <Film className="size-3" />
+          ) : (
+            <FileText className="size-3" />
+          )}
           {count}
         </span>
       )}

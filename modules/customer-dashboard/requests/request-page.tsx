@@ -41,7 +41,7 @@ const DeleteDraftDialog = ({ request, open, onOpenChange }: { request: JobReques
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Delete this draft?</DialogTitle>
-          <DialogDescription>&ldquo;{request.title}&rdquo; and its photos and videos will be deleted. This can&apos;t be undone.</DialogDescription>
+          <DialogDescription>&ldquo;{request.title}&rdquo; and its attachments will be deleted. This can&apos;t be undone.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>Keep it</Button>
@@ -150,7 +150,7 @@ const RequestDetails = ({ request }: { request: JobRequest }) => {
       </SectionCard>
 
       {request.attachments.length > 0 && (
-        <SectionCard title="Photos and videos">
+        <SectionCard title="Photos, videos and documents">
           <MediaGallery attachments={request.attachments} />
         </SectionCard>
       )}

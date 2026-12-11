@@ -9,7 +9,7 @@ import ImageDropzone from "@/components/form/image-dropzone"
 import { useSaveIdentity } from "@/hooks/account/use-artisan-onboarding"
 import { formLevelError, toFormErrors } from "@/lib/form-errors"
 import { toApiError } from "@/lib/http/errors"
-import { IMAGE_UPLOAD, identitySchema, type IdentityFormValues } from "@/schema/validation-artisan"
+import { ID_UPLOAD, identitySchema, type IdentityFormValues } from "@/schema/validation-artisan"
 import type { IdDocumentType } from "@/types/account/artisan"
 import StepForm from "@/components/form/step-form"
 
@@ -25,7 +25,7 @@ const API_FIELDS: Record<string, keyof IdentityFormValues> = {
   document: "document",
 }
 
-/** Step 1: NIN and a photo of a government ID */
+/** Step 1: NIN and a photo or document (e.g. a NIN slip PDF) of a government ID */
 const IdentityStep = () => {
   const { mutateAsync, error, isPending } = useSaveIdentity()
 
@@ -69,14 +69,15 @@ const IdentityStep = () => {
 
       <ImageDropzone
         {...fieldState(formik, "document")}
-        label="Photo of your ID"
-        description="Make sure all four corners are visible and the text is readable."
+        label="Photo or document of your ID"
+        description="A photo, or a PDF or Word file such as your NIN slip. Make sure the text is readable."
         files={formik.values.document ? [formik.values.document] : []}
         onFilesChange={([file]) => formik.setFieldValue("document", file ?? null)}
         onTouch={touch(formik, "document")}
-        accept={IMAGE_UPLOAD.accept}
-        maxBytes={IMAGE_UPLOAD.maxBytes}
-        hint={IMAGE_UPLOAD.label}
+        accept={ID_UPLOAD.accept}
+        maxBytes={ID_UPLOAD.maxBytes}
+        hint={ID_UPLOAD.label}
+        noun="file"
       />
     </StepForm>
   )

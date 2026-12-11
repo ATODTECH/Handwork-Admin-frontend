@@ -132,7 +132,7 @@ const savedMedia = (request?: JobRequest): MediaItem[] =>
 let nextKey = 0
 
 /**
- * Posting or editing a request. A new request is saved as a draft first, then its photos and videos go up one
+ * Posting or editing a request. A new request is saved as a draft first, then its photos, videos and documents go up one
  * by one, then it's published, so nothing is lost if an upload fails: trying again carries on.
  */
 const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: QuoteProvider }) => {
@@ -410,14 +410,14 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
 
       <NumberedSection
         step={4}
-        title="Photos & Videos"
+        title="Photos, Videos & Documents"
         optional
-        description={`A clear photo or short video can help ${provider ? provider.firstName : "artisans"} quote without visiting first.`}
+        description={`A clear photo, short video or document such as a plan or spec can help ${provider ? provider.firstName : "artisans"} quote without visiting first.`}
       >
         <div className="flex flex-col gap-3">
           <MediaDropzone
             name="media"
-            label="Add photos or videos"
+            label="Add photos, videos or documents"
             items={media}
             limits={REQUEST_MEDIA}
             disabled={submitting}
