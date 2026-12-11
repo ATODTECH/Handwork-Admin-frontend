@@ -4,7 +4,7 @@ import { Fragment } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Headset, LogOut } from "lucide-react"
-import { Logo } from "@/components/logo"
+import { LogoMark, LogoWordmark } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import {
   Sidebar,
@@ -56,9 +56,10 @@ const AppSidebar = ({ nav, onSignOut, showSupport = true, supportHref = "/contac
     <Sidebar collapsible="icon">
       {/* On mobile the sidebar renders in a portal, outside the shell's font: re-apply it without affecting layout */}
       <div className="contents font-site">
-        <SidebarHeader className="px-3 pt-5 pb-3">
-          <Link href="/" className="flex items-center gap-2 overflow-hidden" aria-label="Handwork Expert home">
-            <Logo tone="light" className="h-9 group-data-[collapsible=icon]:h-7" />
+        <SidebarHeader className="px-3 pt-5 pb-3 group-data-[collapsible=icon]:px-1">
+          <Link href="/" className="flex items-center gap-2 overflow-hidden group-data-[collapsible=icon]:justify-center" aria-label="Handwork Expert home">
+            <LogoWordmark className="h-9 text-white group-data-[collapsible=icon]:hidden" />
+            <LogoMark className="hidden h-6 text-white group-data-[collapsible=icon]:block" />
           </Link>
         </SidebarHeader>
 

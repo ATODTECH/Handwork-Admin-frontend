@@ -5,11 +5,18 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemMedia, 
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
 import type { WalletActivity } from "@/types/account/wallet"
 
-/** Money in from confirmed jobs and advances, and out to the bank, newest first */
+const TITLES: Record<WalletActivity["kind"], string> = {
+  earning: "Earnings",
+  advance: "Advance",
+  withdrawal: "Withdrawal",
+  advance_back: "Advance taken back",
+}
+
+/** Money in from confirmed jobs and advances, and out to the bank or taken back, newest first */
 const ActivityList = ({ activity }: { activity: WalletActivity[] }) => (
   <ItemGroup className="gap-3">
     {activity.map((item) => {
-      const earning = item.kind !== "withdrawal"
+      const earning = item.kind === "earning" || item.kind === "advance"
       const Icon = earning ? ArrowDownLeft : ArrowUpRight
       return (
         <Item key={item.id} variant="outline" className="rounded-xl bg-white">
@@ -19,7 +26,7 @@ const ActivityList = ({ activity }: { activity: WalletActivity[] }) => (
             </span>
           </ItemMedia>
           <ItemContent className="min-w-0 gap-1">
-            <ItemTitle className="text-sm font-semibold text-hw-grey-900">{item.kind === "advance" ? "Advance" : earning ? "Earnings" : "Withdrawal"}</ItemTitle>
+            <ItemTitle className="text-sm font-semibold text-hw-grey-900">{TITLES[item.kind] ?? "Activity"}</ItemTitle>
             <ItemDescription className="text-xs">
               {item.description} · <time dateTime={item.date}>{formatActivityDate(item.date)}</time>
               {item.note && <span className="block text-destructive">{item.note}</span>}
@@ -29,7 +36,7 @@ const ActivityList = ({ activity }: { activity: WalletActivity[] }) => (
             <span className={cn("text-sm font-semibold tabular-nums", earning ? "text-hw-text-green-solid" : "text-hw-grey-900")}>
               {earning ? "+" : "−"}{formatNairaAmount(item.amount)}
             </span>
-            {!earning && <WithdrawalStatusBadge status={item.status} />}
+            {item.kind === "withdrawal" && <WithdrawalStatusBadge status={item.status} />}
           </ItemActions>
         </Item>
       )

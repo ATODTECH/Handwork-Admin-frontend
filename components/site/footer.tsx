@@ -60,7 +60,7 @@ export const Footer = () => (
     <div className="grid w-full gap-10 border-b border-white/15 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
       <div className="flex flex-col gap-4">
         <Link href="/" className="w-fit" aria-label="Handwork Expert home">
-          <Logo tone="light" className="h-12" />
+          <Logo tone="light" className="h-16" />
         </Link>
         <p className="text-2xl font-semibold">
           Trusted Hands. <span className="text-secondary-orange">Expert Work.</span>
