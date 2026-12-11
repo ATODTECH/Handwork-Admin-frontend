@@ -17,7 +17,7 @@ import type {
   WorkAvailability,
 } from "@/types/account/artisan"
 
-// Uploads go to Cloudinary through the API, so give them longer than the default timeout
+// Uploads go to DigitalOcean Spaces through the API, so give them longer than the default timeout
 const UPLOAD_TIMEOUT_MS = 120_000
 
 const AVAILABILITY_FLAGS: WorkAvailability[] = ["weekdays_only", "weekends_only", "weekdays_and_weekends"]

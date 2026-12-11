@@ -18,6 +18,7 @@ import type { DashboardNavGroup } from "@/components/account/nav"
 import { useUnreadMessages } from "@/hooks/account/use-messages"
 import { useUnreadTickets } from "@/hooks/account/use-support"
 import { ACCOUNT_ROUTES } from "@/lib/routes"
+import ReviewBanner from "./review-banner"
 
 const artisanNav = (unread: number, supportUnread: number): DashboardNavGroup[] => [
   {
@@ -48,6 +49,7 @@ export const ArtisanShell = ({ children }: { children: React.ReactNode }) => {
   const supportUnread = useUnreadTickets()
   return (
     <DashboardShell nav={artisanNav(unread, supportUnread)} supportHref={ACCOUNT_ROUTES.artisanSupport}>
+      <ReviewBanner />
       {children}
     </DashboardShell>
   )

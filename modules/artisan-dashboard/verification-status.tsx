@@ -1,31 +1,19 @@
 "use client"
 
 import Link from "next/link"
-import { Hourglass, TriangleAlert } from "lucide-react"
+import { TriangleAlert } from "lucide-react"
 import SectionCard from "@/components/account/section-card"
 import VerificationBadge from "@/components/shared/verification-badge"
 import { useOnboardingProgress } from "@/hooks/account/use-artisan-onboarding"
 import IdentityStep from "./onboarding/identity-step"
 
 /**
- * Where the artisan stands with staff review. Nothing shows once approved; when changes are
- * requested, re-uploading the ID sends them back for review.
+ * The fix-it form when staff request changes; re-uploading the ID sends them back for review.
+ * "Under review" is the banner every artisan page shows (`review-banner.tsx`).
  */
 const VerificationStatus = () => {
   const { data: profile } = useOnboardingProgress()
-  if (!profile || profile.verification_status === "APPROVED") return null
-
-  if (profile.verification_status === "PENDING") {
-    return (
-      <SectionCard title="Your profile is being reviewed" action={<VerificationBadge status="PENDING" />}>
-        <p className="flex gap-3 text-sm leading-relaxed text-hw-grey-700">
-          <Hourglass className="mt-0.5 size-4 shrink-0 text-hw-secondary" />
-          Our team is checking your ID and work details. Customers will be able to find and book you once you&apos;re
-          approved; we&apos;ll email you as soon as that happens.
-        </p>
-      </SectionCard>
-    )
-  }
+  if (profile?.verification_status !== "REJECTED") return null
 
   return (
     <SectionCard
