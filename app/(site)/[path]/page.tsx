@@ -15,8 +15,10 @@ export async function generateMetadata({ params }: PageProps<'/[path]'>) {
   const { path } = await params;
 
   return siteMetadata({
-    title: path === "policy"? "privacy policy": "terms and conditions",
-    description: `HandworkExpert legal ${path} document`,
+    title: path === "policy"? "Privacy Policy": "Terms and Conditions",
+    description: path === "policy"
+      ? "How Handwork Expert collects, uses and protects your personal data under the Nigeria Data Protection Act 2023."
+      : "The terms for using Handwork Expert: accounts, requests and offers, bookings, payments, advances, refunds and withdrawals.",
     path: `/${path}`,
   });
 }
