@@ -36,7 +36,7 @@ import ProviderOfferBadge from "./provider-offer-badge"
 const BackToFindWork = () => (
   <Button variant="ghost" size="sm" className="-ml-2 w-fit" render={<Link href={ACCOUNT_ROUTES.artisanFindWork} />} nativeButton={false}>
     <ArrowLeft data-icon="inline-start" />
-    Find work
+    Find Work
   </Button>
 )
 

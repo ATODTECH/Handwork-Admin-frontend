@@ -62,7 +62,7 @@ const RequestsModerationIndex = () => {
   return (
     <section className="flex flex-col gap-6">
       <PageHeader
-        title={heading?.title ?? "Requests and offers"}
+        title={heading?.title ?? "Requests and Offers"}
         description={heading?.description ?? "Every request customers post, with its offers."}
         action={null}
       />

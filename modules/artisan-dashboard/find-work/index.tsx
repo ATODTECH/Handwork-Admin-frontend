@@ -55,7 +55,7 @@ const FindWork = () => {
 
   return (
     <>
-      <PageHeader title="Find work" description="Customers describe what they need. Send an offer with your price and timing." />
+      <PageHeader title="Find Work" description="Customers describe what they need. Send an offer with your price and timing." />
       {notApproved ? (
         <EmptyState
           icon={ShieldCheck}

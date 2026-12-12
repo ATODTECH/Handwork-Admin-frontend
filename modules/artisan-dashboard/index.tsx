@@ -28,7 +28,7 @@ const artisanNav = (unread: number, supportUnread: number): DashboardNavGroup[] 
     label: "Menu",
     items: [
       { title: "Overview", href: ACCOUNT_ROUTES.artisanHome, icon: LayoutDashboard, exact: true },
-      { title: "Find work", href: ACCOUNT_ROUTES.artisanFindWork, icon: Search },
+      { title: "Find Work", href: ACCOUNT_ROUTES.artisanFindWork, icon: Search },
       { title: "Offers", href: ACCOUNT_ROUTES.artisanOffers, icon: Send },
       { title: "Job Requests", href: ACCOUNT_ROUTES.artisanJobs, icon: BriefcaseBusiness },
       { title: "Messages", href: ACCOUNT_ROUTES.artisanMessages, icon: MessageSquareText, badge: unread },
