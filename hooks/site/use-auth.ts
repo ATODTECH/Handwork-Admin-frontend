@@ -2,7 +2,9 @@ import { useSyncExternalStore } from "react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
-import { accountSession, isAccountRole, type AccountProfile, type AccountRole } from "@/lib/auth/session"
+import { accountSession, accountTokens, isAccountRole, type AccountProfile, type AccountRole } from "@/lib/auth/session"
+import { recordActivity } from "@/lib/auth/idle"
+import { revokeRefreshToken } from "@/lib/http/client"
 import { ApiError, isApiError } from "@/lib/http/errors"
 import { accountArea, accountHome } from "@/lib/routes"
 import { mutationKeys } from "@/lib/query/keys"
@@ -34,6 +36,7 @@ const signInAccount = async (credentials: LoginType): Promise<AccountSignIn> => 
 const startSession = (data: AccountSignIn) => {
   const onboarded = data.role === "USER" || data.onboardingComplete
   accountSession.start(data, { role: data.role, name: data.name?.trim() ?? "", onboarded })
+  recordActivity("account")
   notifyProfileChange()
   const target = getRedirectTarget(data.role, onboarded)
   authDialog.close()
@@ -101,6 +104,7 @@ export const useSignOut = () => {
   const queryClient = useQueryClient()
 
   return () => {
+    revokeRefreshToken(accountTokens)
     accountSession.clear()
     queryClient.clear()
     notifyProfileChange()

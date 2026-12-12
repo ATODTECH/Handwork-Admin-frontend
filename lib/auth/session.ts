@@ -15,7 +15,8 @@ export const ACCOUNT_ONBOARDED_COOKIE = "hw_onboarded"
 /** Display name for the signed-in header */
 export const ACCOUNT_NAME_COOKIE = "hw_name"
 
-// Matches the API's ACCESS_TOKEN_LIFETIME (7 days)
+// Customer/artisan cookies outlive the API's tokens (a 1-day refresh token, renewed on every refresh): the API, and
+// the idle lock in `SessionTimeout`, decide when the session ends. Staff cookies have no Max-Age at all.
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 7
 
 export type AccountRole = "USER" | "ARTISAN"
@@ -38,22 +39,45 @@ const readCookie = (name: string) => {
   return match ? decodeURIComponent(match.slice(name.length + 1)) : null
 }
 
-const writeCookie = (name: string, value: string, maxAge: number) => {
+/** `maxAge` null writes a browser-session cookie: it's gone once the browser closes */
+const writeCookie = (name: string, value: string, maxAge: number | null) => {
   const secure = window.location.protocol === "https:" ? "; Secure" : ""
-  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/; Max-Age=${maxAge}; SameSite=Lax${secure}`
+  const age = maxAge === null ? "" : `; Max-Age=${maxAge}`
+  document.cookie = `${name}=${encodeURIComponent(value)}; Path=/${age}; SameSite=Lax${secure}`
 }
 
-const createTokenStore = (accessCookie: string, refreshCookie: string) => ({
+/** The access token's claims (not verified: the API does that) */
+const readClaims = (token: string | null): Record<string, unknown> | null => {
+  const payload = token?.split(".")[1]
+  if (!payload) return null
+  try {
+    return JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/"))) as Record<string, unknown>
+  } catch {
+    return null
+  }
+}
+
+const readClaim = (token: string | null, claim: string) => {
+  const value = readClaims(token)?.[claim]
+  return typeof value === "string" || typeof value === "number" ? String(value) : null
+}
+
+const createTokenStore = (accessCookie: string, refreshCookie: string, maxAge: number | null) => ({
   getAccessToken: () => readCookie(accessCookie),
   getRefreshToken: () => readCookie(refreshCookie),
 
+  /** The signed-in user's id and email, from the access token */
+  getUserId: () => readClaim(readCookie(accessCookie), "user_id"),
+  getEmail: () => readClaim(readCookie(accessCookie), "email"),
+
   save: ({ access, refresh }: SessionTokens) => {
-    writeCookie(accessCookie, access, MAX_AGE_SECONDS)
-    writeCookie(refreshCookie, refresh, MAX_AGE_SECONDS)
+    writeCookie(accessCookie, access, maxAge)
+    writeCookie(refreshCookie, refresh, maxAge)
   },
 
-  setAccessToken: (access: string) => writeCookie(accessCookie, access, MAX_AGE_SECONDS),
+  setAccessToken: (access: string) => writeCookie(accessCookie, access, maxAge),
 
+  /** Removes the tokens only */
   clear: () => {
     writeCookie(accessCookie, "", 0)
     writeCookie(refreshCookie, "", 0)
@@ -62,10 +86,11 @@ const createTokenStore = (accessCookie: string, refreshCookie: string) => ({
 
 export type TokenStore = ReturnType<typeof createTokenStore>
 
-/** Admin staff session */
-export const session = createTokenStore(ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE)
+/** Admin staff session: browser-session cookies, so closing the browser signs staff out */
+export const session = createTokenStore(ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE, null)
 
-const accountTokens = createTokenStore(ACCOUNT_ACCESS_COOKIE, ACCOUNT_REFRESH_COOKIE)
+/** Customer/artisan tokens alone; `accountSession.clear` also removes the role cookies */
+export const accountTokens = createTokenStore(ACCOUNT_ACCESS_COOKIE, ACCOUNT_REFRESH_COOKIE, MAX_AGE_SECONDS)
 
 /** Customer/artisan session */
 export const accountSession = {
@@ -87,19 +112,6 @@ export const accountSession = {
       role,
       name: readCookie(ACCOUNT_NAME_COOKIE) ?? "",
       onboarded: readCookie(ACCOUNT_ONBOARDED_COOKIE) === "1",
-    }
-  },
-
-  /** The signed-in user's id, read from the access token's `user_id` claim (not verified: the API does that) */
-  getUserId: (): string | null => {
-    const payload = accountTokens.getAccessToken()?.split(".")[1]
-    if (!payload) return null
-    try {
-      const json = atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
-      const { user_id } = JSON.parse(json) as { user_id?: unknown }
-      return typeof user_id === "string" || typeof user_id === "number" ? String(user_id) : null
-    } catch {
-      return null
     }
   },
 

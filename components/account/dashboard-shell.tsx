@@ -1,6 +1,7 @@
 "use client"
 
 import { usePathname } from "next/navigation"
+import { AccountSessionTimeout } from "@/components/shared/session-timeout"
 import { Separator } from "@/components/ui/separator"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import AppSidebar from "./app-sidebar"
@@ -18,11 +19,13 @@ interface DashboardShellProps {
   showSupport?: boolean
   /** Where the support card's button goes */
   supportHref?: string
+  /** Idle timeout for this area's session; the customer/artisan one by default */
+  sessionTimeout?: React.ReactNode
   children: React.ReactNode
 }
 
 /** Sidebar + sticky header frame shared by the customer, artisan and admin dashboards */
-const DashboardShell = ({ nav, headerActions, onSignOut, showSupport, supportHref, children }: DashboardShellProps) => {
+const DashboardShell = ({ nav, headerActions, onSignOut, showSupport, supportHref, sessionTimeout, children }: DashboardShellProps) => {
   const pathname = usePathname()
   const active = findActiveNavItem(pathname, nav)
 
@@ -45,6 +48,7 @@ const DashboardShell = ({ nav, headerActions, onSignOut, showSupport, supportHre
         </header>
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
       </SidebarInset>
+      {sessionTimeout ?? <AccountSessionTimeout />}
     </SidebarProvider>
   )
 }

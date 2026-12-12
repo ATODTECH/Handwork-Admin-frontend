@@ -1,8 +1,9 @@
 import axios, { type AxiosInstance, type AxiosRequestConfig, type AxiosResponse, type InternalAxiosRequestConfig } from "axios"
-import { accountSession, session, type TokenStore } from "@/lib/auth/session"
+import { sessionLock, type SessionScope } from "@/lib/auth/idle"
+import { accountTokens, session, type TokenStore } from "@/lib/auth/session"
 import { env } from "@/lib/env"
 import { ACCOUNT_ROUTES, ROUTES } from "@/lib/routes"
-import { toApiError } from "./errors"
+import { ApiError, toApiError } from "./errors"
 
 declare module "axios" {
   interface AxiosRequestConfig {
@@ -15,6 +16,7 @@ declare module "axios" {
 
 const DEFAULT_TIMEOUT_MS = 30_000
 const REFRESH_PATH = "/api/token/refresh/"
+const REVOKE_PATH = "/api/token/blacklist/"
 
 const baseConfig = {
   timeout: DEFAULT_TIMEOUT_MS,
@@ -36,10 +38,12 @@ const unwrapEnvelope = (body: unknown) =>
 // JWT clients — bearer auth with transparent, single-flight token refresh
 // ---------------------------------------------------------------------------
 
-const createAuthClient = (tokens: TokenStore, loginRoute: string) => {
+const createAuthClient = (tokens: TokenStore, loginRoute: string, scope: SessionScope) => {
   const client = axios.create({ ...baseConfig, baseURL: env.apiBaseUrl })
 
   client.interceptors.request.use((config) => {
+    // Locked by the idle timeout: nothing goes out until the person signs back in
+    if (!config.skipAuth && sessionLock.isLocked(scope)) throw new ApiError("Your session is locked.", { status: 401 })
     if (!config.skipAuth && isBrowser) {
       const token = tokens.getAccessToken()
       if (token) config.headers.Authorization = `Bearer ${token}`
@@ -56,9 +60,11 @@ const createAuthClient = (tokens: TokenStore, loginRoute: string) => {
       if (!refresh) throw new Error("No refresh token")
       // Bare axios call: must not go through these interceptors
       const { data } = await axios.post(`${env.apiBaseUrl}${REFRESH_PATH}`, { refresh }, baseConfig)
-      const { access } = unwrapEnvelope(data) as { access?: string }
+      const { access, refresh: rotated } = unwrapEnvelope(data) as { access?: string; refresh?: string }
       if (!access) throw new Error("Refresh returned no access token")
-      tokens.setAccessToken(access)
+      // The API hands out a new refresh token on every refresh
+      if (rotated) tokens.save({ access, refresh: rotated })
+      else tokens.setAccessToken(access)
       return access
     })().finally(() => {
       refreshing = null
@@ -67,6 +73,8 @@ const createAuthClient = (tokens: TokenStore, loginRoute: string) => {
   }
 
   const endSession = () => {
+    // The lock screen is already up: it signs the person back in without leaving the page
+    if (sessionLock.isLocked(scope)) return
     tokens.clear()
     if (isBrowser && window.location.pathname !== loginRoute) {
       const next = encodeURIComponent(window.location.pathname + window.location.search)
@@ -103,10 +111,19 @@ const createAuthClient = (tokens: TokenStore, loginRoute: string) => {
 }
 
 /** Admin staff API */
-export const apiClient = createAuthClient(session, ROUTES.login)
+export const apiClient = createAuthClient(session, ROUTES.login, "admin")
 
 /** Customer/artisan API */
-export const accountClient = createAuthClient(accountSession, ACCOUNT_ROUTES.login)
+export const accountClient = createAuthClient(accountTokens, ACCOUNT_ROUTES.login, "account")
+
+/**
+ * Sign-out: asks the API to revoke the refresh token so a copy of it can't start a new session.
+ * Best effort and not awaited: the caller clears the cookies straight away either way.
+ */
+export const revokeRefreshToken = (tokens: TokenStore) => {
+  const refresh = tokens.getRefreshToken()
+  if (refresh) void axios.post(`${env.apiBaseUrl}${REVOKE_PATH}`, { refresh }, baseConfig).catch(() => undefined)
+}
 
 // ---------------------------------------------------------------------------
 // Public site API (`/v2`): the contact and newsletter forms. Public and rate-limited by the API, so no key or
