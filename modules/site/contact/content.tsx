@@ -5,6 +5,7 @@ import { FormikHelpers, useFormik } from "formik";
 import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 
 import { JoinNetwork } from "@/components/site/join-network";
+import { FeatureText } from "@/components/site/feature-text";
 import { SITE_CONTACT, WHATSAPP_URL } from "@/lib/site-contact";
 
 import { ContactUsType, FieldConfig, FieldName } from "@/types/site/contact-us";
@@ -154,8 +155,7 @@ const ContactMethods = () => (
           <Icon className="size-5" />
         </span>
         <div className="flex min-w-0 flex-col gap-1 text-sm text-primary-text/75">
-          <span className="text-base font-semibold text-primary-text">{title}</span>
-          <span>{description}</span>
+          <FeatureText title={title} description={description} />
           {detail && <div className="mt-1">{detail}</div>}
         </div>
       </li>

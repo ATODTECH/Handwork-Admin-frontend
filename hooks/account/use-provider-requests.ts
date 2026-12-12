@@ -24,7 +24,7 @@ export const useProviderRequest = (id: number) => useQuery(providerRequestQuery(
 
 export const useMyOffers = () => useQuery(myOffersQuery())
 
-/** After any change to an offer, the feed, the request and My offers all show it */
+/** After any change to an offer, the feed, the request and Offers all show it */
 const useRefreshProviderData = () => {
   const queryClient = useQueryClient()
   return () =>

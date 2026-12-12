@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import ArtisanJobs from "@/modules/artisan-dashboard/jobs"
 
 export const metadata: Metadata = {
-  title: "Job requests",
+  title: "Job Requests",
 }
 
 const ArtisanJobsPage = () => <ArtisanJobs />

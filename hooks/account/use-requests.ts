@@ -137,7 +137,7 @@ const THREAD_REFRESH_MS = 10_000
 export const useRequestOffers = (requestId: number, enabled = true) =>
   useQuery({ ...requestOffersQuery(requestId), enabled })
 
-/** Accepts an offer, then opens My bookings so the customer can pay for it */
+/** Accepts an offer, then opens Bookings so the customer can pay for it */
 export const useAcceptOffer = () => {
   const queryClient = useQueryClient()
   const router = useRouter()

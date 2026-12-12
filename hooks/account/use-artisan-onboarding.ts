@@ -105,7 +105,7 @@ export const useSaveSkill = () => {
   })
 }
 
-/** Editing services after onboarding, from Profile & settings; the form shows any errors itself */
+/** Editing services after onboarding, from Profile & Settings; the form shows any errors itself */
 export const useUpdateSkill = () => {
   const queryClient = useQueryClient()
   const refreshProfile = useRefreshProfile()

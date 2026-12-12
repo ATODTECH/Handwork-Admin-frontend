@@ -33,9 +33,9 @@ export const CategoriesContent = () => {
                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full">
                     <CategoryVisual image={item.image} icon={item.icon} sizes="48px" iconClassName="size-6" />
                   </div>
-                  <span className="text-[1rem] leading-6 tracking-[1.5%] font-bold">{item.category}</span>
+                  <h4 className="text-lg sm:text-xl leading-snug font-bold">{item.category}</h4>
                 </div>
-                <p className="text-[1rem] leading-6 font-medium w-full sm:w-[80%] lg:w-[70%] mb-6">{item.caption}</p>
+                <p className="text-sm sm:text-base leading-6 font-normal text-primary-text/70 w-full sm:w-[80%] lg:w-[70%] mb-6">{item.caption}</p>
                 <Link href={`/categories/${item.name}`} className="w-fit text-sm font-bold text-secondary-orange underline-offset-4 hover:underline lg:hidden">
                   View All Service
                 </Link>

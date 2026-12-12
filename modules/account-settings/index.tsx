@@ -32,7 +32,7 @@ const AccountSettings = () => {
 
   return (
     <>
-      <PageHeader title="Profile & settings" description="Keep your details up to date and manage your account." />
+      <PageHeader title="Profile & Settings" description="Keep your details up to date and manage your account." />
 
       <QueryContent isPending={isPending} isError={isError} onRetry={refetch} isEmpty={!details} empty={null} skeleton={<SettingsSkeleton />}>
         {details && (

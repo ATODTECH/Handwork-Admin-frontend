@@ -79,7 +79,7 @@ const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSh
             )}
             {!isArtisan && referralDiscount(booking) > 0 && (
               <div className="border-t border-black/10 pt-2">
-                <DetailRow label="Refer & earn discount" className="text-hw-text-green-solid">−{formatNairaAmount(referralDiscount(booking))}</DetailRow>
+                <DetailRow label="Refer & Earn discount" className="text-hw-text-green-solid">−{formatNairaAmount(referralDiscount(booking))}</DetailRow>
                 <DetailRow label={booking.status === "Accepted" ? "You'll pay" : "You paid"}>{formatNairaAmount(customerPays(booking))}</DetailRow>
               </div>
             )}

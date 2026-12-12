@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import { FeatureText } from "@/components/site/feature-text"
 import {
   BadgeCheck,
   CalendarCheck,
@@ -67,10 +68,7 @@ const PointItem = ({ point, dark }: { point: Point, dark?: boolean }) => (
     <span className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${dark ? "bg-white/8 text-secondary-orange" : "bg-secondary-blue text-primary-white"}`}>
       <point.icon className="size-5" />
     </span>
-    <div className="flex flex-col gap-1">
-      <span className={`font-semibold ${dark ? "text-primary-white" : "text-primary-text"}`}>{point.title}</span>
-      <span className={`text-sm leading-6 ${dark ? "text-primary-white/70" : "text-primary-text/75"}`}>{point.description}</span>
-    </div>
+    <FeatureText title={point.title} description={point.description} dark={dark} />
   </li>
 )
 
@@ -221,8 +219,7 @@ const AboutUsIndex = () => (
                 <span className="mb-2 flex size-14 items-center justify-center rounded-full bg-secondary-blue text-primary-white">
                   <Icon className="size-6" />
                 </span>
-                <span className="font-semibold text-primary-text">{title}</span>
-                <span className="text-sm leading-6 text-primary-text/75">{description}</span>
+                <FeatureText title={title} description={description} className="items-center" />
               </li>
             ))}
           </ul>

@@ -1,5 +1,6 @@
 import Image from "next/image"
 import { backgroundCheck, creditCard, customerSupport } from "@/assets/site"
+import { FeatureText } from "@/components/site/feature-text"
 
 const factors = [
   {
@@ -10,7 +11,7 @@ const factors = [
   {
     icon: creditCard,
     title: "Secure Transactions",
-    description: "Payments are safe, and  completion is guaranteed.",
+    description: "Payments are safe, and completion is guaranteed.",
   },
   {
     icon: customerSupport,
@@ -30,10 +31,7 @@ export const TrustFactorsSection = () => (
             <div className="flex justify-center items-center mb-8 lg:mb-10.5 p-3 rounded-full bg-secondary-blue">
               <Image src={factor.icon} alt={factor.title} className="w-7 h-7" />
             </div>
-            <div className="flex flex-col h-full text-center">
-              <p className="font-semibold">{factor.title}</p>
-              <p className="font-medium text-center">{factor.description}</p>
-            </div>
+            <FeatureText title={factor.title} description={factor.description} as="h4" className="h-full text-center" />
           </div>
         ))}
       </div>

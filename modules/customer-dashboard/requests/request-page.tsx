@@ -30,7 +30,7 @@ const CLOSE_REASONS = ["I found someone else", "I don't need it any more", "The 
 export const BackToRequests = () => (
   <Button variant="ghost" size="sm" className="-ml-2 w-fit" render={<Link href={ACCOUNT_ROUTES.customerRequests} />} nativeButton={false}>
     <ArrowLeft data-icon="inline-start" />
-    My requests
+    Requests
   </Button>
 )
 
@@ -106,11 +106,11 @@ const RequestActions = ({ request }: { request: JobRequest }) => {
   )
 }
 
-/** Once an offer is accepted, the booking carries on in My bookings */
+/** Once an offer is accepted, the booking carries on in Bookings */
 const BookingCard = ({ request }: { request: JobRequest }) => (
   <SectionCard title="Booking" description={STAGE_META[request.stage].hint}>
     <Button render={<Link href={ACCOUNT_ROUTES.customerBookings} />} nativeButton={false}>
-      Open My bookings
+      Open Bookings
     </Button>
   </SectionCard>
 )

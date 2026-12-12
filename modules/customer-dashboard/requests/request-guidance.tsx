@@ -1,6 +1,6 @@
 const STEPS = [
   { title: "Artisans see your request", text: "Your request is shown to artisans who offer the service you picked." },
-  { title: "Offers arrive in My requests", text: "Compare the suggested price and timing." },
+  { title: "Offers arrive in Requests", text: "Compare the suggested price and timing." },
   { title: "You choose who to hire", text: "Nothing is agreed until you accept an offer." },
 ]
 
@@ -9,7 +9,7 @@ const RequestGuidance = ({ providerName }: { providerName?: string }) => {
   const steps = providerName
     ? [
       { title: `${providerName} sees your request`, text: "No other artisan does." },
-      { title: "Their offer arrives in My requests", text: "Check the price, timing and what's included." },
+      { title: "Their offer arrives in Requests", text: "Check the price, timing and what's included." },
       STEPS[2],
     ]
     : STEPS

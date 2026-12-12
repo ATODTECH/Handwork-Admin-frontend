@@ -45,7 +45,7 @@ export const CUSTOMER_TOUR: TourStep[] = [
   {
     element: navTarget(ACCOUNT_ROUTES.customerSupport),
     title: "We're here to help",
-    description: "Questions about a booking or your account? Open Help & support. You can take this tour again from there too.",
+    description: "Questions about a booking or your account? Open Help & Support. You can take this tour again from there too.",
   },
 ]
 
@@ -66,7 +66,7 @@ export const ARTISAN_TOUR: TourStep[] = [
   },
   {
     element: navTarget(ACCOUNT_ROUTES.artisanJobs),
-    title: "Job requests",
+    title: "Job Requests",
     description: "Customers can also book you directly. Accept with your price or decline, then start and finish the job here.",
   },
   {
@@ -93,6 +93,6 @@ export const ARTISAN_TOUR: TourStep[] = [
   {
     element: navTarget(ACCOUNT_ROUTES.artisanSupport),
     title: "We're here to help",
-    description: "Questions about a job or payout? Open Help & support. You can take this tour again from there too.",
+    description: "Questions about a job or payout? Open Help & Support. You can take this tour again from there too.",
   },
 ]

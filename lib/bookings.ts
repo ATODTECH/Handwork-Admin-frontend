@@ -63,11 +63,11 @@ export const bookingMeta = (status: BookingStatus): StatusMeta => STATUS_META[st
 /** Agreed price once the artisan accepts, otherwise the customer's budget */
 export const bookingPrice = (booking: Booking) => Number(booking.agreed_amount ?? booking.budget) || 0
 
-/** What the customer pays: the price less a Refer & earn discount, if one applies */
+/** What the customer pays: the price less a Refer & Earn discount, if one applies */
 export const customerPays = (booking: Booking) =>
   booking.amount_due != null && booking.agreed_amount ? Number(booking.amount_due) || 0 : bookingPrice(booking)
 
-/** The Refer & earn discount on this booking, or 0 */
+/** The Refer & Earn discount on this booking, or 0 */
 export const referralDiscount = (booking: Booking) => Math.max(0, bookingPrice(booking) - customerPays(booking))
 
 /** An old booking where only the 70% deposit has been paid */

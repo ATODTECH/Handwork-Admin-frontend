@@ -30,7 +30,7 @@ interface ProductTourProps {
 const START_EVENT = "hw:start-tour"
 const storageKey = (id: string) => `hw_tour_${id}_${accountSession.getUserId() ?? "anon"}`
 
-/** Shows the tour again, from Help & support for example */
+/** Shows the tour again, from Help & Support for example */
 export const startProductTour = (id: string) => window.dispatchEvent(new CustomEvent(START_EVENT, { detail: id }))
 
 /** Visible on screen? A collapsed mobile sidebar's links exist in the DOM but aren't shown */
@@ -96,7 +96,7 @@ const ProductTour = ({ id, steps, autoStartPath, enabled = true }: ProductTourPr
       stageRadius: 10,
       // Skipped or closed before the end: they'd miss the last card, which says where to find the tour again
       onDestroyStarted: (_element, _step, { driver: tour }) => {
-        if (tour.hasNextStep()) toast("You can take the tour again anytime from Help & support.")
+        if (tour.hasNextStep()) toast("You can take the tour again anytime from Help & Support.")
         tour.destroy()
       },
       onDestroyed: () => {

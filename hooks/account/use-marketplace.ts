@@ -11,7 +11,7 @@ export const useArtisan = (id: string) => useQuery(artisanQuery(id))
 
 export const useCategories = () => useQuery(categoriesQuery())
 
-/** Sends the request, then shows it in My bookings */
+/** Sends the request, then shows it in Bookings */
 export const useBookArtisan = () => {
   const queryClient = useQueryClient()
   const router = useRouter()

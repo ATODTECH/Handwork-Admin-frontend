@@ -29,8 +29,8 @@ const artisanNav = (unread: number, supportUnread: number): DashboardNavGroup[] 
     items: [
       { title: "Overview", href: ACCOUNT_ROUTES.artisanHome, icon: LayoutDashboard, exact: true },
       { title: "Find work", href: ACCOUNT_ROUTES.artisanFindWork, icon: Search },
-      { title: "My offers", href: ACCOUNT_ROUTES.artisanOffers, icon: Send },
-      { title: "Job requests", href: ACCOUNT_ROUTES.artisanJobs, icon: BriefcaseBusiness },
+      { title: "Offers", href: ACCOUNT_ROUTES.artisanOffers, icon: Send },
+      { title: "Job Requests", href: ACCOUNT_ROUTES.artisanJobs, icon: BriefcaseBusiness },
       { title: "Messages", href: ACCOUNT_ROUTES.artisanMessages, icon: MessageSquareText, badge: unread },
       { title: "Schedule", href: ACCOUNT_ROUTES.artisanSchedule, icon: CalendarDays },
       { title: "Earnings", href: ACCOUNT_ROUTES.artisanEarnings, icon: Wallet },
@@ -40,9 +40,9 @@ const artisanNav = (unread: number, supportUnread: number): DashboardNavGroup[] 
   {
     label: "Account",
     items: [
-      { title: "Refer & earn", href: ACCOUNT_ROUTES.artisanRefer, icon: Gift },
-      { title: "Profile & settings", href: ACCOUNT_ROUTES.artisanSettings, icon: UserRoundCog },
-      { title: "Help & support", href: ACCOUNT_ROUTES.artisanSupport, icon: LifeBuoy, badge: supportUnread, badgeLabel: "New replies" },
+      { title: "Refer & Earn", href: ACCOUNT_ROUTES.artisanRefer, icon: Gift },
+      { title: "Profile & Settings", href: ACCOUNT_ROUTES.artisanSettings, icon: UserRoundCog },
+      { title: "Help & Support", href: ACCOUNT_ROUTES.artisanSupport, icon: LifeBuoy, badge: supportUnread, badgeLabel: "New replies" },
     ],
   },
 ]

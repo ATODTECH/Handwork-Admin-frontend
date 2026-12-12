@@ -126,7 +126,7 @@ const TicketRow = ({ ticket, onOpen }: { ticket: SupportTicket, onOpen: () => vo
   </li>
 )
 
-/** Help & support for customers and artisans: their requests to our team, and a way to open a new one */
+/** Help & Support for customers and artisans: their requests to our team, and a way to open a new one */
 const SupportPage = ({ role }: { role: "customer" | "artisan" }) => {
   const { data = [], isPending, isError, refetch } = useTickets()
   const [creating, setCreating] = useState(false)
@@ -137,7 +137,7 @@ const SupportPage = ({ role }: { role: "customer" | "artisan" }) => {
   return (
     <>
       <PageHeader
-        title="Help & support"
+        title="Help & Support"
         description="Questions about a booking, a payment or your account? Ask our team here."
         actions={
           <>
