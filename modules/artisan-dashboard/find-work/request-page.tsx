@@ -82,10 +82,10 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
     return (
       <SectionCard
         title="Your offer was accepted"
-        description="The address is under Where and when. Once the customer pays, start the job from Job requests, and talk to them in Messages."
+        description="The address is under Where and when. Once the customer pays, start the job from Job Requests, and talk to them in Messages."
       >
         <div className="flex flex-wrap gap-2">
-          <Button render={<Link href={ACCOUNT_ROUTES.artisanJobs} />} nativeButton={false}>Open Job requests</Button>
+          <Button render={<Link href={ACCOUNT_ROUTES.artisanJobs} />} nativeButton={false}>Open Job Requests</Button>
           <Button variant="outline" render={<Link href={ACCOUNT_ROUTES.artisanMessages} />} nativeButton={false}>Messages</Button>
         </div>
       </SectionCard>

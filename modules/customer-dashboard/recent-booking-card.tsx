@@ -19,7 +19,7 @@ import { softButton } from "./requests"
 interface RecentBookingCardProps {
   booking: Booking
   visual?: (typeof CATEGORY_LINKS)[number]
-  /** The price, note and button in a grey panel (My bookings), rather than beside a rule (the overview) */
+  /** The price, note and button in a grey panel (Bookings), rather than beside a rule (the overview) */
   panel?: boolean
   onOpen: () => void
 }

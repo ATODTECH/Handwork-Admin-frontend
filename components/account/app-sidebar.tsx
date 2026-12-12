@@ -40,7 +40,7 @@ interface AppSidebarProps {
   /** Defaults to signing out of the customer/artisan account */
   onSignOut?: () => void
   showSupport?: boolean
-  /** Where "Contact support" goes: the dashboard's Help & support page */
+  /** Where "Contact support" goes: the dashboard's Help & Support page */
   supportHref?: string
 }
 
@@ -115,7 +115,7 @@ const AppSidebar = ({ nav, onSignOut, showSupport = true, supportHref = "/contac
           </SidebarGroup>
         </SidebarContent>
 
-        {/* Hidden on short screens, where it would squeeze the menu; the menu has its own Help & support link */}
+        {/* Hidden on short screens, where it would squeeze the menu; the menu has its own Help & Support link */}
         {showSupport && (
           <SidebarFooter className="p-3">
             <div className="relative overflow-hidden rounded-xl bg-white/6 p-4 ring-1 ring-white/10 group-data-[collapsible=icon]:hidden [@media(max-height:860px)]:hidden">

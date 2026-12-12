@@ -29,7 +29,7 @@ const ArtisanJobs = () => {
 
   return (
     <>
-      <PageHeader title="Job requests" description="Accept new requests with your price, then start and finish each job here." />
+      <PageHeader title="Job Requests" description="Accept new requests with your price, then start and finish each job here." />
       <SectionCard title="Jobs" contentClassName="flex flex-col gap-5">
         <Tabs value={tab} onValueChange={(value) => setTab(value as JobGroup)}>
           <div className="-mx-1 overflow-x-auto px-1 pb-1">

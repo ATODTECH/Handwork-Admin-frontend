@@ -32,7 +32,7 @@ const CustomerBookings = () => {
   return (
     <>
       <PageHeader
-        title="My bookings"
+        title="Bookings"
         description="Track every job, pay or turn down prices, confirm finished work, and report problems."
         actions={<PostRequestButton />}
       />

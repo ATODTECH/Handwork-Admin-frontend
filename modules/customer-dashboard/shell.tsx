@@ -14,8 +14,8 @@ const customerNav = (unread: number, supportUnread: number): DashboardNavGroup[]
     items: [
       { title: "Overview", href: ACCOUNT_ROUTES.customerHome, icon: LayoutDashboard, exact: true },
       { title: "Find an Artisan", href: ACCOUNT_ROUTES.customerArtisans, icon: Search },
-      { title: "My requests", href: ACCOUNT_ROUTES.customerRequests, icon: ClipboardList },
-      { title: "My bookings", href: ACCOUNT_ROUTES.customerBookings, icon: CalendarCheck },
+      { title: "Requests", href: ACCOUNT_ROUTES.customerRequests, icon: ClipboardList },
+      { title: "Bookings", href: ACCOUNT_ROUTES.customerBookings, icon: CalendarCheck },
       { title: "Messages", href: ACCOUNT_ROUTES.customerMessages, icon: MessageSquareText, badge: unread },
       { title: "Payments", href: ACCOUNT_ROUTES.customerPayments, icon: CreditCard },
     ],
@@ -23,9 +23,9 @@ const customerNav = (unread: number, supportUnread: number): DashboardNavGroup[]
   {
     label: "Account",
     items: [
-      { title: "Refer & earn", href: ACCOUNT_ROUTES.customerRefer, icon: Gift },
-      { title: "Profile & settings", href: ACCOUNT_ROUTES.customerSettings, icon: UserRoundCog },
-      { title: "Help & support", href: ACCOUNT_ROUTES.customerSupport, icon: LifeBuoy, badge: supportUnread, badgeLabel: "New replies" },
+      { title: "Refer & Earn", href: ACCOUNT_ROUTES.customerRefer, icon: Gift },
+      { title: "Profile & Settings", href: ACCOUNT_ROUTES.customerSettings, icon: UserRoundCog },
+      { title: "Help & Support", href: ACCOUNT_ROUTES.customerSupport, icon: LifeBuoy, badge: supportUnread, badgeLabel: "New replies" },
     ],
   },
 ]

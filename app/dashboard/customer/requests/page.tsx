@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import CustomerRequests from "@/modules/customer-dashboard/requests"
 
 export const metadata: Metadata = {
-  title: "My requests",
+  title: "Requests",
 }
 
 const CustomerRequestsPage = () => <CustomerRequests />

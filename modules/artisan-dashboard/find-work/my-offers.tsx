@@ -83,7 +83,7 @@ const MyOffers = () => {
 
   return (
     <>
-      <PageHeader title="My offers" description="Offers you've sent on customers' requests." actions={<FindWorkButton />} />
+      <PageHeader title="Offers" description="Offers you've sent on customers' requests." actions={<FindWorkButton />} />
       <SectionCard title="Offers" contentClassName="flex flex-col gap-5">
         <Tabs value={tab} onValueChange={(value) => setTab(value as Group)}>
           <div className="-mx-1 overflow-x-auto px-1 pb-1">

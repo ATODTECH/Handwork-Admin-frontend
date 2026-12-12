@@ -43,7 +43,7 @@ interface SkillFieldsProps {
   onRemoveExistingPhoto?: (key: string) => void
 }
 
-/** What the artisan does, their price range, availability and photos: onboarding and Profile & settings */
+/** What the artisan does, their price range, availability and photos: onboarding and Profile & Settings */
 const SkillFields = ({ formik, currentServices = [], existingPhotos, onRemoveExistingPhoto }: SkillFieldsProps) => {
   const services = useServiceOptions()
   const offered = services.data ?? []

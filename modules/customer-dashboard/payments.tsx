@@ -148,7 +148,7 @@ const CustomerPayments = () => {
               description="You pay once an artisan accepts your request."
               action={
                 <Button render={<Link href={ACCOUNT_ROUTES.customerBookings} />} nativeButton={false} variant="outline">
-                  My bookings
+                  Bookings
                 </Button>
               }
             />

@@ -102,14 +102,14 @@ const REWARD_STATUS = {
   USED: { label: "Used", tone: "neutral" as const },
 }
 
-/** Refer & earn for customers and artisans: the invite link, how it works, who signed up and rewards */
+/** Refer & Earn for customers and artisans: the invite link, how it works, who signed up and rewards */
 const ReferPage = ({ viewer }: { viewer: Viewer }) => {
   const { data, isPending, isError, refetch } = useMyReferrals()
   const copy = COPY[viewer]
 
   return (
     <>
-      <PageHeader title="Refer & earn" description={`Invite ${copy.friend}. You get ${copy.reward("5")} for each one whose first job is done.`} />
+      <PageHeader title="Refer & Earn" description={`Invite ${copy.friend}. You get ${copy.reward("5")} for each one whose first job is done.`} />
       <QueryContent
         isPending={isPending}
         isError={isError}

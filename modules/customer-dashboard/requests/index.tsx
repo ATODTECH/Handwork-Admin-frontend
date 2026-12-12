@@ -128,7 +128,7 @@ const CustomerRequests = () => {
   return (
     <>
       <PageHeader
-        title="My requests"
+        title="Requests"
         description="Describe what you need once, get offers from artisans, and pick the best one."
         actions={<PostRequestButton />}
       />
