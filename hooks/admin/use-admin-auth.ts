@@ -1,7 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
+import { recordActivity } from "@/lib/auth/idle"
 import { session } from "@/lib/auth/session"
+import { revokeRefreshToken } from "@/lib/http/client"
 import { queryKeys } from "@/lib/query/keys"
 import { ROUTES } from "@/lib/routes"
 import { adminSignInMutation } from "@/services/admin/auth"
@@ -18,6 +20,7 @@ export const useAdminSignOut = () => {
   const queryClient = useQueryClient()
 
   return () => {
+    revokeRefreshToken(session)
     session.clear()
     queryClient.removeQueries({ queryKey: queryKeys.admin.all })
     router.replace(ROUTES.login)
@@ -31,6 +34,7 @@ export const useAdminSignIn = () => {
     ...adminSignInMutation(),
     onSuccess: (data) => {
       session.save(data)
+      recordActivity("admin")
       const name = data.name?.trim()
       toast.success(name ? `Welcome back, ${name}!` : "Welcome back!")
       router.replace(getRedirectTarget())

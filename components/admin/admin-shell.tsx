@@ -22,6 +22,7 @@ import {
 } from "lucide-react"
 import DashboardShell from "@/components/account/dashboard-shell"
 import type { DashboardNavGroup } from "@/components/account/nav"
+import { AdminSessionTimeout } from "@/components/shared/session-timeout"
 import { UseAvatar } from "@/components/shared/use-avatar"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
@@ -124,7 +125,7 @@ const AdminShell = ({ children }: { children: React.ReactNode }) => {
   const { data: supportCounts } = useAdminSupportCounts()
   const { data: advanceCounts } = useAdvanceCounts()
   return (
-    <DashboardShell nav={adminNav(reportCounts?.open ?? 0, notifications?.needs_action ?? 0, supportCounts?.open ?? 0, advanceCounts?.awaiting ?? 0)} headerActions={<AdminMenu />} onSignOut={signOut} showSupport={false}>
+    <DashboardShell nav={adminNav(reportCounts?.open ?? 0, notifications?.needs_action ?? 0, supportCounts?.open ?? 0, advanceCounts?.awaiting ?? 0)} headerActions={<AdminMenu />} onSignOut={signOut} showSupport={false} sessionTimeout={<AdminSessionTimeout />}>
       {children}
     </DashboardShell>
   )
