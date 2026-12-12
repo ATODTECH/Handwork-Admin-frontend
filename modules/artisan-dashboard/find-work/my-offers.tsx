@@ -37,7 +37,7 @@ const inGroup = (offers: ProviderOffer[], group: Group) => offers.filter(({ stat
 const FindWorkButton = () => (
   <Button render={<Link href={ACCOUNT_ROUTES.artisanFindWork} />} nativeButton={false}>
     <Search data-icon="inline-start" />
-    Find work
+    Find Work
   </Button>
 )
 

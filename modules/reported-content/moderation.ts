@@ -23,7 +23,7 @@ export const removalLabel = ({ target, content_hidden }: ReportForStaff): string
 
 /** Where staff act when the report can't be settled by hiding something */
 export const elsewhere = ({ target_type, target }: ReportForStaff): { text: string, href: string, link: string } | null => {
-  if (target_type === "USER") return { text: "To stop this account, deactivate it on", href: ROUTES.users, link: "User management" }
+  if (target_type === "USER") return { text: "To stop this account, deactivate it on", href: ROUTES.users, link: "User Management" }
   if (target_type === "BOOKING") return { text: "To refund or pay out, use", href: ROUTES.bookings, link: "Bookings" }
   if (target?.kind === "OFFER" && target.status === "ACCEPTED")
     return { text: "This offer has a booking. Settle money matters on", href: ROUTES.bookings, link: "Bookings" }

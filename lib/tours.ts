@@ -56,7 +56,7 @@ export const ARTISAN_TOUR: TourStep[] = [
   },
   {
     element: navTarget(ACCOUNT_ROUTES.artisanFindWork),
-    title: "Find work",
+    title: "Find Work",
     description: "Customers' requests for the services you offer show up here. Save the ones you like and send an offer with your price and timing.",
   },
   {

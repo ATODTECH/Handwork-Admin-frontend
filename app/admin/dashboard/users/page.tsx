@@ -2,7 +2,7 @@ import UserManagementIndex from '@/modules/users-management';
 import { Metadata, NextPage } from 'next'
 
 export const metadata: Metadata = {
-  title: "User management - HandworkExpert",
+  title: "User Management - HandworkExpert",
   description: "",
 };
 

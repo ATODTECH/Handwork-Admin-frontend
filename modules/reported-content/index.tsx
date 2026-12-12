@@ -61,7 +61,7 @@ const ReportedContentIndex = () => {
   return (
     <section className="flex flex-col gap-6">
       <PageHeader
-        title={heading?.title ?? "Reported content"}
+        title={heading?.title ?? "Reported Content"}
         description={heading?.description ?? "Reports from customers and artisans."}
         action={null}
       />
