@@ -1,122 +1,83 @@
-"use client"
-
-import { useCallback, useEffect, useState } from "react"
 import Image from "next/image"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import Link from "next/link"
+import type { LucideIcon } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Droplet, PaintRoller, Ruler, Zap } from "lucide-react"
 import { cn } from "cn"
-import { servicesWeOffer } from "@/assets/site"
+import { landingPlumbingTile } from "@/assets/site"
+import { SectionHeading, sectionX } from "@/components/site/landing"
+import { categoryHref } from "@/modules/site/categories-details/data"
 
-// Trades first, then what the platform does for you. Verified profiles and safe payment are in the trust factors below
-const slides = [
-  {
-    title: "Plumbing",
-    description: "Leak repairs, pipe installations, tank replacement and more.",
-  },
-  {
-    title: "Carpentry",
-    description: "Custom furniture, repairs, installations, and woodworking services.",
-  },
-  {
-    title: "Electrical",
-    description: "Wiring, lighting installation, repairs, and safety inspections.",
-  },
-  {
-    title: "Artisans near you",
-    description: "Search by state and city to find skilled people who work in your area.",
-  },
-  {
-    title: "Requests and price quotes",
-    description: "Post what you need once and compare prices from artisans who can do it.",
-  },
-  {
-    title: "Ratings and reviews",
-    description: "See what past customers say before you choose who to hire.",
-  },
-  {
-    title: "Easy communication",
-    description: "Chat with your artisan in the app, or reach our team on WhatsApp.",
-  },
-  {
-    title: "Report a problem",
-    description: "If a job goes wrong, report it and our team will step in to sort it out.",
-  },
+interface Trade {
+  icon: LucideIcon
+  title: string
+  description: string
+  href: string
+}
+
+const trades: Trade[] = [
+  { icon: Zap, title: "Electrical", description: "Wiring, fittings, fault finding and installations.", href: categoryHref("electrical") },
+  { icon: PaintRoller, title: "Painting", description: "Interior and exterior finishes, done neatly.", href: categoryHref("property", { query: "Painting" }) },
+  { icon: Ruler, title: "Carpentry", description: "Doors, wardrobes, furniture and repairs.", href: categoryHref("furniture") },
 ]
 
-const AUTOPLAY_MS = 5000
+const tileClass = "group flex h-44 flex-col sm:h-60 justify-between rounded-[20px] p-6 outline-none transition-colors focus-visible:ring-3 focus-visible:ring-secondary-orange/60"
 
-const navButton = "flex items-center justify-center rounded-[5px] h-8 w-8 sm:h-11 sm:w-11 cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-secondary-blue/40"
+const TradeTile = ({ icon: Icon, title, description, href }: Trade) => (
+  <Link href={href} className={cn(tileClass, "border border-white/12 bg-site-panel/70 hover:border-white/30 hover:bg-site-panel")}>
+    <span className="flex items-center justify-between">
+      <Icon className="size-8 text-secondary-orange" />
+      <ArrowUpRight className="size-5.5 text-white/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
+    </span>
+    <TileText title={title} description={description} />
+  </Link>
+)
 
-export const ServicesWeOffer = () => {
-  const [current, setCurrent] = useState(0)
-  // Paused while the pointer or keyboard focus is on the slide, so it doesn't move while being read
-  const [paused, setPaused] = useState(false)
-  const slide = slides[current]
+const TileText = ({ title, description }: { title: string, description: string }) => (
+  <span className="flex flex-col gap-1.5">
+    <span className="text-[22px] leading-6.5 font-bold text-white">{title}</span>
+    <span className="text-[15px] leading-[1.5] text-site-muted-dark">{description}</span>
+  </span>
+)
 
-  const go = useCallback((step: number) => setCurrent((prev) => (prev + step + slides.length) % slides.length), [])
-
-  useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    // Restarts whenever the slide changes, so a manual move gets a full turn too
-    const timer = window.setTimeout(() => go(1), AUTOPLAY_MS)
-    return () => window.clearTimeout(timer)
-  }, [current, paused, go])
-
-  return (
-    <section
-      aria-roledescription="carousel"
-      aria-label="What we offer"
-      className="flex flex-col items-center w-full px-4 py-10 p-16 sm:px-16 xl:px-28 425xl:my-12 sm:mb-28.5 sm:mt-0"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setPaused(false)}
-    >
-      <div className="flex flex-col sm:flex-row justify-center items-center relative gap-15 w-[90%] sm:w-full mb-16 sm:mb-0">
-        {/* main image */}
-        <div className="hidden sm:flex w-60 425xl:w-75 sm:w-[45%] h-auto">
-          <Image src={servicesWeOffer} alt="Skilled artisan at work" className="w-full h-full" />
-        </div>
-        {/* content */}
-        <div className="flex flex-col items-start order-1 sm:order-2 w-full sm:w-[45%]">
-          <h3 className="font-semibold text-xl 425xl:text-2xl sm:text-3xl text-secondary-orange mb-5 self-center sm:self-start">What We Offer</h3>
-          {/* centre image */}
-          <div className="flex sm:hidden self-center w-60 425xl:w-75 h-auto mb-6">
-            <Image src={servicesWeOffer} alt="Skilled artisan at work" className="w-full h-full" />
-          </div>
-          <div
-            key={current}
-            aria-live={paused ? "polite" : "off"}
-            className="flex min-h-36 flex-col gap-2 mb-4 sm:min-h-40 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-4 motion-safe:duration-500"
-          >
-            <h4 className="font-semibold text-lg sm:text-xl text-secondary-blue">{slide.title}</h4>
-            <p className="font-normal text-sm leading-6 425xl:text-base sm:text-lg sm:leading-relaxed text-hw-grey-700">{slide.description}</p>
-          </div>
-          {/* Navigation */}
-          <div className="flex w-full flex-wrap items-center gap-4">
-            <button type="button" aria-label="Previous" className={cn(navButton, "bg-secondary-blue text-primary-white")} onClick={() => go(-1)}>
-              <ArrowLeft size={20} />
-            </button>
-            <button type="button" aria-label="Next" className={cn(navButton, "bg-primary-white text-secondary-blue border border-secondary-blue")} onClick={() => go(1)}>
-              <ArrowRight size={20} />
-            </button>
-            <div className="flex items-center gap-1.5 sm:ml-2">
-              {slides.map(({ title }, index) => (
-                <button
-                  key={title}
-                  type="button"
-                  aria-label={`Show ${title}`}
-                  aria-current={index === current}
-                  onClick={() => setCurrent(index)}
-                  className={cn(
-                    "h-2 rounded-full transition-all cursor-pointer outline-none focus-visible:ring-3 focus-visible:ring-secondary-blue/40",
-                    index === current ? "w-6 bg-secondary-orange" : "w-2 bg-secondary-blue/20 hover:bg-secondary-blue/40",
-                  )}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
+export const ServicesWeOffer = () => (
+  <section aria-labelledby="what-we-offer" className={cn("w-full bg-secondary-blue py-20 xl:py-26", sectionX)}>
+    <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:gap-12">
+        <SectionHeading eyebrow="What we offer" title={<span id="what-we-offer">Skilled Help For Every Job</span>} tone="dark" className="flex-1" />
+        <p className="text-base leading-[1.6] text-site-muted-dark sm:text-[17px] lg:w-120">
+          Plumbing, electrical work, painting, carpentry and more, all from verified artisans.
+        </p>
       </div>
-    </section>
-  )
-}
+
+      <div className="grid gap-5 lg:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
+          {trades.map((trade) => <TradeTile key={trade.title} {...trade} />)}
+          <Link href="/categories" className={cn(tileClass, "border border-dashed border-white/35 hover:border-white/60 hover:bg-white/5")}>
+            <ArrowRight className="size-8 text-white transition-transform group-hover:translate-x-1" />
+            <TileText title="More services" description="Browse every category on the platform." />
+          </Link>
+        </div>
+
+        {/* Featured trade */}
+        <Link
+          href={categoryHref("property", { query: "Plumbing" })}
+          className="group relative isolate flex min-h-100 flex-col justify-between overflow-hidden rounded-3xl bg-[#C2410C] p-6 sm:p-9 outline-none focus-visible:ring-3 focus-visible:ring-secondary-orange/60"
+        >
+          <Image src={landingPlumbingTile} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="-z-10 object-cover object-[50%_35%] transition-transform duration-700 group-hover:scale-[1.03]" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
+          <span className="flex size-16 items-center justify-center rounded-full bg-white/18 backdrop-blur-sm">
+            <Droplet className="size-8 text-white" />
+          </span>
+          <span className="flex flex-col gap-3">
+            <span className="text-4xl font-bold tracking-[-0.02em] text-white sm:text-[52px] sm:leading-13.75">Plumbing</span>
+            <span className="max-w-95 text-lg leading-7 text-white">Leak repairs, pipe installations, tank replacement and more.</span>
+            <span className="flex items-center gap-2 pt-2 text-base font-semibold text-secondary-orange">
+              Find a Plumber
+              <ArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
+            </span>
+          </span>
+        </Link>
+      </div>
+    </div>
+  </section>
+)

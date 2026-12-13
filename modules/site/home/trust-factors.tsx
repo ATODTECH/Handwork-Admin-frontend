@@ -1,40 +1,33 @@
-import Image from "next/image"
-import { backgroundCheck, creditCard, customerSupport } from "@/assets/site"
-import { FeatureText } from "@/components/site/feature-text"
+import { LockKeyhole, MessageCircleMore, ShieldCheck } from "lucide-react"
+import { cn } from "cn"
+import { IconTile, SectionHeading, sectionX } from "@/components/site/landing"
 
-const factors = [
-  {
-    icon: backgroundCheck,
-    title: "Background Checked",
-    description: "Every professional is verified for skills and trustworthiness.",
-  },
-  {
-    icon: creditCard,
-    title: "Secure Transactions",
-    description: "Payments are safe, and completion is guaranteed.",
-  },
-  {
-    icon: customerSupport,
-    title: "Customer Support",
-    description: "Dedicated help whenever you need it.",
-    className: "sm:col-span-2 sm:mx-auto lg:col-span-1 lg:mx-0",
-  },
+const commitments = [
+  { icon: ShieldCheck, title: "Background Checked", description: "Every professional is verified for skills and trustworthiness." },
+  { icon: LockKeyhole, title: "Secure Transactions", description: "Payments are safe, and completion is guaranteed." },
+  { icon: MessageCircleMore, title: "Customer Support", description: "Dedicated help whenever you need it." },
 ]
 
 export const TrustFactorsSection = () => (
-  <section className="flex flex-col items-center w-full px-4 py-10 p-16 sm:px-16 xl:px-28 425xl:mb-12 sm:mb-28.5">
-    <div className="flex flex-col justify-center items-center relative 425xl:gap-15 w-[90%] sm:w-full mb-16 sm:mb-0">
-      <h3 className="font-semibold text-2xl 425xl:text-3xl sm:text-4xl lg:text-[2.75rem] text-secondary-orange mb-6 text-center">Services Guaranteed And Trust Factors</h3>
-      <div className="flex flex-col sm:grid items-center justify-center sm:grid-cols-2 lg:grid-cols-3 gap-6.25 lg:gap-11.25 w-[90%] 425xl:w-auto text-[1rem]">
-        {factors.map((factor) => (
-          <div key={factor.title} className={`flex flex-col justify-between items-center h-full max-h-120.5 w-full max-w-75 lg:max-w-130.75 bg-[#E8E9EE] py-8.5 425xl:py-12.5 px-5 text-primary-text rounded-[15px] ${factor.className ?? ""}`}>
-            <div className="flex justify-center items-center mb-8 lg:mb-10.5 p-3 rounded-full bg-secondary-blue">
-              <Image src={factor.icon} alt={factor.title} className="w-7 h-7" />
+  <section className={cn("w-full bg-white py-20 xl:py-26", sectionX)}>
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,38.5rem)_1fr] lg:gap-16 xl:gap-35">
+      <SectionHeading
+        eyebrow="Why Handwork Expert"
+        title="Services Guaranteed. Trust Built In."
+        intro="Every job on the platform is backed by three commitments, so you can book without second thoughts."
+        introClassName="max-w-120"
+      />
+      <ul className="flex flex-col">
+        {commitments.map(({ icon, title, description }) => (
+          <li key={title} className="flex gap-6 border-t border-site-line py-7 last:border-b">
+            <IconTile icon={icon} />
+            <div className="flex flex-col gap-2">
+              <h3 className="text-xl font-bold text-site-ink sm:text-2xl">{title}</h3>
+              <p className="text-base leading-6.5 text-site-muted">{description}</p>
             </div>
-            <FeatureText title={factor.title} description={factor.description} as="h4" className="h-full text-center" />
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   </section>
 )

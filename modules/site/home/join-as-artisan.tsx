@@ -1,29 +1,55 @@
-import Image from "next/image"
-import { joinAsArtisan } from "@/assets/site"
-import { JoinButton } from "@/components/site/join-button"
-// The mobile apps aren't out yet; bring the badges back when they are
-// import { StoreBadges } from "@/components/site/store-badges"
+"use client"
 
-export const JoinAsArtisan = () => (
-  <section className="flex flex-col items-center w-full px-4 py-10 p-16 sm:px-16 xl:px-28 425xl:mb-12 sm:mb-28.5">
-    <div className="flex flex-col sm:flex-row justify-center items-center relative gap-15 w-[90%] sm:w-full mb-16 sm:mb-0">
-      {/* content */}
-      <div className="flex flex-col w-full sm:max-w-[45%]">
-        <h3 className="font-semibold text-2xl 425xl:text-3xl sm:text-4xl lg:text-[2.75rem] text-secondary-orange mb-6 text-center sm:text-start">Join As an Artisan</h3>
-        {/* centre image */}
-        <div className="flex sm:hidden self-center w-60 425xl:w-75 sm:w-[45%] h-auto mb-6">
-          <Image src={joinAsArtisan} alt="Skilled professionals working as artisans" className="w-full h-full" />
+import Image from "next/image"
+import { cn } from "cn"
+import { landingArtisanPhoto } from "@/assets/site"
+import { ctaVariants, Pill, SectionHeading, sectionX } from "@/components/site/landing"
+import { JoinButton } from "@/components/site/join-button"
+import { useAccountProfile } from "@/hooks/site/use-auth"
+import { authDialog } from "@/hooks/site/use-auth-dialog"
+
+const perks = ["Job requests near you", "Set your own prices", "Get paid safely"]
+
+export const JoinAsArtisan = () => {
+  const profile = useAccountProfile()
+
+  return (
+    <section className={cn("w-full bg-secondary-orange py-20 xl:py-26", sectionX)}>
+      <div className="mx-auto grid max-w-405 items-center gap-12 lg:grid-cols-[1fr_minmax(0,45rem)] lg:gap-16">
+        <div className="flex flex-col items-start gap-6">
+          <SectionHeading
+            eyebrow="Join as an artisan"
+            title="Join The Network of Professionals Around You"
+            intro="Become part of a community of skilled workers. Get job requests from customers near you, set your own prices, and get paid safely."
+            tone="dark"
+            eyebrowClassName="text-white"
+            introClassName="max-w-155 text-white sm:text-lg sm:leading-7.25"
+          />
+          <div className="flex flex-wrap gap-2.5">
+            {perks.map((perk) => <Pill key={perk} variant="outline">{perk}</Pill>)}
+          </div>
+          <div className="flex flex-wrap items-center gap-7 pt-1">
+            <JoinButton
+              role="ARTISAN"
+              label="Create Your Artisan Profile"
+              signedInLabel="Go to your dashboard"
+              className={ctaVariants({ tone: "white" })}
+            />
+            {!profile && (
+              <button
+                type="button"
+                onClick={() => authDialog.login()}
+                className="cursor-pointer text-base font-semibold text-white underline underline-offset-4 outline-none hover:no-underline focus-visible:ring-3 focus-visible:ring-white/60"
+              >
+                Artisan Login
+              </button>
+            )}
+          </div>
         </div>
-        <p className="flex flex-col font-normal text-sm leading-6 425xl:leading-relaxed 425xl:text-xl sm:text-2xl text-primary-text mb-4">
-          Are you a skilled professional looking for more job opportunities? Join Handwork Expert today and connect with customers in need of your expertise.
-        </p>
-        {/* <StoreBadges className="mt-8" /> */}
-        <JoinButton role="ARTISAN" label="Create your artisan profile" className="mt-6 self-center sm:self-start" />
+        <div className="relative mx-auto aspect-720/863 w-full max-w-180 overflow-hidden rounded-3xl">
+          <Image src={landingArtisanPhoto} alt="A smiling artisan holding a spirit level" fill sizes="(min-width: 1024px) 720px, 90vw" className="object-cover" />
+        </div>
       </div>
-      {/* main image */}
-      <div className="hidden sm:flex w-60 425xl:w-75 sm:w-[45%] h-auto">
-        <Image src={joinAsArtisan} alt="Skilled professionals working as artisans" className="w-full h-full" />
-      </div>
-    </div>
-  </section>
-)
+    </section>
+  )
+}

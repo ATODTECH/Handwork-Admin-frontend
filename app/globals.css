@@ -81,6 +81,17 @@
   --color-primary-white: #FFFFFF;
   --color-secondary-blue: #172153;
   --color-secondary-orange: #F56F46;
+  /* landing page */
+  --color-site-ink: #17202A;
+  --color-site-muted: #4B5563;
+  --color-site-muted-dark: #B8C2CC;
+  --color-site-cream: #FAF7F2;
+  --color-site-sand: #F1E7D8;
+  --color-site-tint: #F4E4D4;
+  --color-site-line: #DCCFBD;
+  --color-site-chip-line: #D6CBBA;
+  --color-site-lavender: #CFD5F6;
+  --color-site-panel: #1F2C3A;
 
   /* screens */
   --breakpoint-425xl: 425px;
