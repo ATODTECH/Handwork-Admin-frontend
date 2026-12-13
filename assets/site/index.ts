@@ -91,3 +91,18 @@ export { default as ITconsulting } from "./IT-consultant.webp";
 export { default as gadgetRepair } from "./gadgets-repairs.webp";
 export { default as notFoundIcon } from "./not-found.webp";
 export { default as findArtisanHero } from "./find-artisan-hero.jpg";
+
+// landing page (Figma redesign, Dec 2026)
+export { default as landingHeroPlumber } from "./landing/hero-6.png";
+export { default as landingHeroCarpenter } from "./landing/hero-card-1.png";
+export { default as landingHeroFashion } from "./landing/hero-card-2.png";
+export { default as landingHeroHair } from "./landing/hero-card-3.png";
+export { default as landingHeroPainter } from "./landing/hero-4.png";
+export { default as landingHeroSwoosh } from "./landing/hero-swoosh.svg";
+export { default as landingHowItWorks } from "./landing/how-it-works.jpg";
+export { default as landingCurvedArrow } from "./landing/curved-arrow.svg";
+export { default as landingPlumbingTile } from "./landing/plumbing-tile.jpg";
+export { default as landingRequestPath } from "./landing/request-path.svg";
+export { default as landingClientPhoto } from "./landing/client-photo.jpg";
+export { default as landingBackdropCircle } from "./landing/backdrop-circle.svg";
+export { default as landingArtisanPhoto } from "./landing/artisan-photo.png";

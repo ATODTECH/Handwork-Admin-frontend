@@ -1,278 +1,147 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { motion, AnimatePresence, type Variants } from "framer-motion"
+import { AnimatePresence, motion } from "framer-motion"
 import { Search } from "lucide-react"
-import { hero1, hero2, hero3, hero4, hero5 } from "@/assets/site"
-// The apps aren't in the stores yet: put the badges back in the hero once they are
-// import { StoreBadges } from "@/components/site/store-badges"
+import { cn } from "cn"
+import {
+  landingHeroCarpenter, landingHeroFashion, landingHeroHair, landingHeroPainter, landingHeroPlumber, landingHeroSwoosh,
+} from "@/assets/site"
+import { ctaVariants, sectionX } from "@/components/site/landing"
 import { PostRequestCta } from "@/components/site/post-request-button"
 import { Button } from "@/components/ui/button"
-import { useAccountProfile } from "@/hooks/site/use-auth"
-import { authDialog } from "@/hooks/site/use-auth-dialog"
 
-const heroImages = [
-  {
-    main: hero1,
-    secondary: hero2,
-    title: "Plumber",
-    description:
-      "From home repairs to expert craftsmanship, find verified artisans ready to deliver quality services quickly, efficiently, and at your convenience.",
-  },
-  {
-    main: hero2,
-    secondary: hero3,
-    title: "Electrician",
-    description:
-      "Professional electricians to handle all your electrical needs, from installation to repair, ensuring safety and efficiency in your home.",
-  },
-  {
-    main: hero3,
-    secondary: hero4,
-    title: "Carpenter",
-    description:
-      "Skilled carpenters ready to transform your space with custom woodwork, furniture repair, and installation services.",
-  },
-  {
-    main: hero4,
-    secondary: hero5,
-    title: "Painter",
-    description:
-      "Expert painters who deliver flawless finishes for your interior and exterior spaces, bringing your vision to life with precision.",
-  },
-  {
-    main: hero5,
-    secondary: hero1,
-    title: "Gardener",
-    description:
-      "Professional gardeners to maintain and beautify your outdoor spaces, from lawn care to landscaping and garden design.",
-  },
+const slides = [
+  { title: "Plumber", image: landingHeroPlumber },
+  { title: "Carpenter", image: landingHeroCarpenter },
+  { title: "Fashion Designer", image: landingHeroFashion },
+  { title: "Hair Stylist", image: landingHeroHair },
+  { title: "Painter", image: landingHeroPainter },
 ]
 
 const ROTATE_MS = 5000
 
-// Floating photo cards on the right of the hero
-const CarouselImage = ({ index, isMain = true }: { index: number, isMain?: boolean }) => {
-  const image = heroImages[index]
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, x: 100 }}
-      animate={{
-        opacity: 1,
-        x: 0,
-        transition: {
-          type: "spring",
-          stiffness: isMain ? 300 : 250,
-          damping: 25,
-          delay: isMain ? 0 : 0.1,
-        },
-      }}
-      exit={{
-        opacity: 0,
-        x: -100,
-        transition: {
-          type: "spring",
-          stiffness: isMain ? 300 : 250,
-          damping: 25,
-          duration: 0.5,
-        },
-      }}
-      style={{
-        position: "absolute",
-        right: isMain ? "30%" : "0%",
-        bottom: "18%",
-        width: isMain ? "250px" : "210px",
-        height: isMain ? "270px" : "220px",
-        border: isMain ? "5px solid #FFF" : "",
-        borderRadius: "16px",
-        overflow: "hidden",
-        boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
-        zIndex: isMain ? 2 : 1,
-      }}
-    >
-      <Image
-        src={isMain ? image.main : image.secondary}
-        alt={isMain ? `${image.title} professional` : "Secondary professional"}
-        fill
-        sizes="250px"
-        className="pointer-events-none object-cover"
-      />
-    </motion.div>
-  )
-}
-
-const headlineWord: Variants = {
-  hidden: { y: 28, opacity: 0 },
-  show: (i: number) => ({
-    y: 0,
-    opacity: 1,
-    transition: { delay: 0.15 + i * 0.12, duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  }),
-}
-
 export const HeroSection = () => {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const profile = useAccountProfile()
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null)
+  const [current, setCurrent] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const slide = slides[current]
+  // The current photo leads the strip, the rest follow in order
+  const strip = slides.map((_, i) => slides[(current + i) % slides.length])
 
-  const startRotation = () => {
-    if (intervalRef.current) clearInterval(intervalRef.current)
-    intervalRef.current = setInterval(() => {
-      setCurrentIndex((prevIndex) => (prevIndex + 1) % heroImages.length)
-    }, ROTATE_MS)
-  }
+  const go = useCallback((index: number) => setCurrent((index + slides.length) % slides.length), [])
 
-  // Auto-rotate images every 5 seconds
   useEffect(() => {
-    startRotation()
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current)
-    }
-  }, [])
-
-  // Jump to a slide and restart the timer from there
-  const handleDotClick = (index: number) => {
-    setCurrentIndex(index)
-    startRotation()
-  }
-
-  const current = heroImages[currentIndex]
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    // Restarts on every change, so a manual jump gets a full turn too
+    const timer = window.setTimeout(() => go(current + 1), ROTATE_MS)
+    return () => window.clearTimeout(timer)
+  }, [current, paused, go])
 
   return (
-    <section id="home" className="min-h-screen w-full flex items-center justify-center isolate relative px-4 p-16 sm:px-16 xl:px-28 bg-[#151327]">
-      {/* Background photo */}
-      <div className="absolute inset-0 overflow-hidden">
+    <section
+      id="home"
+      aria-roledescription="carousel"
+      aria-label="Professionals on Handwork Expert"
+      className={cn("relative isolate flex min-h-svh w-full items-center overflow-hidden bg-secondary-blue pt-28 pb-16 lg:min-h-[max(100svh,52rem)]", sectionX)}
+    >
+      {/* Background photo, a soft-light scrim, then the blurred navy band the copy sits on */}
+      <div aria-hidden className="absolute inset-0 -z-10">
         <AnimatePresence mode="sync">
           <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0, scale: 1.06 }}
+            key={slide.title}
+            initial={{ opacity: 0, scale: 1.04 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 1.04 }}
-            transition={{ duration: 0.7, ease: "easeInOut" }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.8, ease: "easeInOut" }}
             className="absolute inset-0"
           >
-            <Image
-              src={current.main}
-              alt={`Professional ${current.title} at work`}
-              fill
-              priority={currentIndex === 0}
-              sizes="100vw"
-              draggable={false}
-              className="cursor-grab select-none opacity-70 object-cover object-[55%_30%]"
-            />
+            <Image src={slide.image} alt="" fill priority={current === 0} sizes="100vw" className="object-cover object-[60%_30%]" />
           </motion.div>
         </AnimatePresence>
-        {/* Gradient scrim: dark at the bottom for text legibility, fading toward the photo */}
-        <div className="absolute inset-0 bg-linear-to-t from-[#151327]/90 via-transparent to-[#151327]/0" />
+        <div className="absolute inset-0 bg-black/70 mix-blend-soft-light" />
+        <div className="absolute top-[21.8%] left-[-34.7%] flex aspect-3125/1773 w-[162.8%] items-center justify-center">
+          <div className="relative aspect-2944/1142 w-[94.2%] rotate-[12.96deg]">
+            <Image src={landingHeroSwoosh} alt="" unoptimized className="absolute top-[-64.79%] left-[-25.14%] block h-[229.58%] w-[150.28%] max-w-none" />
+          </div>
+        </div>
+        {/* Extra shade on small screens, where the copy runs over the busiest part of the photo */}
+        <div className="absolute inset-0 bg-linear-to-t from-secondary-blue/90 via-secondary-blue/40 to-secondary-blue/30 lg:hidden" />
       </div>
 
-      {/* Foreground content */}
-      <div className="relative z-10 flex w-full">
-        <div className="grid w-full items-center gap-10 1280xl:grid-cols-[minmax(0,620px)_1fr]">
-          {/* Text column */}
-          <div className="max-w-2xl py-10 425xl:py-20 md:py-30 lg:py-40">
-            <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] font-bold leading-tight text-primary-white">
-              {["Connecting You", "With Professional"].map((line, i) => (
-                <motion.span
-                  key={line}
-                  custom={i}
-                  variants={headlineWord}
-                  initial="hidden"
-                  animate="show"
-                  className="block"
-                >
-                  {line}
-                </motion.span>
-              ))}
-              <motion.span
-                custom={2}
-                variants={headlineWord}
-                initial="hidden"
-                animate="show"
-                className="mt-1 block"
-              >
-                <AnimatePresence mode="wait">
+      <div className="grid w-full items-center gap-12 xl:grid-cols-[44rem_minmax(0,1fr)]">
+        {/* Copy */}
+        <div className="flex max-w-176 flex-col gap-8">
+          <div className="flex flex-col gap-5">
+            <h1 className="font-semibold text-white">
+              <span className="block max-w-139 text-[clamp(2.5rem,4.2vw,4.0625rem)] leading-[1.34]">Connecting You With Professional</span>
+              <span className="relative block h-[1.25em] overflow-hidden text-[clamp(2.75rem,4.9vw,4.8125rem)] leading-[1.2] font-extrabold text-secondary-orange">
+                <AnimatePresence mode="wait" initial={false}>
                   <motion.span
-                    key={current.title}
-                    initial={{ opacity: 0, x: -12 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 12 }}
-                    transition={{ duration: 0.35 }}
-                    className="inline-block text-secondary-orange"
+                    key={slide.title}
+                    initial={{ y: "100%", opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: "-100%", opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute inset-x-0 top-0 whitespace-nowrap"
                   >
-                    {current.title}
+                    {slide.title}
                   </motion.span>
                 </AnimatePresence>
-              </motion.span>
+              </span>
             </h1>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-6 max-w-136 h-28 425xl:h-full font-medium text-base text-primary-white/85"
-            >
-              {current.description}
-            </motion.h2>
-
-            {/* <StoreBadges className="mt-8 py-3 shadow-xl shadow-black/20" /> */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8 flex flex-col gap-4"
-            >
-              <div className="flex flex-col gap-3 425xl:flex-row">
-                <PostRequestCta className="shadow-xl shadow-black/20" />
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="h-12 rounded-lg border-white/40 bg-white/10 px-6 text-base text-primary-white backdrop-blur-sm hover:bg-white/20 hover:text-primary-white"
-                  render={<Link href="/categories" />}
-                  nativeButton={false}
-                >
-                  <Search data-icon="inline-start" />
-                  Find an artisan
-                </Button>
-              </div>
-              {!profile && (
-                <p className="text-sm text-primary-white/80">
-                  Are you an artisan?{" "}
-                  <button
-                    type="button"
-                    onClick={() => authDialog.register("ARTISAN")}
-                    className="cursor-pointer font-semibold text-primary-white underline-offset-4 hover:underline"
-                  >
-                    Join as a professional
-                  </button>
-                </p>
-              )}
-            </motion.div>
+            <p className="text-lg leading-[1.4] text-white sm:text-xl xl:text-[2rem]">
+              From home repairs to expert craftsmanship, find verified artisans ready to deliver quality services quickly, efficiently, and at your convenience.
+            </p>
           </div>
+          <div className="flex flex-col gap-4 425xl:flex-row">
+            <Button className={ctaVariants({ tone: "orange" })} render={<Link href="/categories" />} nativeButton={false}>
+              <Search data-icon="inline-start" />
+              Find an Artisan
+            </Button>
+            <PostRequestCta label="Post a Request" className={ctaVariants({ tone: "glass" })} />
+          </div>
+        </div>
 
-          {/* Image column: floating photo cards, only visible on larger screens */}
-          <div className="flex gap-10 flex-col-reverse w-full h-full relative overflow-visible">
-            <div className="hidden lg:block">
-              <AnimatePresence mode="popLayout">
-                <CarouselImage key={`main-${currentIndex}`} index={currentIndex} isMain />
-                <CarouselImage key={`secondary-${currentIndex}`} index={currentIndex} isMain={false} />
-              </AnimatePresence>
-            </div>
-
-            {/* Navigation dots */}
-            <div className="flex relative gap-2">
-              {heroImages.map((image, index) => (
+        {/* Photo strip: the current trade leads, the next ones run off the right edge */}
+        <div
+          className="hidden flex-col gap-12 xl:flex xl:-mr-28"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
+          <ul className="flex items-end gap-7">
+            {strip.map((item, i) => (
+              <motion.li key={item.title} layout transition={{ type: "spring", stiffness: 260, damping: 30 }} className="shrink-0">
                 <button
-                  key={image.title}
-                  aria-label={`Show ${image.title}`}
-                  className={`h-2.5 w-2.5 rounded-full cursor-pointer ${index === currentIndex ? "bg-secondary-orange" : "bg-gray-400"}`}
-                  onClick={() => handleDotClick(index)}
-                />
-              ))}
-            </div>
+                  type="button"
+                  aria-label={`Show ${item.title}`}
+                  aria-current={i === 0}
+                  onClick={() => go(current + i)}
+                  className={cn(
+                    "relative block cursor-pointer overflow-hidden rounded-3xl outline-none focus-visible:ring-4 focus-visible:ring-secondary-orange/60",
+                    i === 0 ? "h-93.25 w-86 border-4 border-white" : "h-72 w-63 opacity-90 transition-opacity hover:opacity-100",
+                  )}
+                >
+                  <Image src={item.image} alt={`${item.title} at work`} fill sizes="344px" className="object-cover" />
+                </button>
+              </motion.li>
+            ))}
+          </ul>
+          <div className="flex gap-1.25">
+            {slides.map((item, index) => (
+              <button
+                key={item.title}
+                type="button"
+                aria-label={`Show ${item.title}`}
+                aria-current={index === current}
+                onClick={() => go(index)}
+                className={cn(
+                  "size-3 cursor-pointer rounded-full transition-colors outline-none focus-visible:ring-3 focus-visible:ring-white/60",
+                  index === current ? "bg-secondary-orange" : "bg-white/60 hover:bg-white",
+                )}
+              />
+            ))}
           </div>
         </div>
       </div>

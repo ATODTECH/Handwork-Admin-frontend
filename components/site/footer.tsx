@@ -54,47 +54,48 @@ const socialLinks = [
   { icon: "/icons/telegram.png", url: "https://t.me", alt: "Telegram" },
 ]
 
+const groupTitle = "text-[13px] font-semibold uppercase tracking-[0.12em] text-secondary-orange"
+
 export const Footer = () => (
-  <footer className="flex flex-col relative justify-center w-full px-4 py-12 sm:px-16 sm:py-16 xl:px-28 bg-secondary-blue text-hw-base-white">
-    {/* Brand and newsletter */}
-    <div className="grid w-full gap-10 border-b border-white/15 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
-      <div className="flex flex-col gap-4">
+  <footer className="flex w-full flex-col gap-16 bg-secondary-blue px-4 pt-20 text-white sm:px-16 xl:px-28">
+    <NewsletterForm />
+
+    <div className="grid gap-12 lg:grid-cols-[28.75rem_1fr] lg:gap-16">
+      {/* Brand */}
+      <div className="flex flex-col gap-5">
         <Link href="/" className="w-fit" aria-label="Handwork Expert home">
           <Logo tone="light" className="h-16" />
         </Link>
-        <p className="text-2xl font-semibold">
-          Trusted Hands. <span className="text-secondary-orange">Expert Work.</span>
-        </p>
-        <p className="max-w-md text-sm leading-6 text-white/70">Connecting skilled talent, customer needs and economic opportunities.</p>
-      </div>
-      <NewsletterForm />
-    </div>
-
-    {/* Links */}
-    <div className="grid w-full grid-cols-2 gap-x-6 gap-y-10 py-10 md:grid-cols-3 lg:grid-cols-6">
-      {footerLinks.map(({ title, links }) => (
-        <nav key={title} aria-label={title} className="flex flex-col gap-3">
-          <h2 className="mb-1 text-base font-semibold text-secondary-orange">{title}</h2>
-          {links.map((link) => (
-            <Link key={link.title} href={link.url} className="w-fit text-sm text-white/80 hover:text-secondary-orange">
-              {link.title}
-            </Link>
-          ))}
-        </nav>
-      ))}
-      <div className="flex flex-col gap-3">
-        <h2 className="mb-1 text-base font-semibold text-secondary-orange">Connect With Us</h2>
-        <div className="flex flex-wrap gap-3">
-          {socialLinks.map((item) => (
-            <a key={item.alt} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.alt} className="flex size-9 items-center justify-center rounded-lg bg-white/10 hover:bg-white/20">
-              <Image src={item.icon} draggable={false} height={20} width={20} alt="" className="size-5 object-contain" />
-            </a>
-          ))}
+        <p className="text-2xl leading-7.25 font-medium text-secondary-orange">Trusted Hands. Expert Work.</p>
+        <p className="text-[15px] leading-6 text-site-muted-dark">Connecting skilled talent, customer needs and economic opportunities.</p>
+        <div className="flex flex-col gap-3 pt-1">
+          <h2 className={groupTitle}>Connect with us</h2>
+          <div className="flex flex-wrap gap-2.5">
+            {socialLinks.map((item) => (
+              <a key={item.alt} href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.alt} className="flex size-8 items-center justify-center rounded-[7px] bg-white transition-opacity hover:opacity-85">
+                <Image src={item.icon} draggable={false} height={18} width={18} alt="" className="size-4.5 object-contain" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
+
+      {/* Links */}
+      <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3">
+        {footerLinks.map(({ title, links }) => (
+          <nav key={title} aria-label={title} className="flex flex-col gap-4.5">
+            <h2 className={groupTitle}>{title}</h2>
+            {links.map((link) => (
+              <Link key={link.title} href={link.url} className="w-fit text-[15px] leading-5.5 text-[#E5E7EB] hover:text-secondary-orange">
+                {link.title}
+              </Link>
+            ))}
+          </nav>
+        ))}
+      </div>
     </div>
 
-    <div className="flex flex-col gap-3 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:text-sm">
+    <div className="flex flex-col gap-3 border-t border-white/12 py-7 text-sm text-site-muted-dark sm:flex-row sm:items-center sm:justify-between">
       <span>&copy; {new Date().getFullYear()} Handwork Expert. All rights reserved.</span>
       <span>{SITE_CONTACT.city}</span>
     </div>
