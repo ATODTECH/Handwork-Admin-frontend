@@ -11,9 +11,9 @@ const HomeIndex = () => (
   <>
     <HeroSection />
     <HowItWorks />
+    <SpecialRequestSection />
     <ServicesWeOffer />
     <TrustFactorsSection />
-    <SpecialRequestSection />
     <ClientTestimonialsSection />
     <ProHandyAppSection />
     <JoinAsArtisan />

@@ -17,15 +17,15 @@ const ArtisanSchedule = () => {
 
   return (
     <>
-      <PageHeader title="Schedule" description="Your upcoming jobs by day. New requests appear here once you accept them." />
+      <PageHeader title="Schedule" description="Your jobs by day. New requests appear here once you accept them." />
       <QueryContent
         isPending={isPending}
         isError={isError}
         onRetry={refetch}
         isEmpty={!days.length}
         empty={
-          <SectionCard title="Upcoming jobs">
-            <EmptyState icon={CalendarDays} title="Nothing scheduled" description="Jobs appear here once you accept a request." />
+          <SectionCard title="Jobs">
+            <EmptyState icon={CalendarDays} title="Scheduled" description="Jobs appear here once you accept a request." />
           </SectionCard>
         }
       >

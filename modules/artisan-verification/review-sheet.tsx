@@ -101,7 +101,7 @@ const ReviewSheet = ({ artisan, onOpenChange, onRequestChanges }: ReviewSheetPro
             )}
           </DetailSection>
 
-          <DetailSection title="Payout account">
+          <DetailSection title="Account">
             <DetailRow label="Bank">{artisan.bank_details?.name}</DetailRow>
             <DetailRow label="Account number">{artisan.bank_details?.account_number}</DetailRow>
             <DetailRow label="Account name">{artisan.bank_details?.account_name}</DetailRow>

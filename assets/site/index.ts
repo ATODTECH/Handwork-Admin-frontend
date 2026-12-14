@@ -106,3 +106,13 @@ export { default as landingRequestPath } from "./landing/request-path.svg";
 export { default as landingClientPhoto } from "./landing/client-photo.jpg";
 export { default as landingBackdropCircle } from "./landing/backdrop-circle.svg";
 export { default as landingArtisanPhoto } from "./landing/artisan-photo.png";
+
+// about us page (Figma redesign, Dec 2026)
+export { default as aboutHeroPhoto } from "./about/hero.webp";
+export { default as aboutLounge } from "./about/lounge.webp";
+export { default as aboutTailor } from "./about/tailor.webp";
+export { default as aboutHairStylist } from "./about/hair-stylist.webp";
+export { default as aboutMechanic } from "./about/mechanic.webp";
+export { default as aboutPainter } from "./about/painter.webp";
+export { default as aboutTechnician } from "./about/technician.webp";
+export { default as aboutFashionDesigner } from "./about/fashion-designer.webp";

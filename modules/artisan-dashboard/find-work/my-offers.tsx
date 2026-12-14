@@ -27,9 +27,9 @@ const GROUPS: Record<Group, OfferStatus[]> = {
 }
 
 const TABS: { value: Group, label: string }[] = [
-  { value: "open", label: "Waiting for the customer" },
+  { value: "open", label: "Waiting for Customer" },
   { value: "accepted", label: "Accepted" },
-  { value: "closed", label: "Not chosen or withdrawn" },
+  { value: "closed", label: "Not Chosen or Withdrawn" },
 ]
 
 const inGroup = (offers: ProviderOffer[], group: Group) => offers.filter(({ status }) => GROUPS[group].includes(status))

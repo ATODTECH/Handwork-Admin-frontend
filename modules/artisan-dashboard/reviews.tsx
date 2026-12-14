@@ -33,7 +33,7 @@ const ArtisanReviews = () => {
         onRetry={refetch}
         isEmpty={!data.length}
         empty={
-          <SectionCard title="Your reviews">
+          <SectionCard title="Reviews">
             <EmptyState
               icon={Star}
               title="No reviews yet"

@@ -11,6 +11,8 @@ export const ctaVariants = cva(
         orange: "bg-secondary-orange text-white hover:bg-secondary-orange/90",
         glass: "bg-white/20 text-white backdrop-blur-sm hover:bg-white/30",
         white: "bg-white text-secondary-blue hover:bg-white/90",
+        navy: "bg-secondary-blue text-white hover:bg-secondary-blue/90",
+        outline: "border border-white/70 bg-transparent text-white hover:bg-white/10",
       },
     },
     defaultVariants: { tone: "orange" },

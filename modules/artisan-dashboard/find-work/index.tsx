@@ -18,10 +18,10 @@ import RequestCard from "./request-card"
 type Scope = "mine" | "other" | "all" | "saved"
 
 const SCOPES = [
-  { value: "mine", label: "For your services" },
+  { value: "mine", label: "For your Services" },
   // Requests for services we don't list yet, which any provider who can do them may take
-  { value: "other", label: "Other requests" },
-  { value: "all", label: "All requests" },
+  { value: "other", label: "Other Requests" },
+  { value: "all", label: "All Requests" },
   { value: "saved", label: "Saved" },
 ] as const
 
@@ -63,7 +63,7 @@ const FindWork = () => {
           description="Our team is reviewing your account. You'll be able to see customers' requests and send offers as soon as you're approved."
         />
       ) : (
-        <SectionCard title="Open requests" contentClassName="flex flex-col gap-5">
+        <SectionCard title="Requests" contentClassName="flex flex-col gap-5">
           <FilterTabs<Scope> label="Which requests" tabs={SCOPES} value={scope} onChange={setScope} />
           <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem_12rem]">
             <div className="relative">
