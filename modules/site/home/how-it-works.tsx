@@ -11,10 +11,10 @@ import { landingCurvedArrow, landingHowItWorks } from "@/assets/site"
 import { IconTile, SectionHeading, sectionX } from "@/components/site/landing"
 
 const steps = [
-  { icon: Search, title: "Search For a Service", description: "Browse through our artisan categories." },
-  { icon: UserRound, title: "Choose a Skilled Professional", description: "View artisan profiles, reviews and ratings." },
-  { icon: CalendarCheck, title: "Book And Pay Securely", description: "Schedule your services with confidence." },
-  { icon: CircleCheckBig, title: "Get The Job Done", description: "Sit back while the expert handles the work." },
+  { icon: Search, title: "Search For a Service", description: "Browse services categories and discover experts near you." },
+  { icon: UserRound, title: "Choose Your Expert", description: "Explore professional profiles, portfolios, ratings and reviews." },
+  { icon: CalendarCheck, title: "Book Your Service", description: "Discuss your requirements, agree on pricing and schedule your services." },
+  { icon: CircleCheckBig, title: "Get The Job Done", description: "Have your service completed and share your experience." },
 ]
 
 // The faded category board on the photo: decoration only

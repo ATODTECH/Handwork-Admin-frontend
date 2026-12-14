@@ -49,7 +49,7 @@ const ArtisanOverview = () => {
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard
-          label="Available"
+          label="Earned"
           value={wallet.data && formatNairaAmount(wallet.data.available)}
           hint="Ready to withdraw"
           icon={Wallet}
@@ -57,22 +57,22 @@ const ArtisanOverview = () => {
           loading={wallet.isPending}
         />
         <StatCard
-          label="On the way"
+          label="Way"
           value={wallet.data && formatNairaAmount(wallet.data.on_the_way)}
           hint={`Paid by customers; yours when they confirm or after ${RELEASE_AFTER_HOURS} hours`}
           icon={Clock}
           tone="info"
           loading={wallet.isPending}
         />
-        <StatCard label="Active jobs" value={active.length} hint="Accepted and not yet paid out" icon={BriefcaseBusiness} tone="brand" loading={jobs.isPending} />
-        <StatCard label="Completed jobs" value={completed} hint="Confirmed and paid" icon={CircleCheckBig} tone="warning" loading={jobs.isPending} />
+        <StatCard label="Active Jobs" value={active.length} hint="Accepted and not yet paid out" icon={BriefcaseBusiness} tone="brand" loading={jobs.isPending} />
+        <StatCard label="Completed Jobs" value={completed} hint="Confirmed and paid" icon={CircleCheckBig} tone="warning" loading={jobs.isPending} />
       </div>
 
       <NewRequests />
 
       <div className="grid gap-6 lg:grid-cols-3">
         <SectionCard
-          title="Upcoming jobs"
+          title="Jobs"
           description="Accepted jobs, soonest first."
           action={<ViewAllLink href={ACCOUNT_ROUTES.artisanJobs} label="All jobs" />}
           className="min-w-0 lg:col-span-2"

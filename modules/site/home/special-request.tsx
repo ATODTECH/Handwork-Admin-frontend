@@ -7,10 +7,10 @@ import { PostRequestCta } from "@/components/site/post-request-button"
 
 // From xl up the cards sit on the dashed path as in the design: positions are % of a 1489 × 559 board, applied only at xl
 const steps = [
-  { title: "Post Your Request", description: "Describe the product or service you need.", card: { left: "6.31%", top: "11.99%" }, badge: { left: "0%", top: "0%" } },
-  { title: "Set Your Budget", description: "Say how much you're willing to spend.", card: { left: "58.76%", top: "15.21%" }, badge: { left: "54.73%", top: "1.07%" } },
-  { title: "Connect With Experts", description: "Find skilled professionals interested in your request.", card: { left: "6.31%", top: "67.44%" }, badge: { left: "0%", top: "53.31%" } },
-  { title: "Bring Your Idea To Life", description: "Choose your preferred expert and agree on the job.", card: { left: "60.11%", top: "67.44%" }, badge: { left: "54.73%", top: "53.31%" } },
+  { title: "Post Your Request", description: "Describe the product or service you need. Add photos or designs if necessary.", card: { left: "6.31%", top: "11.99%" }, badge: { left: "0%", top: "0%" } },
+  { title: "Describe Your Budget", description: "Specify how much you are willing to spend and your preferred timeline.", card: { left: "58.76%", top: "15.21%" }, badge: { left: "54.73%", top: "1.07%" } },
+  { title: "Connect With Interested Expert", description: "Review interested professionals and discuss your requirements.", card: { left: "6.31%", top: "67.44%" }, badge: { left: "0%", top: "53.31%" } },
+  { title: "Choose an Expert", description: "Agree on the price, scope of work and delivery timeline.", card: { left: "60.11%", top: "67.44%" }, badge: { left: "54.73%", top: "53.31%" } },
 ]
 
 export const SpecialRequestSection = () => (

@@ -29,7 +29,7 @@ const withdrawBlocker = (wallet: Wallet) => {
 
 const BankAccountCard = ({ wallet, onChange }: { wallet: Wallet, onChange: () => void }) => (
   <SectionCard
-    title="Payout account"
+    title="Account"
     description="Withdrawals are sent here."
     action={
       <Button variant="outline" size="sm" onClick={onChange}>
@@ -85,7 +85,7 @@ const ArtisanEarnings = () => {
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <StatCard
-          label="Available"
+          label="Earned"
           value={wallet && formatNairaAmount(wallet.available)}
           hint={blocker ?? "Ready to withdraw"}
           icon={WalletIcon}
@@ -93,7 +93,7 @@ const ArtisanEarnings = () => {
           loading={isPending}
         />
         <StatCard
-          label="On the way"
+          label="Way"
           value={wallet && formatNairaAmount(wallet.on_the_way)}
           hint={`Paid by customers; yours once they confirm, or ${RELEASE_AFTER_HOURS} hours after you finish`}
           icon={Clock}

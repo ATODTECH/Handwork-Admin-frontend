@@ -104,7 +104,7 @@ export const TopBar = () => {
             <DropdownRegister
               action="login"
               content={["As a Professional", "As a User"]}
-              button={<DropdownButton title="Login" className="text-hw-base-white bg-transparent " />}
+              button={<DropdownButton title="Log In" className="text-hw-base-white bg-transparent " />}
               className="min-w-38"
               // format action & content[x]
               onclick={(val, mode)=> handleDialog(val, mode)}
@@ -235,7 +235,7 @@ export const TopBar = () => {
                 </>
               ) : (
                 <>
-                  <button type="button" onClick={() => { closeDrawer(); authDialog.login() }} className="py-2 text-left text-primary-text cursor-pointer">Login</button>
+                  <button type="button" onClick={() => { closeDrawer(); authDialog.login() }} className="py-2 text-left text-primary-text cursor-pointer">Log In</button>
                   <button type="button" onClick={() => { closeDrawer(); authDialog.register("USER") }} className="py-2 text-left text-primary-text cursor-pointer">Sign up as a User</button>
                   <button type="button" onClick={() => { closeDrawer(); authDialog.register("ARTISAN") }} className="py-2 text-left text-primary-text cursor-pointer">Become a Professional</button>
                 </>

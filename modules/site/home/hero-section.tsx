@@ -98,7 +98,7 @@ export const HeroSection = () => {
           <div className="flex flex-col gap-4 425xl:flex-row">
             <Button className={ctaVariants({ tone: "orange" })} render={<Link href="/categories" />} nativeButton={false}>
               <Search data-icon="inline-start" />
-              Find an Artisan
+              Find an Expert
             </Button>
             <PostRequestCta label="Post a Request" className={ctaVariants({ tone: "glass" })} />
           </div>
