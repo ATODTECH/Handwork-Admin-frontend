@@ -51,7 +51,7 @@ const PhotoSection = ({ details }: { details: AccountDetails }) => {
         />
         <Button type="button" variant="outline" className="w-fit" disabled={isPending} onClick={() => input.current?.click()}>
           {isPending ? <Spinner data-icon="inline-start" /> : <Camera data-icon="inline-start" />}
-          {isPending ? "Uploading…" : details.profile_image ? "Change photo" : "Add a photo"}
+          {isPending ? "Uploading…" : details.profile_image ? "Change Photo" : "Add a Photo"}
         </Button>
         {error ? (
           <p role="alert" className="text-xs text-destructive">{error}</p>

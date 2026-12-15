@@ -136,18 +136,18 @@ const OfferCard = ({ offer, canAccept, canMessage, onAccept, onReject, onMessage
           {offer.is_estimate ? (
             <span className="text-xs font-medium text-hw-text-warning">Estimate: final price after seeing the job</span>
           ) : (
-            <span className="text-xs text-hw-grey-500">Final price</span>
+            <span className="text-xs text-hw-grey-500">Final Price</span>
           )}
         </div>
       </div>
 
       <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        <Term label="Ready in" value={completionLabel(offer.completion_days)} />
+        <Term label="Ready In" value={completionLabel(offer.completion_days)} />
         <Term label="Materials" value={includedLabel(offer.materials_included)} />
         <Term label="Labour" value={includedLabel(offer.labour_included)} />
         <Term label="Warranty" value={offer.warranty || NOT_STATED} missing={!offer.warranty} />
-        <Term label="Extra charges" value={offer.additional_charges || "None stated"} missing={!offer.additional_charges} />
-        <Term label="Valid until" value={validUntilLabel(offer.valid_until)} />
+        <Term label="Extra Charges" value={offer.additional_charges || "None stated"} missing={!offer.additional_charges} />
+        <Term label="Valid Until" value={validUntilLabel(offer.valid_until)} />
       </dl>
 
       <div className="flex flex-col gap-2">
@@ -162,7 +162,7 @@ const OfferCard = ({ offer, canAccept, canMessage, onAccept, onReject, onMessage
 
       {provider.work_photos.length > 0 && (
         <div className="flex flex-col gap-2">
-          <span className="text-xs text-hw-grey-500">Past work</span>
+          <span className="text-xs text-hw-grey-500">Past Work</span>
           <div className="flex gap-2">
             {provider.work_photos.map((url, index) => (
               <a key={url} href={url} target="_blank" rel="noreferrer" className="block size-16 overflow-hidden rounded-lg border border-hw-border">
@@ -179,7 +179,7 @@ const OfferCard = ({ offer, canAccept, canMessage, onAccept, onReject, onMessage
       {offer.rejection_note && !open && <p className="text-xs text-hw-grey-500">Note: {offer.rejection_note}</p>}
 
       <div className="flex flex-wrap items-center gap-2 border-t border-hw-border pt-4">
-        {open && canAccept && <Button onClick={onAccept}>Accept offer</Button>}
+        {open && canAccept && <Button onClick={onAccept}>Accept Offer</Button>}
         {canMessage && (
           <Button variant="outline" onClick={onMessage}>
             <MessageSquareText data-icon="inline-start" />
@@ -188,7 +188,7 @@ const OfferCard = ({ offer, canAccept, canMessage, onAccept, onReject, onMessage
         )}
         {open && (
           <Button variant="ghost" onClick={onReject}>
-            Turn down
+            Turn Down
           </Button>
         )}
         <ReportButton target={{ type: "OFFER", id: offer.id }} subject={`${provider.name.split(" ")[0]}'s offer`} className="ml-auto" />

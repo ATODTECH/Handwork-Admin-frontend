@@ -55,7 +55,7 @@ const MessagesView = ({ viewer, initialKey }: MessagesViewProps) => {
         empty={
           <EmptyState
             icon={MessagesSquare}
-            title="No conversations yet"
+            title="No Conversations Yet"
             description={
               isCustomer
                 ? "When an artisan sends you an offer or a question, or you book one, you can message them here."
@@ -64,7 +64,7 @@ const MessagesView = ({ viewer, initialKey }: MessagesViewProps) => {
             action={
               isCustomer && (
                 <Button render={<Link href={ACCOUNT_ROUTES.customerArtisans} />} nativeButton={false}>
-                  Find an artisan
+                  Find an Artisan
                 </Button>
               )
             }
@@ -86,7 +86,7 @@ const MessagesView = ({ viewer, initialKey }: MessagesViewProps) => {
             ) : (
               <EmptyState
                 icon={MessagesSquare}
-                title="Pick a conversation"
+                title="Start a Conversation"
                 description="Choose a conversation on the left to see its messages."
                 className="h-full rounded-none border-0 bg-transparent"
               />

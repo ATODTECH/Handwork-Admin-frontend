@@ -79,7 +79,7 @@ const TicketDetails = ({ id }: { id: number }) => {
     return (
       <div className="flex flex-col items-start gap-3">
         <p className="text-sm text-hw-grey-500">We couldn&apos;t load this request.</p>
-        <Button variant="outline" size="sm" onClick={() => refetch()}>Try again</Button>
+        <Button variant="outline" size="sm" onClick={() => refetch()}>Try Again</Button>
       </div>
     )
   }
@@ -100,7 +100,7 @@ const TicketDetails = ({ id }: { id: number }) => {
       {ticket.status !== "RESOLVED" && (
         <Button variant="ghost" size="sm" className="w-fit text-hw-grey-700" disabled={resolve.isPending} onClick={() => resolve.mutate(ticket.id)}>
           <CircleCheckBig data-icon="inline-start" />
-          My problem is solved
+          My Problem Is Solved
         </Button>
       )}
     </div>
@@ -144,7 +144,7 @@ const SupportPage = ({ role }: { role: "customer" | "artisan" }) => {
             <TakeTourButton role={role} />
             <Button onClick={() => setCreating(true)}>
               <Plus data-icon="inline-start" />
-              New request
+              New Request
             </Button>
           </>
         }
@@ -157,9 +157,9 @@ const SupportPage = ({ role }: { role: "customer" | "artisan" }) => {
         empty={
           <EmptyState
             icon={LifeBuoy}
-            title="No support requests yet"
+            title="No Support Requests Yet"
             description="If something isn't working or you have a question, send us a request and we'll reply here."
-            action={<Button onClick={() => setCreating(true)}>Ask for help</Button>}
+            action={<Button onClick={() => setCreating(true)}>Ask for Help</Button>}
           />
         }
       >
@@ -182,7 +182,7 @@ const SupportPage = ({ role }: { role: "customer" | "artisan" }) => {
       </QueryContent>
       <MyReports />
       <NewTicketDialog open={creating} onOpenChange={setCreating} onCreated={(ticket) => setOpenId(ticket.id)} />
-      <DetailSheet open={openId !== null} onOpenChange={(open) => !open && setOpenId(null)} title="Support request">
+      <DetailSheet open={openId !== null} onOpenChange={(open) => !open && setOpenId(null)} title="Support Request">
         {openId !== null && <TicketDetails id={openId} />}
       </DetailSheet>
     </>

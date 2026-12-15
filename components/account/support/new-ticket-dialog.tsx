@@ -88,7 +88,7 @@ const NewTicketForm = ({ onCreated, onCancel }: { onCreated: (ticket: SupportTic
       />
       <TextareaField
         name="ticket-message"
-        label="Tell us what happened"
+        label="Tell Us What Happened"
         placeholder="What you were trying to do, what went wrong, and anything you've already tried."
         maxLength={MAX_MESSAGE}
         value={message}
@@ -97,7 +97,7 @@ const NewTicketForm = ({ onCreated, onCancel }: { onCreated: (ticket: SupportTic
         touched={touched || !!apiError}
       />
       <p className="text-xs text-hw-grey-500">
-        Paid job gone wrong? Use <strong className="font-medium text-hw-grey-700">Report a problem</strong> on the booking instead,
+        Paid job gone wrong? Use <strong className="font-medium text-hw-grey-700">Report a Problem</strong> on the booking instead,
         so we hold the payment while we look into it.
       </p>
       {formError && (
@@ -111,7 +111,7 @@ const NewTicketForm = ({ onCreated, onCancel }: { onCreated: (ticket: SupportTic
           Cancel
         </Button>
         <SubmitButton pending={create.isPending} pendingText="Sending…" size="default">
-          Send to support
+          Send to Support
         </SubmitButton>
       </DialogFooter>
     </form>

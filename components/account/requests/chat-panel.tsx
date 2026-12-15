@@ -60,7 +60,7 @@ const ChatPanel = ({ thread, isPending, isError, onRetry, onSend, sending, sendE
           isError={isError}
           onRetry={onRetry}
           isEmpty={!messages.length}
-          empty={<EmptyState icon={MessageSquareText} title="No messages yet" description={emptyText} className="border-0 bg-transparent" />}
+          empty={<EmptyState icon={MessageSquareText} title="No Messages Yet" description={emptyText} className="border-0 bg-transparent" />}
         >
           <MessageTimeline messages={messages} isOwn={(message) => message.sender === myId} reportable />
         </QueryContent>

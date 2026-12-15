@@ -21,7 +21,7 @@ export const useBookArtisan = () => {
     meta: { silentError: true },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: queryKeys.account.bookings() })
-      toast.success("Booking sent. We'll let you know when the artisan replies.")
+      toast.success("Booking sent. You can message the artisan now, and we'll let you know when they reply.")
       router.push(ACCOUNT_ROUTES.customerBookings)
     },
   })

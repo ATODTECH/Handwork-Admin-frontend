@@ -89,7 +89,7 @@ const ChatThread = ({ conversation, viewer, onBack }: ChatThreadProps) => {
           empty={
             <EmptyState
               icon={MessageSquareText}
-              title="No messages yet"
+              title="No Messages Yet"
               description={
                 conversation.can_send
                   ? `Ask ${conversation.with.name.split(" ")[0]} anything about this job.`

@@ -63,7 +63,7 @@ const RequestAdvanceDialog = ({ booking, open, onOpenChange }: DialogProps) => {
       <DialogContent className="sm:max-w-lg">
         <form onSubmit={submit} noValidate className="flex flex-col gap-5">
           <DialogHeader>
-            <DialogTitle>Ask for an advance</DialogTitle>
+            <DialogTitle>Ask for an Advance</DialogTitle>
             <DialogDescription>
               Get part of the payment now, e.g. to buy materials. {firstName(booking.client)} confirms it&apos;s genuine, then our team
               releases it to you. It comes off what you&apos;re paid when the job is done.
@@ -95,7 +95,7 @@ const RequestAdvanceDialog = ({ booking, open, onOpenChange }: DialogProps) => {
             </div>
             <TextareaField
               name={`advance-reason-${booking.id}`}
-              label="What it's for"
+              label="What It's For"
               value={reason}
               onChange={(event) => setReason(event.target.value)}
               onBlur={() => setTouched(true)}
@@ -112,7 +112,7 @@ const RequestAdvanceDialog = ({ booking, open, onOpenChange }: DialogProps) => {
               Cancel
             </Button>
             <SubmitButton pending={isPending} pendingText="Sending…" size="default">
-              Send request
+              Send Request
             </SubmitButton>
           </DialogFooter>
         </form>
@@ -150,7 +150,7 @@ const ApproveDialog = ({ booking, request, open, onOpenChange }: DialogProps & {
 
         <Alert variant="warning">
           <TriangleAlert />
-          <AlertTitle>Before you confirm</AlertTitle>
+          <AlertTitle>Before You Confirm</AlertTitle>
           <AlertDescription>
             <ul className="list-disc pl-4">
               <li>Agree the materials and prices with {artisan}.</li>
@@ -172,7 +172,7 @@ const ApproveDialog = ({ booking, request, open, onOpenChange }: DialogProps & {
 
         <DialogFooter>
           <Button variant="outline" onClick={() => close(false)} disabled={isPending}>
-            Not yet
+            Not Yet
           </Button>
           <SubmitButton
             type="button"
@@ -182,7 +182,7 @@ const ApproveDialog = ({ booking, request, open, onOpenChange }: DialogProps & {
             disabled={!checked || !request.acknowledgement}
             onClick={() => mutate(request.id, { onSuccess: () => close(false) })}
           >
-            Confirm and release
+            Confirm and Release
           </SubmitButton>
         </DialogFooter>
       </DialogContent>
@@ -244,9 +244,9 @@ const AdvanceSection = ({ booking, viewer }: { booking: Booking, viewer: Booking
 
       {released > 0 && (
         <>
-          <DetailRow label={isArtisan ? "Advanced to you" : "Released early"}>{formatNairaAmount(released)}</DetailRow>
+          <DetailRow label={isArtisan ? "Advanced to You" : "Released Early"}>{formatNairaAmount(released)}</DetailRow>
           {isArtisan && booking.agreed_amount && (
-            <DetailRow label="Still to come when the job is done">
+            <DetailRow label="Still to Come When the Job Is Done">
               {formatNairaAmount(Math.max(artisanEarnings(bookingPrice(booking)) - released, 0))}
             </DetailRow>
           )}
@@ -260,7 +260,7 @@ const AdvanceSection = ({ booking, viewer }: { booking: Booking, viewer: Booking
               {isArtisan && request.id === open?.id && (
                 <SubmitButton type="button" size="sm" variant="outline" pending={cancel.isPending} pendingText="Withdrawing…" onClick={() => cancel.mutate(request.id)}>
                   <X data-icon="inline-start" />
-                  Withdraw request
+                  Withdraw Request
                 </SubmitButton>
               )}
               {!isArtisan && request.id === open?.id && request.status === "PENDING" && (
@@ -271,7 +271,7 @@ const AdvanceSection = ({ booking, viewer }: { booking: Booking, viewer: Booking
                   </Button>
                   <Button size="sm" onClick={() => setDialog("approve")}>
                     <Check data-icon="inline-start" />
-                    Confirm it&apos;s genuine
+                    Confirm It&apos;s Genuine
                   </Button>
                 </>
               )}
@@ -283,7 +283,7 @@ const AdvanceSection = ({ booking, viewer }: { booking: Booking, viewer: Booking
       {isArtisan && advance.can_request && Number(advance.available) > 0 && (
         <Button variant="outline" className="mt-3 w-full" onClick={() => setDialog("request")}>
           <BanknoteArrowUp data-icon="inline-start" />
-          Ask for an advance
+          Ask for an Advance
         </Button>
       )}
 

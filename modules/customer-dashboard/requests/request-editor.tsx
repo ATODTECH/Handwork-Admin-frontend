@@ -38,16 +38,16 @@ const QuoteRequest = ({ providerId }: { providerId: string }) => {
     <>
       <Button variant="ghost" size="sm" className="-ml-2 w-fit" render={<Link href={customerArtisanRoute(providerId)} />} nativeButton={false}>
         <ArrowLeft data-icon="inline-start" />
-        Back to profile
+        Back to Profile
       </Button>
       {unavailable ? (
         <EmptyState
           icon={UserRoundX}
-          title="This artisan isn't available"
+          title="This Artisan Isn't Available"
           description="They may not be verified yet. You can post your request to every matching artisan instead."
           action={
             <Button render={<Link href={ACCOUNT_ROUTES.customerNewRequest} />} nativeButton={false}>
-              Post a request
+              Post a Request
             </Button>
           }
         />
@@ -89,7 +89,7 @@ export const NewRequest = ({ providerId }: { providerId?: string }) =>
   ) : (
     <>
       <div className="flex flex-col gap-2.5">
-        <PageBreadcrumb parent={{ label: "Requests", href: ACCOUNT_ROUTES.customerRequests }} current="Post a request" />
+        <PageBreadcrumb parent={{ label: "Requests", href: ACCOUNT_ROUTES.customerRequests }} current="Post a Request" />
         <h1 className="text-[28px] leading-tight font-bold tracking-tight text-secondary-blue">Post a Request</h1>
         <p className="text-[15px] text-[#535E77]">
           Describe the job once. Artisans who offer that service can respond with their price and timing.
@@ -109,9 +109,9 @@ export const EditRequest = ({ id }: { id: number }) => {
   return (
     <>
       <BackToRequests />
-      <PageHeader title="Edit request" description="Artisans who already sent an offer are told, so they can revise it." />
+      <PageHeader title="Edit Request" description="Artisans who already sent an offer are told, so they can revise it." />
       {notFound ? (
-        <EmptyState icon={ClipboardX} title="We couldn't find this request" description="It may have been deleted." />
+        <EmptyState icon={ClipboardX} title="We Couldn't Find This Request" description="It may have been deleted." />
       ) : (
         <QueryContent
           isPending={isPending}
@@ -127,7 +127,7 @@ export const EditRequest = ({ id }: { id: number }) => {
             ) : (
               <EmptyState
                 icon={ClipboardX}
-                title="This request can't be changed"
+                title="This Request Can't Be Changed"
                 description="It's closed, or you've already accepted an offer."
               />
             ))}

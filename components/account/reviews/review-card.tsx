@@ -35,7 +35,7 @@ const ReplyForm = ({ review, onDone }: { review: Review, onDone: () => void }) =
     <form onSubmit={submit} noValidate className="flex flex-col gap-3">
       <TextareaField
         name={`reply-${review.id}`}
-        label="Your reply"
+        label="Your Reply"
         description="Everyone who reads this review sees your reply. Once you reply, the customer can't change their review."
         value={reply}
         onChange={(event) => setReply(event.target.value)}
@@ -52,7 +52,7 @@ const ReplyForm = ({ review, onDone }: { review: Review, onDone: () => void }) =
           Cancel
         </Button>
         <SubmitButton pending={isPending} pendingText="Posting…" size="sm">
-          {review.reply ? "Save reply" : "Post reply"}
+          {review.reply ? "Save Reply" : "Post Reply"}
         </SubmitButton>
       </div>
     </form>

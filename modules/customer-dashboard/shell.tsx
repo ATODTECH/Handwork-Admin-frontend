@@ -25,7 +25,7 @@ const customerNav = (unread: number, supportUnread: number): DashboardNavGroup[]
     items: [
       { title: "Refer & Earn", href: ACCOUNT_ROUTES.customerRefer, icon: Gift },
       { title: "Profile & Settings", href: ACCOUNT_ROUTES.customerSettings, icon: UserRoundCog },
-      { title: "Help & Support", href: ACCOUNT_ROUTES.customerSupport, icon: LifeBuoy, badge: supportUnread, badgeLabel: "New replies" },
+      { title: "Help & Support", href: ACCOUNT_ROUTES.customerSupport, icon: LifeBuoy, badge: supportUnread, badgeLabel: "New Replies" },
     ],
   },
 ]

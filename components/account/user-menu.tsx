@@ -18,13 +18,13 @@ import { useAccountProfile, useSignOut } from "@/hooks/site/use-auth"
 import { initials } from "@/lib/format"
 import { ACCOUNT_ROUTES } from "@/lib/routes"
 
-const ROLE_LABEL = { USER: "Customer account", ARTISAN: "Artisan account" } as const
+const ROLE_LABEL = { USER: "Customer Account", ARTISAN: "Artisan Account" } as const
 
 const UserMenu = () => {
   const profile = useAccountProfile()
   const { data: details } = useAccountDetails()
   const signOut = useSignOut()
-  const name = profile?.name || "My account"
+  const name = profile?.name || "My Account"
 
   return (
     <DropdownMenu>
@@ -47,16 +47,16 @@ const UserMenu = () => {
         {profile && (
           <DropdownMenuItem render={<Link href={profile.role === "USER" ? ACCOUNT_ROUTES.customerSettings : ACCOUNT_ROUTES.artisanSettings} />}>
             <UserRoundCog />
-            Profile &amp; settings
+            Profile &amp; Settings
           </DropdownMenuItem>
         )}
         <DropdownMenuItem render={<Link href="/" />}>
           <Globe />
-          Back to website
+          Back to Website
         </DropdownMenuItem>
         <DropdownMenuItem variant="destructive" onClick={signOut}>
           <LogOut />
-          Sign out
+          Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

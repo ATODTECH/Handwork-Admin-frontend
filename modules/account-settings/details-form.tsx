@@ -89,13 +89,13 @@ const DetailsForm = ({ details, isArtisan }: DetailsFormProps) => {
     <StepForm
       onSubmit={formik.handleSubmit}
       pending={isPending}
-      submitLabel="Save changes"
+      submitLabel="Save Changes"
       pendingLabel="Saving…"
       formError={formLevelError(error ? toApiError(error) : null, API_FIELDS)}
     >
       <div className="grid gap-6 sm:grid-cols-2">
-        <FormField {...textFieldProps(formik, "firstName")} label="First name" autoComplete="given-name" disabled={isPending} />
-        <FormField {...textFieldProps(formik, "lastName")} label="Last name" autoComplete="family-name" disabled={isPending} />
+        <FormField {...textFieldProps(formik, "firstName")} label="First Name" autoComplete="given-name" disabled={isPending} />
+        <FormField {...textFieldProps(formik, "lastName")} label="Last Name" autoComplete="family-name" disabled={isPending} />
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
@@ -109,7 +109,7 @@ const DetailsForm = ({ details, isArtisan }: DetailsFormProps) => {
         />
         <FormField
           {...textFieldProps(formik, "contact")}
-          label="Phone number"
+          label="Phone Number"
           type="tel"
           autoComplete="tel"
           description="Shared with the other person once a job is paid for."
@@ -129,7 +129,7 @@ const DetailsForm = ({ details, isArtisan }: DetailsFormProps) => {
           onTouch={touch(formik, "state")}
           disabled={isPending}
         />
-        <FormField {...textFieldProps(formik, "city")} label="City or area" placeholder="e.g. Ikeja" maxLength={40} autoComplete="address-level2" disabled={isPending} />
+        <FormField {...textFieldProps(formik, "city")} label="City or Area" placeholder="e.g. Ikeja" maxLength={40} autoComplete="address-level2" disabled={isPending} />
       </div>
 
       <FormField

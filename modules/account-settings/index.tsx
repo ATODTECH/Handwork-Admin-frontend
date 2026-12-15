@@ -37,21 +37,21 @@ const AccountSettings = () => {
       <QueryContent isPending={isPending} isError={isError} onRetry={refetch} isEmpty={!details} empty={null} skeleton={<SettingsSkeleton />}>
         {details && (
           <div className="flex max-w-3xl flex-col gap-6">
-            <SectionCard title="Profile photo">
+            <SectionCard title="Profile Photo">
               <PhotoSection details={details} />
             </SectionCard>
-            <SectionCard title="Your details">
+            <SectionCard title="Your Details">
               <DetailsForm details={details} isArtisan={role === "ARTISAN"} />
             </SectionCard>
             {role === "ARTISAN" && details.skill && (
-              <SectionCard id="services" title="Your services" description="What customers see on your profile: services, prices, work days and photos.">
+              <SectionCard id="services" title="Your Services" description="What customers see on your profile: services, prices, work days and photos.">
                 <WorkSection skill={details.skill} />
               </SectionCard>
             )}
             <SectionCard title="Password">
               <PasswordSection email={details.email} />
             </SectionCard>
-            <SectionCard title="Delete account">
+            <SectionCard title="Delete Account">
               <DeleteSection />
             </SectionCard>
           </div>

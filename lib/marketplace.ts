@@ -42,9 +42,9 @@ export const filterArtisans = (artisans: PublicArtisan[], categories: ServiceCat
 export type ArtisanSort = "rating" | "reviews" | "price"
 
 export const ARTISAN_SORTS: { value: ArtisanSort, label: string }[] = [
-  { value: "rating", label: "Top rated" },
-  { value: "reviews", label: "Most reviewed" },
-  { value: "price", label: "Lowest price" },
+  { value: "rating", label: "Top Rated" },
+  { value: "reviews", label: "Most Reviewed" },
+  { value: "price", label: "Lowest Price" },
 ]
 
 const rating = (artisan: PublicArtisan) => artisan.review_summary?.average ?? 0

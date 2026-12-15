@@ -35,7 +35,7 @@ interface PostRequestButtonProps {
   variant?: React.ComponentProps<typeof Button>["variant"]
 }
 
-export const PostRequestButton = ({ label = "Post a request", variant }: PostRequestButtonProps) => (
+export const PostRequestButton = ({ label = "Post a Request", variant }: PostRequestButtonProps) => (
   <Button variant={variant} render={<Link href={ACCOUNT_ROUTES.customerNewRequest} />} nativeButton={false}>
     <Plus data-icon="inline-start" />
     {label}
@@ -111,7 +111,7 @@ const RequestRow = ({ request }: { request: JobRequest }) => {
         </div>
         <span className="hidden h-12 w-px bg-black/10 sm:block" aria-hidden />
         <Button variant="secondary" className={softButton} render={<Link href={href} />} nativeButton={false}>
-          View details
+          View Details
         </Button>
       </div>
     </li>
@@ -123,7 +123,7 @@ const CustomerRequests = () => {
   const { data = [], isPending, isError, refetch } = useMyRequests()
   const [tab, setTab] = useState<RequestGroup>("all")
   const visible = filterRequests(data, tab)
-  const tabLabel = TABS.find(({ value }) => value === tab)?.label.toLowerCase()
+  const tabLabel = TABS.find(({ value }) => value === tab)?.label
 
   return (
     <>
@@ -148,7 +148,7 @@ const CustomerRequests = () => {
             <div className="rounded-xl border border-dashed border-black/15">
               <EmptyState
                 icon={ClipboardList}
-                title={tab === "all" ? "No requests yet" : `No ${tabLabel} requests`}
+                title={tab === "all" ? "No Requests Yet" : `No ${tabLabel} Requests`}
                 description="Post a request to start receiving offers from artisans."
                 action={tab === "all" ? <PostRequestButton /> : undefined}
               />

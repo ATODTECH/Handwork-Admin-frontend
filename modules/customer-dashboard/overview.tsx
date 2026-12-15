@@ -56,15 +56,15 @@ const CustomerOverview = () => {
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-5 xl:grid-cols-4">
-        <StatCard label="Active bookings" value={stats.active} icon={CalendarClock} tone="info" loading={isPending} />
-        <StatCard label="Needs your attention" value={stats.needsAction} icon={CircleAlert} tone="brand" loading={isPending} />
-        <StatCard label="Completed jobs" value={stats.completed} icon={CircleCheckBig} tone="success" loading={isPending} />
-        <StatCard label="Total spent" value={formatNairaAmount(stats.totalSpent)} icon={Wallet} tone="warning" loading={isPending} />
+        <StatCard label="Active Bookings" value={stats.active} icon={CalendarClock} tone="info" loading={isPending} />
+        <StatCard label="Needs Your Attention" value={stats.needsAction} icon={CircleAlert} tone="brand" loading={isPending} />
+        <StatCard label="Completed Jobs" value={stats.completed} icon={CircleCheckBig} tone="success" loading={isPending} />
+        <StatCard label="Total Spent" value={formatNairaAmount(stats.totalSpent)} icon={Wallet} tone="warning" loading={isPending} />
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,3fr)]">
         <SectionCard
-          title="Recent bookings"
+          title="Recent Bookings"
           action={<ViewAllLink href={ACCOUNT_ROUTES.customerBookings} />}
           className={`min-w-0 ${sectionClass}`}
           titleClassName={sectionTitleClass}
@@ -77,8 +77,8 @@ const CustomerOverview = () => {
       </div>
 
       <SectionCard
-        title="Explore categories"
-        action={<ViewAllLink href={ACCOUNT_ROUTES.customerArtisans} label="See all artisans" />}
+        title="Explore Categories"
+        action={<ViewAllLink href={ACCOUNT_ROUTES.customerArtisans} label="See All Artisans" />}
         className={sectionClass}
         titleClassName={sectionTitleClass}
       >

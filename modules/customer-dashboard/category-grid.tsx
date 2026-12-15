@@ -35,7 +35,7 @@ const CategoryGrid = ({ limit }: CategoryGridProps) => (
         <span className="flex size-11 items-center justify-center rounded-xl bg-white shadow-sm transition-transform group-hover:scale-110">
           <LayoutGrid className="size-5" />
         </span>
-        Browse all
+        Browse All
       </span>
     </Link>}
   </div>

@@ -106,9 +106,9 @@ const AppSidebar = ({ nav, onSignOut, showSupport = true, supportHref = "/contac
           <SidebarGroup className={groupClass}>
             <SidebarMenu>
               <SidebarMenuItem>
-                <SidebarMenuButton size="lg" tooltip="Sign out" onClick={signOut} className={navButtonClass}>
+                <SidebarMenuButton size="lg" tooltip="Sign Out" onClick={signOut} className={navButtonClass}>
                   <LogOut />
-                  <span>Sign out</span>
+                  <span>Sign Out</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             </SidebarMenu>
@@ -132,7 +132,7 @@ const AppSidebar = ({ nav, onSignOut, showSupport = true, supportHref = "/contac
                 render={<Link href={supportHref} onClick={closeOnMobile} />}
                 nativeButton={false}
               >
-                Contact support
+                Contact Support
               </Button>
             </div>
           </SidebarFooter>

@@ -82,7 +82,7 @@ const WorkSection = ({ skill }: { skill: ArtisanSkill }) => {
     <StepForm
       onSubmit={formik.handleSubmit}
       pending={isPending}
-      submitLabel="Save changes"
+      submitLabel="Save Changes"
       pendingLabel="Saving…"
       formError={formLevelError(error ? toApiError(error) : null, SKILL_API_FIELDS)}
     >

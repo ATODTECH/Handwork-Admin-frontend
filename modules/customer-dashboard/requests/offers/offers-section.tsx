@@ -46,7 +46,7 @@ const OffersSection = ({ request }: { request: JobRequest }) => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <FilterTabs<View>
             label="How to show the offers"
-            tabs={[{ value: "cards", label: "Cards" }, { value: "compare", label: "Compare side by side" }]}
+            tabs={[{ value: "cards", label: "Cards" }, { value: "compare", label: "Compare Side by Side" }]}
             value={view}
             onChange={setView}
           />
@@ -74,7 +74,7 @@ const OffersSection = ({ request }: { request: JobRequest }) => {
         empty={
           <EmptyState
             icon={Inbox}
-            title="No offers yet"
+            title="No Offers Yet"
             description={
               takingOffers
                 ? request.visibility === "PRIVATE"
@@ -106,7 +106,7 @@ const OffersSection = ({ request }: { request: JobRequest }) => {
         {others.length > 0 && (
           <details className="group flex flex-col gap-3">
             <summary className="cursor-pointer text-sm font-medium text-hw-grey-700 select-none">
-              {open.length ? "Other offers" : "Offers"} ({others.length})
+              {open.length ? "Other Offers" : "Offers"} ({others.length})
             </summary>
             <div className="mt-3 flex flex-col gap-4">
               {others.map((offer) => (
@@ -133,8 +133,8 @@ const OffersSection = ({ request }: { request: JobRequest }) => {
         description="We'll let them know. They can't be accepted again unless they send a new offer."
         quickReasons={REJECT_REASONS}
         placeholder="Tell them why (optional): it helps them send better offers."
-        submitLabel="Turn down"
-        cancelLabel="Keep it"
+        submitLabel="Turn Down"
+        cancelLabel="Keep It"
         minLength={0}
         pending={reject.isPending}
         onSubmit={(reason, done) => rejecting && reject.mutate({ offerId: rejecting.id, reason }, { onSuccess: done })}

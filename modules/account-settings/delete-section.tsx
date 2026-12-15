@@ -29,7 +29,7 @@ const DeleteSection = () => {
       <p className="max-w-md text-sm text-hw-grey-700">
         You&apos;ll be signed out and won&apos;t be able to sign in again. Finish any open bookings first, and withdraw any money in your wallet.
       </p>
-      <Button variant="destructive" onClick={() => changeOpen(true)}>Delete account</Button>
+      <Button variant="destructive" onClick={() => changeOpen(true)}>Delete Account</Button>
 
       <Dialog open={open} onOpenChange={changeOpen}>
         <DialogContent>
@@ -61,9 +61,9 @@ const DeleteSection = () => {
               </p>
             )}
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => changeOpen(false)} disabled={isPending}>Keep my account</Button>
+              <Button type="button" variant="outline" onClick={() => changeOpen(false)} disabled={isPending}>Keep My Account</Button>
               <SubmitButton variant="destructive" size="default" pending={isPending} pendingText="Deleting…" disabled={typed !== CONFIRM_WORD}>
-                Delete account
+                Delete Account
               </SubmitButton>
             </DialogFooter>
           </form>

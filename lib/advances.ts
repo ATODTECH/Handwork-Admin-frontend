@@ -4,11 +4,11 @@ import type { AdvanceRequest, AdvanceStatus } from "@/types/account/advances"
 type Viewer = "customer" | "artisan" | "staff"
 
 const STATUS: Record<AdvanceStatus, { tone: SemanticTone, label: Record<Viewer, string> }> = {
-  PENDING: { tone: "warning", label: { customer: "Needs your answer", artisan: "Waiting for the customer", staff: "With the customer" } },
-  APPROVED: { tone: "info", label: { customer: "Confirmed", artisan: "Confirmed: being released", staff: "Ready to release" } },
+  PENDING: { tone: "warning", label: { customer: "Needs Your Answer", artisan: "Waiting for the Customer", staff: "With the Customer" } },
+  APPROVED: { tone: "info", label: { customer: "Confirmed", artisan: "Confirmed: being released", staff: "Ready to Release" } },
   RELEASED: { tone: "success", label: { customer: "Released", artisan: "Released", staff: "Released" } },
-  DECLINED: { tone: "neutral", label: { customer: "You declined", artisan: "Declined", staff: "Customer declined" } },
-  REJECTED: { tone: "danger", label: { customer: "Not approved", artisan: "Not approved", staff: "Rejected" } },
+  DECLINED: { tone: "neutral", label: { customer: "You Declined", artisan: "Declined", staff: "Customer Declined" } },
+  REJECTED: { tone: "danger", label: { customer: "Not Approved", artisan: "Not Approved", staff: "Rejected" } },
   CANCELLED: { tone: "neutral", label: { customer: "Cancelled", artisan: "Cancelled", staff: "Cancelled" } },
 }
 

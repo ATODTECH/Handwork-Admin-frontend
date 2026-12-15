@@ -44,7 +44,7 @@ const ReviewForm = ({ providerName, jobTitle, bookingId, review, onDone }: Omit<
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <DialogHeader>
-        <DialogTitle>{review ? "Edit your review" : `How did ${providerName} do?`}</DialogTitle>
+        <DialogTitle>{review ? "Edit Your Review" : `How did ${providerName} do?`}</DialogTitle>
         <DialogDescription>
           {jobTitle}. Your first name and initial show with your review
           {review ? "." : `, and you can change it for ${REVIEW_EDIT_DAYS} days or until ${providerName} replies.`}
@@ -58,7 +58,7 @@ const ReviewForm = ({ providerName, jobTitle, bookingId, review, onDone }: Omit<
 
       <TextareaField
         name="review-message"
-        label="Tell others about the job (optional)"
+        label="Tell Others About the Job (optional)"
         value={message}
         onChange={(event) => setMessage(event.target.value)}
         maxLength={MAX_REVIEW}
@@ -71,7 +71,7 @@ const ReviewForm = ({ providerName, jobTitle, bookingId, review, onDone }: Omit<
           Cancel
         </Button>
         <SubmitButton pending={pending} pendingText="Saving…" size="default">
-          {review ? "Save changes" : "Post review"}
+          {review ? "Save Changes" : "Post Review"}
         </SubmitButton>
       </DialogFooter>
     </form>

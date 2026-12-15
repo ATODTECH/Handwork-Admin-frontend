@@ -9,7 +9,7 @@ export const PLATFORM_FEE_RATE = 0.1
 export const RELEASE_AFTER_HOURS = 48
 
 /** The happy path every booking moves along */
-export const BOOKING_STEPS = ["Requested", "Accepted", "Paid", "In progress", "Done", "Confirmed"] as const
+export const BOOKING_STEPS = ["Requested", "Accepted", "Paid", "In Progress", "Done", "Confirmed"] as const
 
 export type BookingGroup = "active" | "action" | "done" | "closed"
 
@@ -36,18 +36,18 @@ interface StatusMeta {
 
 // "Deposit Paid" and "Paid in Full" are bookings from the old 70% deposit + 30% balance flow
 const STATUS_META: Record<BookingStatus, StatusMeta> = {
-  Pending: { label: "Awaiting artisan", tone: "warning", step: 0, group: "active", hint: "The artisan is reviewing your request." },
-  Accepted: { label: "Pay to confirm", tone: "brand", step: 1, group: "action", action: "pay", hint: "Accepted! Pay to confirm. We hold your payment until the job is done." },
+  Pending: { label: "Awaiting Artisan", tone: "warning", step: 0, group: "active", hint: "The artisan is reviewing your request." },
+  Accepted: { label: "Pay to Confirm", tone: "brand", step: 1, group: "action", action: "pay", hint: "Accepted! Pay to confirm. We hold your payment until the job is done." },
   Paid: { label: "Booked", tone: "info", step: 2, group: "active", hint: "Paid. We're holding it, and only pay the artisan once you confirm the job is done." },
   "Deposit Paid": { label: "Booked", tone: "info", step: 2, group: "active", hint: "Your artisan will start on the day." },
-  "In Progress": { label: "In progress", tone: "info", step: 3, group: "active", hint: "Your artisan is on the job." },
-  Completed: { label: "Confirm job", tone: "brand", step: 4, group: "action", action: "confirm", hint: "The artisan says the job is done. Confirm it so we can pay them." },
+  "In Progress": { label: "In Progress", tone: "info", step: 3, group: "active", hint: "Your artisan is on the job." },
+  Completed: { label: "Confirm Job", tone: "brand", step: 4, group: "action", action: "confirm", hint: "The artisan says the job is done. Confirm it so we can pay them." },
   Released: { label: "Completed", tone: "success", step: 5, group: "done", hint: "All done. Thanks for using Handwork Expert!" },
   "Paid in Full": { label: "Completed", tone: "success", step: 5, group: "done", hint: "All done. Thanks for using Handwork Expert!" },
   Declined: { label: "Declined", tone: "danger", step: -1, group: "closed", hint: "The artisan couldn't take this job. Try another artisan." },
   Cancelled: { label: "Cancelled", tone: "neutral", step: -1, group: "closed", hint: "You cancelled this booking." },
   Disputed: {
-    label: "Problem reported",
+    label: "Problem Reported",
     tone: "warning",
     step: -1,
     group: "active",
@@ -82,10 +82,10 @@ export const bookingAmountPaid = (booking: Booking) => {
 export type PaymentState = "held" | "disputed" | "paid_out" | "deposit" | "refunded"
 
 export const PAYMENT_STATES: Record<PaymentState, { label: string, tone: SemanticTone, hint: string }> = {
-  held: { label: "Held by us", tone: "info", hint: "We pay the artisan once you confirm the job is done." },
-  disputed: { label: "Held: problem reported", tone: "warning", hint: "We're holding this while our team looks into the problem." },
-  paid_out: { label: "Paid to artisan", tone: "success", hint: "The job is finished and the artisan has been paid." },
-  deposit: { label: "Deposit paid", tone: "neutral", hint: "The balance is due once the job is done." },
+  held: { label: "Held by Us", tone: "info", hint: "We pay the artisan once you confirm the job is done." },
+  disputed: { label: "Held: Problem Reported", tone: "warning", hint: "We're holding this while our team looks into the problem." },
+  paid_out: { label: "Paid to Artisan", tone: "success", hint: "The job is finished and the artisan has been paid." },
+  deposit: { label: "Deposit Paid", tone: "neutral", hint: "The balance is due once the job is done." },
   refunded: { label: "Refunded", tone: "neutral", hint: "It can take a few days to reach your account." },
 }
 
@@ -189,6 +189,12 @@ const STAFF_LABELS: Record<BookingStatus, string> = {
 
 export const staffStatusLabel = (status: BookingStatus) => STAFF_LABELS[status] ?? status
 
+/** Closed bookings keep their chat, but nobody can write in it (the API's CLOSED_STATUSES) */
+const CHAT_CLOSED: BookingStatus[] = ["Declined", "Cancelled", "Released", "Refunded", "Paid in Full"]
+
+/** Open from the moment the request is sent, before the artisan accepts or anything is paid */
+export const canMessage = ({ status }: Pick<Booking, "status">) => !CHAT_CLOSED.includes(status)
+
 // The same bookings, as the artisan sees them ("jobs")
 
 export type JobGroup = "new" | "active" | "done" | "closed"
@@ -206,13 +212,13 @@ interface JobMeta {
 }
 
 const JOB_META: Record<BookingStatus, JobMeta> = {
-  Pending: { label: "New request", tone: "brand", group: "new", action: "respond", hint: "Accept with your price, or decline." },
-  Accepted: { label: "Awaiting payment", tone: "warning", group: "active", hint: "Waiting for the customer to pay." },
-  Paid: { label: "Ready to start", tone: "info", group: "active", action: "start", hint: "The customer has paid. Start the job on the day." },
-  "Deposit Paid": { label: "Ready to start", tone: "info", group: "active", action: "start", hint: "Deposit paid. Start the job on the day." },
-  "In Progress": { label: "In progress", tone: "info", group: "active", action: "complete", hint: "Mark it done when you've finished." },
+  Pending: { label: "New Request", tone: "brand", group: "new", action: "respond", hint: "Accept with your price, or decline." },
+  Accepted: { label: "Awaiting Payment", tone: "warning", group: "active", hint: "Waiting for the customer to pay." },
+  Paid: { label: "Ready to Start", tone: "info", group: "active", action: "start", hint: "The customer has paid. Start the job on the day." },
+  "Deposit Paid": { label: "Ready to Start", tone: "info", group: "active", action: "start", hint: "Deposit paid. Start the job on the day." },
+  "In Progress": { label: "In Progress", tone: "info", group: "active", action: "complete", hint: "Mark it done when you've finished." },
   Completed: {
-    label: "Awaiting confirmation",
+    label: "Awaiting Confirmation",
     tone: "warning",
     group: "active",
     hint: `Waiting for the customer to confirm. We pay you automatically ${RELEASE_AFTER_HOURS} hours after you marked it done.`,
@@ -222,7 +228,7 @@ const JOB_META: Record<BookingStatus, JobMeta> = {
   Declined: { label: "Declined", tone: "danger", group: "closed", hint: "You declined this request." },
   Cancelled: { label: "Cancelled", tone: "neutral", group: "closed", hint: "The customer cancelled this booking." },
   Disputed: {
-    label: "Problem reported",
+    label: "Problem Reported",
     tone: "warning",
     group: "active",
     hint: "The customer reported a problem. We're holding the payment while our team looks into it, and will contact you.",

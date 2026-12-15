@@ -1,7 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { LayoutGrid } from "lucide-react"
+import Link from "next/link"
+import { LayoutGrid, MessageSquareText } from "lucide-react"
 import { AdvanceNotice } from "@/components/account/bookings/advance-section"
 import { BookingFacts } from "@/components/account/bookings/booking-list"
 import BookingDetailsSheet from "@/components/account/bookings/booking-details-sheet"
@@ -10,8 +11,9 @@ import CategoryVisual from "@/components/shared/category-visual"
 import { Button } from "@/components/ui/button"
 import { useServiceVisuals } from "@/hooks/account/use-service-visuals"
 import { openAdvance } from "@/lib/advances"
-import { bookingMeta, bookingPrice, bookingTitle } from "@/lib/bookings"
+import { bookingMeta, bookingPrice, bookingTitle, canMessage } from "@/lib/bookings"
 import { formatNairaAmount } from "@/lib/format"
+import { bookingChatKey, messagesRoute } from "@/lib/routes"
 import { CATEGORY_LINKS } from "@/modules/site/categories-details/data"
 import type { Booking } from "@/types/account/dashboard"
 import { softButton } from "./requests"
@@ -47,6 +49,18 @@ const RecentBookingCard = ({ booking, visual, panel, onOpen }: RecentBookingCard
         {booking.description && (
           <p className="truncate rounded-md bg-[#F0F3FF] px-2.5 py-2 text-xs text-hw-grey-700">{booking.description}</p>
         )}
+        {canMessage(booking) && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-fit"
+            render={<Link href={messagesRoute("customer", bookingChatKey(booking.id))} />}
+            nativeButton={false}
+          >
+            <MessageSquareText data-icon="inline-start" />
+            Start a Conversation
+          </Button>
+        )}
       </div>
 
       {panel ? (
@@ -55,7 +69,7 @@ const RecentBookingCard = ({ booking, visual, panel, onOpen }: RecentBookingCard
             <span className="text-lg font-semibold text-hw-grey-900 tabular-nums">{formatNairaAmount(bookingPrice(booking))}</span>
             {note}
             <Button variant="secondary" size="sm" className={`mt-auto ${softButton}`} onClick={onOpen}>
-              View details
+              View Details
             </Button>
           </div>
         </div>

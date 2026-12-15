@@ -20,8 +20,8 @@ const MARKER_STYLES: Record<StepStatus, string> = {
 
 const STATUS_LABEL: Record<StepStatus, string> = {
   complete: "Done",
-  current: "In progress",
-  upcoming: "Not started",
+  current: "In Progress",
+  upcoming: "Not Started",
 }
 
 /** Vertical progress through a multi-step flow, e.g. onboarding */

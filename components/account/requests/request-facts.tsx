@@ -107,7 +107,7 @@ export const WhereAndWhen = ({ request, addressHint }: { request: WhereAndWhenPr
         )}
       </Fact>
       <Fact icon={Wallet} label="Budget">{budgetLabel(request, formatNairaAmount)}</Fact>
-      <Fact icon={CalendarDays} label="Needed by">{request.deadline ? formatSchedule(request.deadline) : "No date set"}</Fact>
+      <Fact icon={CalendarDays} label="Needed By">{request.deadline ? formatSchedule(request.deadline) : "No date set"}</Fact>
       <Fact icon={Timer} label="Urgency">{urgencyLabel(request.urgency)}</Fact>
     </div>
   )
