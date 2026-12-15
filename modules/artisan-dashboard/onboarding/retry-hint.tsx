@@ -7,7 +7,7 @@ const RetryHint = ({ message, onRetry }: { message: string, onRetry: () => void 
     {message}
     <Button type="button" variant="link" size="sm" className="h-auto px-0" onClick={onRetry}>
       <RefreshCw data-icon="inline-start" />
-      Try again
+      Try Again
     </Button>
   </span>
 )

@@ -17,11 +17,11 @@ import UnlistedServices from "./unlisted-services"
 const PAGE_SIZE = 10
 
 const TABS: { value: RequestFilter, label: string }[] = [
-  { value: "open", label: "Taking offers" },
-  { value: "booked", label: "Offer accepted" },
+  { value: "open", label: "Taking Offers" },
+  { value: "booked", label: "Offer Accepted" },
   { value: "closed", label: "Closed" },
   { value: "draft", label: "Drafts" },
-  { value: "unlisted", label: "Not listed" },
+  { value: "unlisted", label: "Not Listed" },
 ]
 
 const EMPTY: Record<RequestFilter, string> = {

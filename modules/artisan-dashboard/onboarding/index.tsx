@@ -29,28 +29,28 @@ interface StepConfig {
 const STEPS: Record<OnboardingStepId, StepConfig> = {
   identity: {
     icon: FileCheck2,
-    title: "Upload your ID",
+    title: "Upload Your ID",
     description: "Your NIN and a driver's licence, passport or NIN slip.",
     intro: "We use these to verify who you are. They're never shown to customers.",
     Form: IdentityStep,
   },
   location: {
     icon: MapPin,
-    title: "Add your location",
+    title: "Add Your Location",
     description: "The state and area you work in.",
     intro: "Customers look for artisans near them, so tell us where you're based.",
     Form: LocationStep,
   },
   services: {
     icon: Wrench,
-    title: "Add your services",
+    title: "Add Your Services",
     description: "What you do, your price range and photos of past work.",
     intro: "This is what customers see when they look for an artisan.",
     Form: ServicesStep,
   },
   payout: {
     icon: Landmark,
-    title: "Add bank details",
+    title: "Add Bank Details",
     description: "Where we send your earnings after each job.",
     intro: "Use an account in your own name so payouts aren't held up.",
     Form: PayoutStep,
@@ -84,11 +84,11 @@ const ArtisanOnboarding = () => {
 
   return (
     <>
-      <PageHeader title="Finish setting up" description="Four quick steps before you can start getting jobs." />
+      <PageHeader title="Finish Setting Up" description="Four quick steps before you can start getting jobs." />
 
       <QueryContent isPending={isPending} isError={isError} onRetry={refetch} isEmpty={false} empty={null} skeleton={<OnboardingSkeleton />}>
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-          <SectionCard title="Your setup checklist" className="lg:sticky lg:top-24">
+          <SectionCard title="Your Setup Checklist" className="lg:sticky lg:top-24">
             <div className="flex flex-col gap-6">
               <Progress value={(completedCount / total) * 100} className="gap-2">
                 <ProgressLabel className="text-xs font-medium text-hw-grey-700">

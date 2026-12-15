@@ -17,10 +17,10 @@ import ReleaseDialog from "./release-dialog"
 const PAGE_SIZE = 10
 
 const TABS: { value: AdvanceFilter, label: string }[] = [
-  { value: "awaiting", label: "Ready to release" },
-  { value: "with_customer", label: "With the customer" },
+  { value: "awaiting", label: "Ready to Release" },
+  { value: "with_customer", label: "With the Customer" },
   { value: "released", label: "Released" },
-  { value: "closed", label: "Declined or cancelled" },
+  { value: "closed", label: "Declined or Cancelled" },
 ]
 
 const EMPTY: Record<AdvanceFilter, string> = {
@@ -105,7 +105,7 @@ const AdvancesIndex = () => {
         description="Nothing is paid out. We'll send the artisan this reason, and tell the customer their payment stays with us."
         quickReasons={QUICK_REASONS}
         placeholder="e.g. The amount is more than the materials for this job cost."
-        submitLabel="Reject advance"
+        submitLabel="Reject Advance"
         pending={reject.isPending}
         onSubmit={(reason, done) =>
           rejecting &&

@@ -26,7 +26,7 @@ const StaffSettingsIndex = () => {
       <FilterTabs
         label="Settings"
         tabs={[
-          { label: "My profile", value: "profile" },
+          { label: "My Profile", value: "profile" },
           { label: "Staff", value: "staff" },
         ]}
         value={tab}
@@ -36,7 +36,7 @@ const StaffSettingsIndex = () => {
       {isPending ? (
         <Skeleton className="h-96 rounded-2xl" />
       ) : isError || !me ? (
-        <EmptyState icon={Settings} title="Couldn't load your settings" description="Check your connection and try again." action={<Button onClick={() => refetch()}>Try again</Button>} />
+        <EmptyState icon={Settings} title="Couldn't Load Your Settings" description="Check your connection and try again." action={<Button onClick={() => refetch()}>Try Again</Button>} />
       ) : tab === "profile" ? (
         <ProfilePanel me={me} />
       ) : (

@@ -63,7 +63,7 @@ const OfferRow = ({ offer }: { offer: ProviderOffer }) => {
             {offer.status === "SUBMITTED" && (
               <span className="flex items-center gap-1">
                 <Eye className="size-3.5" />
-                {offer.viewed_at ? "Seen" : "Not seen yet"}
+                {offer.viewed_at ? "Seen" : "Not Seen Yet"}
               </span>
             )}
             <span>Updated {formatActivityDate(offer.updated_at)}</span>
@@ -109,7 +109,7 @@ const MyOffers = () => {
           empty={
             <EmptyState
               icon={Send}
-              title={tab === "open" ? "No offers waiting" : tab === "accepted" ? "No accepted offers yet" : "Nothing here"}
+              title={tab === "open" ? "No Offers Waiting" : tab === "accepted" ? "No Accepted Offers Yet" : "Nothing Here"}
               description="Find a request for a service you offer and send your price."
               action={tab === "open" ? <FindWorkButton /> : undefined}
             />

@@ -17,7 +17,7 @@ const VerificationStatus = () => {
 
   return (
     <SectionCard
-      title="We need a few changes"
+      title="We Need a Few Changes"
       description="Update your details below and we'll review your profile again."
       action={<VerificationBadge status="REJECTED" />}
     >
@@ -32,7 +32,7 @@ const VerificationStatus = () => {
         <p className="text-sm text-hw-grey-700">
           Is it about your services, prices or work photos? Change them in{" "}
           <Link href="/dashboard/artisan/settings" className="font-medium text-hw-primary underline underline-offset-2">
-            Profile &amp; settings
+            Profile &amp; Settings
           </Link>
           . Saving there also sends your profile back for review.
         </p>

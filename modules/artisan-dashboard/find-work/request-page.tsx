@@ -59,7 +59,7 @@ const WithdrawDialog = ({ offer, open, onOpenChange }: { offer: ProviderOffer, o
           <DialogDescription>The customer won&apos;t be able to accept it. You can send a new one while the request is open.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Keep it</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>Keep It</Button>
           <Button variant="destructive" disabled={withdraw.isPending} onClick={() => withdraw.mutate(offer.id, { onSuccess: () => onOpenChange(false) })}>
             {withdraw.isPending && <Spinner data-icon="inline-start" />}
             Withdraw
@@ -81,7 +81,7 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
   if (offer?.status === "ACCEPTED") {
     return (
       <SectionCard
-        title="Your offer was accepted"
+        title="Your Offer Was Accepted"
         description="The address is under Where and when. Once the customer pays, start the job from Job Requests, and talk to them in Messages."
       >
         <div className="flex flex-wrap gap-2">
@@ -93,7 +93,7 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
   }
   if (!open && !live) {
     return (
-      <SectionCard title="Your offer">
+      <SectionCard title="Your Offer">
         {offer ? (
           <div className="flex flex-col gap-2">
             <ProviderOfferBadge offer={offer} />
@@ -108,7 +108,7 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
   if (!offer && request.can_offer === false) {
     const service = request.services.map(({ name }) => name).join(", ") || request.category?.name || "this service"
     return (
-      <SectionCard title="You can't send an offer on this request">
+      <SectionCard title="You Can't Send an Offer on This Request">
         <div className="flex flex-col items-start gap-4">
           <p className="text-sm text-hw-grey-700">
             {request.customer.first_name} asked for <span className="font-medium text-hw-grey-900">{service}</span>, which isn&apos;t one of
@@ -117,7 +117,7 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
           </p>
           <Button render={<Link href={ACCOUNT_ROUTES.artisanServices} />} nativeButton={false}>
             <Plus data-icon="inline-start" />
-            Add to your services
+            Add to Your Services
           </Button>
         </div>
       </SectionCard>
@@ -126,18 +126,18 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
   if (offer && live && !editing) {
     return (
       <SectionCard
-        title="Your offer"
+        title="Your Offer"
         description={offer.viewed_at ? `The customer saw it ${formatActivityDate(offer.viewed_at)}.` : "The customer hasn't opened it yet."}
         action={<ProviderOfferBadge offer={offer} withPrice={false} />}
       >
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2 rounded-xl border border-hw-border p-4">
             <Line label="Price" value={`${formatNairaAmount(offer.price)}${offer.is_estimate ? " (estimate)" : ""}`} />
-            <Line label="Ready in" value={completionLabel(offer.completion_days)} />
+            <Line label="Ready In" value={completionLabel(offer.completion_days)} />
             <Line label="Materials" value={includedLabel(offer.materials_included)} />
             <Line label="Labour" value={includedLabel(offer.labour_included)} />
             <Line label="Warranty" value={offer.warranty || NOT_STATED} />
-            <Line label="Valid until" value={validUntilLabel(offer.valid_until)} />
+            <Line label="Valid Until" value={validUntilLabel(offer.valid_until)} />
           </div>
           {offer.status === "EXPIRED" && (
             <p className="text-sm text-hw-text-warning">Your offer has expired. Update it with a new date so the customer can accept it.</p>
@@ -146,7 +146,7 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
             <div className="flex flex-wrap gap-2">
               <Button onClick={() => setEditing(true)}>
                 <Pencil data-icon="inline-start" />
-                Update offer
+                Update Offer
               </Button>
               <Button variant="ghost" onClick={() => setWithdrawing(true)}>
                 <Undo2 data-icon="inline-start" />
@@ -161,7 +161,7 @@ const YourOffer = ({ request }: { request: ProviderRequest }) => {
   }
   return (
     <SectionCard
-      title={offer && live ? "Update your offer" : offer ? "Send a new offer" : "Send an offer"}
+      title={offer && live ? "Update Your Offer" : offer ? "Send a New Offer" : "Send an Offer"}
       description={
         offer && live
           ? "The customer is told and can see what you changed."
@@ -209,7 +209,7 @@ const CustomerChat = ({ request }: { request: ProviderRequest }) => {
           emptyText={`Ask ${name} about the job.`}
         />
       ) : (
-        <Button variant="outline" onClick={() => setOpen(true)}>Open the chat</Button>
+        <Button variant="outline" onClick={() => setOpen(true)}>Open the Chat</Button>
       )}
     </SectionCard>
   )
@@ -226,7 +226,7 @@ const RequestView = ({ request }: { request: ProviderRequest }) => {
             <span className="text-xs text-hw-grey-500">{request.reference}</span>
             {request.private && <Badge className="bg-[#EFF5FF] text-hw-secondary"><Lock /> Sent to you</Badge>}
             {request.urgency === "URGENT" && <Badge className="bg-[#FFF0EF] text-[#C2271D]"><Zap /> Urgent</Badge>}
-            {!takesOffers(request) && !request.my_offer && <Badge variant="secondary">No longer taking offers</Badge>}
+            {!takesOffers(request) && !request.my_offer && <Badge variant="secondary">No Longer Taking Offers</Badge>}
           </div>
           <div className="flex items-center gap-1">
             <ReportButton target={{ type: "REQUEST", id: request.id }} subject={`${request.customer.first_name}'s request`} />
@@ -244,7 +244,7 @@ const RequestView = ({ request }: { request: ProviderRequest }) => {
         </p>
       </Card>
 
-      <SectionCard title="What they need">
+      <SectionCard title="What They Need">
         <div className="flex flex-col gap-5">
           <RequestServiceBadges
             category={request.category?.name ?? (request.custom_service ? null : undefined)}
@@ -257,12 +257,12 @@ const RequestView = ({ request }: { request: ProviderRequest }) => {
       </SectionCard>
 
       {request.attachments.length > 0 && (
-        <SectionCard title="Photos, videos and documents">
+        <SectionCard title="Photos, Videos and Documents">
           <MediaGallery attachments={request.attachments} />
         </SectionCard>
       )}
 
-      <SectionCard title="Where and when">
+      <SectionCard title="Where and When">
         <WhereAndWhen request={request} addressHint="You'll see the exact address if your offer is accepted." />
       </SectionCard>
 
@@ -297,7 +297,7 @@ const ProviderRequestPage = ({ id }: { id: number }) => {
       {status === 404 || status === 403 ? (
         <EmptyState
           icon={ClipboardX}
-          title={status === 403 ? "Requests open up once you're approved" : "This request isn't available"}
+          title={status === 403 ? "Requests Open Up Once You're Approved" : "This Request Isn't Available"}
           description={status === 403 ? "Our team is reviewing your account." : "It may have been closed, or it was sent to another artisan."}
         />
       ) : (

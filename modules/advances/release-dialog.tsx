@@ -33,13 +33,13 @@ const ReleaseDialog = ({ advance, onOpenChange }: ReleaseDialogProps) => {
             <p className="rounded-xl bg-secondary px-4 py-3 text-sm leading-relaxed whitespace-pre-line text-hw-grey-900">{advance.reason}</p>
             <div className="flex flex-col gap-1 text-sm">
               <DetailRow label="Customer">{advance.client.name}</DetailRow>
-              <DetailRow label="Confirmed by the customer">
+              <DetailRow label="Confirmed by the Customer">
                 {advance.customer_responded_at ? formatActivityDate(advance.customer_responded_at) : "Not yet"}
               </DetailRow>
               <DetailRow label="Job">{advance.job.services.join(", ")} · #{advance.booking} ({advance.job.status})</DetailRow>
-              <DetailRow label="Customer paid">{formatNairaAmount(advance.job.paid)}</DetailRow>
-              <DetailRow label="Advanced before">{formatNairaAmount(advance.job.released)}</DetailRow>
-              <DetailRow label="Limit left (half of what was paid)">{formatNairaAmount(advance.job.available)}</DetailRow>
+              <DetailRow label="Customer Paid">{formatNairaAmount(advance.job.paid)}</DetailRow>
+              <DetailRow label="Advanced Before">{formatNairaAmount(advance.job.released)}</DetailRow>
+              <DetailRow label="Limit Left (Half of What Was Paid)">{formatNairaAmount(advance.job.available)}</DetailRow>
             </div>
             <AdvanceAcknowledgement text={advance.customer_acknowledgement} at={advance.customer_acknowledged_at} />
           </>
@@ -55,7 +55,7 @@ const ReleaseDialog = ({ advance, onOpenChange }: ReleaseDialogProps) => {
             pendingText="Releasing…"
             onClick={() => advance && mutate(advance.id, { onSettled: () => onOpenChange(false) })}
           >
-            Release advance
+            Release Advance
           </SubmitButton>
         </DialogFooter>
       </DialogContent>

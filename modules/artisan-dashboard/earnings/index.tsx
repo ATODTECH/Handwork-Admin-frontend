@@ -49,7 +49,7 @@ const BankAccountCard = ({ wallet, onChange }: { wallet: Wallet, onChange: () =>
             {wallet.bank.verified ? (
               <>
                 <BadgeCheck className="size-3.5 text-hw-text-green-solid" />
-                Confirmed with your bank
+                Confirmed with Your Bank
               </>
             ) : (
               "We'll confirm it with your bank when you first withdraw."
@@ -101,7 +101,7 @@ const ArtisanEarnings = () => {
           loading={isPending}
         />
         <StatCard
-          label="Total earned"
+          label="Total Earned"
           value={wallet && formatNairaAmount(wallet.total_earned)}
           hint="After our 10% fee"
           icon={PiggyBank}
@@ -120,7 +120,7 @@ const ArtisanEarnings = () => {
             empty={
               <EmptyState
                 icon={WalletIcon}
-                title="No earnings yet"
+                title="No Earnings Yet"
                 description="When a customer confirms a job is done, your share appears here."
               />
             }
@@ -143,12 +143,12 @@ const ArtisanEarnings = () => {
       <Dialog open={dialog === "bank"} onOpenChange={closeDialog}>
         <DialogContent className="sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>{wallet?.bank ? "Change payout account" : "Add payout account"}</DialogTitle>
+            <DialogTitle>{wallet?.bank ? "Change Payout Account" : "Add Payout Account"}</DialogTitle>
             <DialogDescription>We check the account with your bank before saving it.</DialogDescription>
           </DialogHeader>
           <BankAccountForm
             bankId={wallet?.bank?.id}
-            submitLabel="Save account"
+            submitLabel="Save Account"
             onSaved={() => setDialog(null)}
           />
         </DialogContent>

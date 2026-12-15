@@ -34,7 +34,7 @@ export const bookingColumns = ({ onView, onResolve }: BookingTableActions) =>
     }),
     column.display({
       id: "people",
-      header: "Customer → artisan",
+      header: "Customer → Artisan",
       meta: { cellClassName: "text-hw-grey-700" },
       cell: ({ row: { original } }) => (
         <div className="flex min-w-0 flex-col">
@@ -58,7 +58,7 @@ export const bookingColumns = ({ onView, onResolve }: BookingTableActions) =>
     }),
     column.display({
       id: "scheduled",
-      header: "Job date",
+      header: "Job Date",
       meta: { cellClassName: "text-hw-grey-700" },
       cell: ({ row: { original } }) => formatSchedule(original.scheduled_date, original.scheduled_time),
     }),

@@ -174,16 +174,16 @@ export const filterByGroup = (bookings: Booking[], group: BookingGroup | "all") 
 /** The same statuses in staff's words, for the admin console */
 const STAFF_LABELS: Record<BookingStatus, string> = {
   Pending: "Requested",
-  Accepted: "Awaiting payment",
+  Accepted: "Awaiting Payment",
   Declined: "Declined",
   Cancelled: "Cancelled",
-  Paid: "Paid, held",
-  "Deposit Paid": "Deposit paid",
-  "In Progress": "In progress",
-  Completed: "Awaiting confirmation",
-  Disputed: "Problem reported",
-  Released: "Artisan paid",
-  "Paid in Full": "Artisan paid",
+  Paid: "Paid, Held",
+  "Deposit Paid": "Deposit Paid",
+  "In Progress": "In Progress",
+  Completed: "Awaiting Confirmation",
+  Disputed: "Problem Reported",
+  Released: "Artisan Paid",
+  "Paid in Full": "Artisan Paid",
   Refunded: "Refunded",
 }
 
@@ -273,8 +273,8 @@ export const scheduleDays = (bookings: Booking[], today: string): ScheduleDay[] 
     const date = booking.scheduled_date
     const key = !date ? "unscheduled" : date < today ? "overdue" : date
     const title =
-      key === "unscheduled" ? "Date to be agreed"
-      : key === "overdue" ? "Past their date"
+      key === "unscheduled" ? "Date to Be Agreed"
+      : key === "overdue" ? "Past Their Date"
       : key === today ? `Today, ${formatSchedule(key)}`
       : key === tomorrow ? `Tomorrow, ${formatSchedule(key)}`
       : formatSchedule(key)

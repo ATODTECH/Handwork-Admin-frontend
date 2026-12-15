@@ -71,7 +71,7 @@ const ServicesIndex = () => {
         action={
           <Button onClick={() => setEditing({ service: null })} disabled={categories.isPending || categories.isError}>
             <Plus data-icon="inline-start" />
-            Add a service
+            Add a Service
           </Button>
         }
       />
@@ -159,7 +159,7 @@ const ServicesIndex = () => {
                 })
               }}
             >
-              Delete service
+              Delete Service
             </SubmitButton>
           </DialogFooter>
         </DialogContent>

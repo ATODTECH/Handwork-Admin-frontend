@@ -18,9 +18,9 @@ import type { SupportFilter, TicketForStaff } from "@/types/admin/support"
 import TicketSheet from "./ticket-sheet"
 
 const TABS: { value: SupportFilter, label: string }[] = [
-  { value: "open", label: "Waiting on us" },
-  { value: "mine", label: "Assigned to me" },
-  { value: "waiting", label: "Waiting on them" },
+  { value: "open", label: "Waiting on Us" },
+  { value: "mine", label: "Assigned to Me" },
+  { value: "waiting", label: "Waiting on Them" },
   { value: "resolved", label: "Resolved" },
 ]
 
@@ -106,13 +106,13 @@ const SupportInboxIndex = () => {
         {list.isPending ? (
           <ListSkeleton rows={5} />
         ) : list.isError ? (
-          <EmptyState icon={Headset} title="Couldn't load support requests" description="Check your connection and try again." action={<Button onClick={() => list.refetch()}>Try again</Button>} />
+          <EmptyState icon={Headset} title="Couldn't Load Support Requests" description="Check your connection and try again." action={<Button onClick={() => list.refetch()}>Try Again</Button>} />
         ) : tickets.length ? (
           <ul className="-mx-2 flex flex-col divide-y divide-hw-border">
             {tickets.map((ticket) => <TicketRow key={ticket.id} ticket={ticket} onOpen={() => setOpenId(ticket.id)} />)}
           </ul>
         ) : (
-          <EmptyState icon={Headset} title={query.trim() ? "No matches" : "All clear"} description={query.trim() ? "No requests match your search." : EMPTY[status]} />
+          <EmptyState icon={Headset} title={query.trim() ? "No Matches" : "All Clear"} description={query.trim() ? "No requests match your search." : EMPTY[status]} />
         )}
       </SectionCard>
       <TicketSheet ticketId={openId} onOpenChange={(open) => !open && setOpenId(null)} />

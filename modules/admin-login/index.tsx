@@ -33,7 +33,7 @@ const AdminLogin = () => {
         <LogoIndex className="h-16" />
         <Card className="w-full">
           <CardHeader>
-            <CardTitle className="text-xl text-hw-grey-900">Sign in to Admin</CardTitle>
+            <CardTitle className="text-xl text-hw-grey-900">Sign In to Admin</CardTitle>
             <CardDescription>Enter your admin email and password to continue.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -61,7 +61,7 @@ const AdminLogin = () => {
                   {...formik.getFieldProps("password")}
                 />
                 <SubmitButton pending={isPending} pendingText="Signing in…" className="w-full">
-                  Sign in
+                  Sign In
                 </SubmitButton>
               </FieldGroup>
             </form>

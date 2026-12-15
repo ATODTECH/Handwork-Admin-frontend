@@ -38,8 +38,8 @@ const API_FIELDS: Record<string, keyof AssignValues> = {
 }
 
 const MODES = [
-  { value: "existing" as const, label: "A service we have", description: "It was listed, or close enough" },
-  { value: "new" as const, label: "A new service", description: "Add it to our list now" },
+  { value: "existing" as const, label: "A Service We Have", description: "It was listed, or close enough" },
+  { value: "new" as const, label: "A New Service", description: "Add it to our list now" },
 ]
 
 const schema = Yup.object({
@@ -119,7 +119,7 @@ const AssignServiceDialog = ({ request, open, onOpenChange }: AssignServiceDialo
       <DialogContent className="sm:max-w-lg">
         <form noValidate onSubmit={formik.handleSubmit} className="flex flex-col gap-5">
           <DialogHeader>
-            <DialogTitle>Move to a listed service</DialogTitle>
+            <DialogTitle>Move to a Listed Service</DialogTitle>
             <DialogDescription>
               {request.customer.name} asked for &ldquo;{request.custom_service}&rdquo;. Once it&apos;s on a listed service, artisans who
               offer that service can find it and are told about it.
@@ -149,7 +149,7 @@ const AssignServiceDialog = ({ request, open, onOpenChange }: AssignServiceDialo
             />
           ) : (
             <>
-              <FormField {...textFieldProps(formik, "name")} label="Service name" placeholder="e.g. Pool Cleaning" maxLength={80} />
+              <FormField {...textFieldProps(formik, "name")} label="Service Name" placeholder="e.g. Pool Cleaning" maxLength={80} />
               <TextareaField
                 {...textFieldProps(formik, "description")}
                 label="Description (optional)"
@@ -196,7 +196,7 @@ const AssignServiceDialog = ({ request, open, onOpenChange }: AssignServiceDialo
 
           <DialogFooter>
             <Button type="button" variant="outline" disabled={isSubmitting} onClick={() => close(false)}>Cancel</Button>
-            <SubmitButton pending={isSubmitting} pendingText="Moving…">Move request</SubmitButton>
+            <SubmitButton pending={isSubmitting} pendingText="Moving…">Move Request</SubmitButton>
           </DialogFooter>
         </form>
       </DialogContent>

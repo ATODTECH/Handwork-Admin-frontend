@@ -24,11 +24,11 @@ const RejectDialog = ({ artisan, onOpenChange, onRejected }: RejectDialogProps) 
     <ReasonDialog
       open={artisan !== null}
       onOpenChange={onOpenChange}
-      title={`Request changes from ${artisan?.name ?? ""}`}
+      title={`Request Changes from ${artisan?.name ?? ""}`}
       description="They won't appear to customers until approved. We'll send them this reason by email and in the app."
       quickReasons={QUICK_REASONS}
       placeholder="e.g. The ID photo is blurry. Please upload a clearer photo of your driver's licence."
-      submitLabel="Request changes"
+      submitLabel="Request Changes"
       pending={isPending}
       onSubmit={(reason, done) =>
         artisan &&

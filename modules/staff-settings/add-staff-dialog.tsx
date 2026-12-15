@@ -86,13 +86,13 @@ const AddForm = ({ onCreated, onCancel }: { onCreated: (staff: CreatedStaff) => 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <DialogHeader>
-        <DialogTitle>Add a staff member</DialogTitle>
+        <DialogTitle>Add a Staff Member</DialogTitle>
         <DialogDescription>They get an email with a temporary password to sign in to the admin console.</DialogDescription>
       </DialogHeader>
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField name="new-first-name" label="First name" value={values.first_name} onChange={set("first_name")} error={errors.first_name} touched={touched || !!apiError} />
-        <FormField name="new-last-name" label="Last name" value={values.last_name} onChange={set("last_name")} />
-        <FormField name="new-email" label="Work email" type="email" value={values.email} onChange={set("email")} error={errors.email} touched={touched || !!apiError} />
+        <FormField name="new-first-name" label="First Name" value={values.first_name} onChange={set("first_name")} error={errors.first_name} touched={touched || !!apiError} />
+        <FormField name="new-last-name" label="Last Name" value={values.last_name} onChange={set("last_name")} />
+        <FormField name="new-email" label="Work Email" type="email" value={values.email} onChange={set("email")} error={errors.email} touched={touched || !!apiError} />
         <FormField name="new-phone" label="Phone" type="tel" value={values.contact} onChange={set("contact")} error={errors.contact} touched={touched || !!apiError} />
       </div>
       <ChoiceCardGroup name="new-role" legend="Role" options={ROLE_OPTIONS} value={values.role} onValueChange={(role) => setValues({ ...values, role })} disabled={create.isPending} />
@@ -107,7 +107,7 @@ const AddForm = ({ onCreated, onCancel }: { onCreated: (staff: CreatedStaff) => 
           Cancel
         </Button>
         <SubmitButton pending={create.isPending} pendingText="Adding…" size="default">
-          Add staff member
+          Add Staff Member
         </SubmitButton>
       </DialogFooter>
     </form>

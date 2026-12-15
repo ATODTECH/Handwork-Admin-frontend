@@ -31,7 +31,7 @@ interface BankAccountFormProps {
  * Where an artisan's earnings are paid. The API checks the account with Paystack and takes the
  * holder's name from the bank, so only the bank and account number are asked for.
  */
-export const BankAccountForm = ({ bankId, submitLabel = "Finish setup", pendingLabel = "Checking your account…", onSaved }: BankAccountFormProps) => {
+export const BankAccountForm = ({ bankId, submitLabel = "Finish Setup", pendingLabel = "Checking Your Account…", onSaved }: BankAccountFormProps) => {
   const add = useSaveBankDetails()
   const change = useUpdateBankDetails()
   const { mutateAsync, error, isPending } = bankId ? change : add
@@ -75,7 +75,7 @@ export const BankAccountForm = ({ bankId, submitLabel = "Finish setup", pendingL
 
       <FormField
         {...textFieldProps(formik, "accountNumber", { digits: true })}
-        label="Account number"
+        label="Account Number"
         placeholder="10-digit NUBAN"
         maxLength={10}
         description="We'll confirm the account name with your bank. Use an account in your own name."

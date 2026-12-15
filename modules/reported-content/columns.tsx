@@ -14,7 +14,7 @@ const capitalise = (text: string) => text.charAt(0).toUpperCase() + text.slice(1
 
 /** One line saying what was reported, as it is now */
 export const targetSummary = ({ target, target_type, reported_user }: ReportForStaff) => {
-  if (target_type === "USER") return reported_user ? reported_user.name : "Deleted account"
+  if (target_type === "USER") return reported_user ? reported_user.name : "Deleted Account"
   if (!target) return `${capitalise(TARGET_NOUNS[target_type])} no longer exists`
   switch (target.kind) {
     case "REQUEST":
@@ -63,7 +63,7 @@ export const reportColumns = ({ onView, onResolve }: ReportTableActions) =>
     }),
     column.display({
       id: "people",
-      header: "Reporter → reported",
+      header: "Reporter → Reported",
       meta: { cellClassName: "text-hw-grey-700" },
       cell: ({ row: { original } }) => (
         <div className="flex min-w-0 flex-col">

@@ -14,9 +14,9 @@ import type { IdDocumentType } from "@/types/account/artisan"
 import StepForm from "@/components/form/step-form"
 
 const DOCUMENT_TYPES: ChoiceOption<IdDocumentType>[] = [
-  { value: "NIN", label: "NIN slip or card", icon: ScanFace },
-  { value: "DL", label: "Driver's licence", icon: CreditCard },
-  { value: "PSP", label: "International passport", icon: IdCard },
+  { value: "NIN", label: "NIN Slip or Card", icon: ScanFace },
+  { value: "DL", label: "Driver's Licence", icon: CreditCard },
+  { value: "PSP", label: "International Passport", icon: IdCard },
 ]
 
 const API_FIELDS: Record<string, keyof IdentityFormValues> = {
@@ -46,7 +46,7 @@ const IdentityStep = () => {
     <StepForm
       onSubmit={formik.handleSubmit}
       pending={isPending}
-      submitLabel="Save and continue"
+      submitLabel="Save and Continue"
       pendingLabel="Uploading…"
       formError={formLevelError(error, API_FIELDS)}
     >
@@ -69,7 +69,7 @@ const IdentityStep = () => {
 
       <ImageDropzone
         {...fieldState(formik, "document")}
-        label="Photo or document of your ID"
+        label="Photo or Document of Your ID"
         description="A photo, or a PDF or Word file such as your NIN slip. Make sure the text is readable."
         files={formik.values.document ? [formik.values.document] : []}
         onFilesChange={([file]) => formik.setFieldValue("document", file ?? null)}

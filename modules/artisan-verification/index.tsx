@@ -15,10 +15,10 @@ import ReviewSheet from "./review-sheet"
 const PAGE_SIZE = 10
 
 const TABS: { value: ArtisanReviewFilter, label: string }[] = [
-  { value: "pending", label: "Awaiting review" },
+  { value: "pending", label: "Awaiting Review" },
   { value: "approved", label: "Approved" },
-  { value: "rejected", label: "Changes requested" },
-  { value: "incomplete", label: "Still onboarding" },
+  { value: "rejected", label: "Changes Requested" },
+  { value: "incomplete", label: "Still Onboarding" },
 ]
 
 const EMPTY: Record<ArtisanReviewFilter, string> = {

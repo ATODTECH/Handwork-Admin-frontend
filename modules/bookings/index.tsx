@@ -16,12 +16,12 @@ import ResolveDialog from "./resolve-dialog"
 const PAGE_SIZE = 10
 
 const TABS: { value: BookingFilter, label: string }[] = [
-  { value: "disputed", label: "Problems reported" },
+  { value: "disputed", label: "Problems Reported" },
   { value: "requested", label: "Requested" },
-  { value: "awaiting_payment", label: "Awaiting payment" },
-  { value: "in_progress", label: "Paid and in progress" },
+  { value: "awaiting_payment", label: "Awaiting Payment" },
+  { value: "in_progress", label: "Paid and In Progress" },
   { value: "done", label: "Done" },
-  { value: "closed", label: "Declined or cancelled" },
+  { value: "closed", label: "Declined or Cancelled" },
 ]
 
 const EMPTY: Record<BookingFilter, string> = {

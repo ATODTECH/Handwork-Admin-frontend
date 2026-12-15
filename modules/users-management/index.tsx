@@ -85,7 +85,7 @@ const UserManagementIndex = () => {
         description={heading?.description ?? "Every customer, artisan and staff account."}
         action={
           <Button variant="outline" render={<Link href={ROUTES.artisans} />} nativeButton={false}>
-            Review artisans
+            Review Artisans
           </Button>
         }
       />
@@ -154,7 +154,7 @@ const UserManagementIndex = () => {
         description={`They won't be able to sign in, and we'll email them this reason. You can undo this later.${deactivating ? deactivateWarning(deactivating) : ""}`}
         quickReasons={QUICK_REASONS}
         placeholder="Why is this account being deactivated?"
-        submitLabel="Deactivate account"
+        submitLabel="Deactivate Account"
         pending={isPending}
         onSubmit={(reason, done) => {
           if (!deactivating) return

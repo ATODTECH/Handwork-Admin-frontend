@@ -57,7 +57,7 @@ const PhotoAndName = ({ me }: { me: StaffMember }) => {
         />
         <Button type="button" variant="outline" size="sm" className="w-fit" disabled={update.isPending} onClick={() => input.current?.click()}>
           {update.isPending ? <Spinner data-icon="inline-start" /> : <Camera data-icon="inline-start" />}
-          {me.profile_image ? "Change photo" : "Add a photo"}
+          {me.profile_image ? "Change Photo" : "Add a Photo"}
         </Button>
         {photoError && <p role="alert" className="text-xs text-destructive">{photoError}</p>}
       </div>
@@ -87,14 +87,14 @@ const DetailsForm = ({ me }: { me: StaffMember }) => {
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
-        <FormField name="first_name" label="First name" value={values.first_name} onChange={set("first_name")} error={errors.first_name ?? apiErrors.first_name?.[0]} touched={touched || !!apiErrors.first_name} maxLength={250} />
-        <FormField name="last_name" label="Last name" value={values.last_name} onChange={set("last_name")} maxLength={250} />
+        <FormField name="first_name" label="First Name" value={values.first_name} onChange={set("first_name")} error={errors.first_name ?? apiErrors.first_name?.[0]} touched={touched || !!apiErrors.first_name} maxLength={250} />
+        <FormField name="last_name" label="Last Name" value={values.last_name} onChange={set("last_name")} maxLength={250} />
         <FormField name="contact" label="Phone" type="tel" value={values.contact} onChange={set("contact")} error={errors.contact ?? apiErrors.contact?.[0]} touched={touched || !!apiErrors.contact} />
         <FormField name="email" label="Email" value={me.email} disabled description="You sign in with this. Ask an admin if it needs to change." />
       </div>
       <div className="flex justify-end">
         <SubmitButton pending={update.isPending} pendingText="Saving…" size="default" disabled={!changed}>
-          Save changes
+          Save Changes
         </SubmitButton>
       </div>
     </form>
@@ -135,9 +135,9 @@ const PasswordForm = () => {
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <div className="grid gap-5 sm:grid-cols-3">
-        <PasswordField name="current_password" label="Current password" autoComplete="current-password" value={current} onChange={(event) => setCurrent(event.target.value)} error={errors.current} touched={touched || !!apiError} />
-        <PasswordField name="new_password" label="New password" autoComplete="new-password" value={next} onChange={(event) => setNext(event.target.value)} error={errors.next} touched={touched || !!apiError} />
-        <PasswordField name="confirm_password" label="Repeat new password" autoComplete="new-password" value={confirm} onChange={(event) => setConfirm(event.target.value)} error={errors.confirm} touched={touched} />
+        <PasswordField name="current_password" label="Current Password" autoComplete="current-password" value={current} onChange={(event) => setCurrent(event.target.value)} error={errors.current} touched={touched || !!apiError} />
+        <PasswordField name="new_password" label="New Password" autoComplete="new-password" value={next} onChange={(event) => setNext(event.target.value)} error={errors.next} touched={touched || !!apiError} />
+        <PasswordField name="confirm_password" label="Repeat New Password" autoComplete="new-password" value={confirm} onChange={(event) => setConfirm(event.target.value)} error={errors.confirm} touched={touched} />
       </div>
       {formError && (
         <p role="alert" className="flex items-center gap-2 text-sm text-destructive">
@@ -147,7 +147,7 @@ const PasswordForm = () => {
       )}
       <div className="flex justify-end">
         <SubmitButton pending={change.isPending} pendingText="Changing…" size="default">
-          Change password
+          Change Password
         </SubmitButton>
       </div>
     </form>
@@ -157,7 +157,7 @@ const PasswordForm = () => {
 /** The signed-in staff member's own details and password */
 const ProfilePanel = ({ me }: { me: StaffMember }) => (
   <div className="flex flex-col gap-6">
-    <SectionCard title="Your details" description="Your name shows to other staff, for example on settled problems and reports.">
+    <SectionCard title="Your Details" description="Your name shows to other staff, for example on settled problems and reports.">
       <div className="flex flex-col gap-6">
         <PhotoAndName me={me} />
         <DetailsForm key={`${me.first_name}|${me.last_name}|${me.contact}`} me={me} />

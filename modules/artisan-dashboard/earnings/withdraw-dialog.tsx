@@ -57,7 +57,7 @@ const WithdrawDialog = ({ open, onOpenChange, available, minimum, bank }: Withdr
       <DialogContent className="sm:max-w-md">
         <form onSubmit={formik.handleSubmit} noValidate className="flex flex-col gap-5">
           <DialogHeader>
-            <DialogTitle>Withdraw to your bank</DialogTitle>
+            <DialogTitle>Withdraw to Your Bank</DialogTitle>
             <DialogDescription>
               You have {formatNairaAmount(available)} available. Our team reviews withdrawals, usually within one working day,
               then the money is sent to your account.
@@ -70,7 +70,7 @@ const WithdrawDialog = ({ open, onOpenChange, available, minimum, bank }: Withdr
             startAddon={<span className="text-hw-grey-700">₦</span>}
             endAddon={
               <Button type="button" variant="link" size="sm" className="h-auto px-0" onClick={() => formik.setFieldValue("amount", String(Math.floor(available)))}>
-                Withdraw all
+                Withdraw All
               </Button>
             }
             disabled={isPending}
@@ -91,7 +91,7 @@ const WithdrawDialog = ({ open, onOpenChange, available, minimum, bank }: Withdr
               Cancel
             </Button>
             <SubmitButton pending={isPending} pendingText="Requesting…" size="default">
-              Request withdrawal
+              Request Withdrawal
             </SubmitButton>
           </DialogFooter>
         </form>

@@ -24,7 +24,7 @@ interface LocationStepProps {
 }
 
 /** Step 2: where the artisan is based. Also used on the dashboard by artisans who signed up without one */
-const LocationStep = ({ submitLabel = "Save and continue" }: LocationStepProps) => {
+const LocationStep = ({ submitLabel = "Save and Continue" }: LocationStepProps) => {
   const { mutateAsync, error, isPending } = useSaveLocation()
 
   const formik = useFormik<LocationFormValues>({
@@ -44,7 +44,7 @@ const LocationStep = ({ submitLabel = "Save and continue" }: LocationStepProps) 
       onSubmit={formik.handleSubmit}
       pending={isPending}
       submitLabel={submitLabel}
-      pendingLabel="Saving your location…"
+      pendingLabel="Saving Your Location…"
       formError={formLevelError(error, API_FIELDS)}
     >
       <div className="grid gap-6 sm:grid-cols-2">
@@ -59,7 +59,7 @@ const LocationStep = ({ submitLabel = "Save and continue" }: LocationStepProps) 
         />
         <FormField
           {...textFieldProps(formik, "city")}
-          label="City or area"
+          label="City or Area"
           placeholder="e.g. Ikeja"
           maxLength={40}
           autoComplete="address-level2"

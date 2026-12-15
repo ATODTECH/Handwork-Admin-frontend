@@ -20,7 +20,7 @@ export const WidgetError = ({ message, onRetry, isRetrying = false, className }:
       className="inline-flex items-center gap-1.5 rounded-lg border border-ink-border bg-neutral-white px-3 py-1.5 text-xs font-semibold text-brand outline-none hover:bg-brand-surface-subtle focus-visible:ring-2 focus-visible:ring-brand/40 disabled:opacity-60"
     >
       <RotateCw className={cn("h-3.5 w-3.5", isRetrying && "animate-spin")} aria-hidden />
-      {isRetrying ? "Retrying" : "Try again"}
+      {isRetrying ? "Retrying" : "Try Again"}
     </button>
   </div>
 )

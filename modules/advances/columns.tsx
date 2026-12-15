@@ -60,7 +60,7 @@ export const advanceColumns = ({ onRelease, onReject }: AdvanceActions) =>
           {original.note && <CellNote>{original.note}</CellNote>}
           {getValue() === "RELEASED" && (
             <CellNote>
-              {original.sent_to_bank ? "Sent to their bank" : "Added to their balance"}
+              {original.sent_to_bank ? "Sent to Their Bank" : "Added to Their Balance"}
               {original.reviewed_by && ` · by ${original.reviewed_by}`}
             </CellNote>
           )}

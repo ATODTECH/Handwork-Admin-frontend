@@ -67,7 +67,7 @@ const ServiceForm = ({ service, categories, onClose }: ServiceFormProps) => {
   return (
     <form noValidate onSubmit={formik.handleSubmit} className="flex flex-col gap-5">
       <DialogHeader>
-        <DialogTitle>{service ? `Edit ${service.name}` : "Add a service"}</DialogTitle>
+        <DialogTitle>{service ? `Edit ${service.name}` : "Add a Service"}</DialogTitle>
         <DialogDescription>Artisans choose from these when they sign up, and customers book them.</DialogDescription>
       </DialogHeader>
 
@@ -88,7 +88,7 @@ const ServiceForm = ({ service, categories, onClose }: ServiceFormProps) => {
 
       <DialogFooter>
         <Button type="button" variant="outline" onClick={onClose} disabled={isPending}>Cancel</Button>
-        <SubmitButton size="default" pending={isPending} pendingText="Saving…">{service ? "Save changes" : "Add service"}</SubmitButton>
+        <SubmitButton size="default" pending={isPending} pendingText="Saving…">{service ? "Save Changes" : "Add Service"}</SubmitButton>
       </DialogFooter>
     </form>
   )

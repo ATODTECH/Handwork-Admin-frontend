@@ -42,7 +42,7 @@ const artisanNav = (unread: number, supportUnread: number): DashboardNavGroup[] 
     items: [
       { title: "Refer & Earn", href: ACCOUNT_ROUTES.artisanRefer, icon: Gift },
       { title: "Profile & Settings", href: ACCOUNT_ROUTES.artisanSettings, icon: UserRoundCog },
-      { title: "Help & Support", href: ACCOUNT_ROUTES.artisanSupport, icon: LifeBuoy, badge: supportUnread, badgeLabel: "New replies" },
+      { title: "Help & Support", href: ACCOUNT_ROUTES.artisanSupport, icon: LifeBuoy, badge: supportUnread, badgeLabel: "New Replies" },
     ],
   },
 ]

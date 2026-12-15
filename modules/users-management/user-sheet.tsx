@@ -12,7 +12,7 @@ import { ROUTES } from "@/lib/routes"
 import Link from "next/link"
 import type { AdminUser } from "@/types/admin/users"
 
-const REVIEW_LABEL = { PENDING: "Not approved yet", APPROVED: "Approved", REJECTED: "Changes requested" } as const
+const REVIEW_LABEL = { PENDING: "Not Approved Yet", APPROVED: "Approved", REJECTED: "Changes Requested" } as const
 
 const roleLabel = ({ is_staff, role }: AdminUser) => (is_staff ? "Staff" : role === "ARTISAN" ? "Artisan" : "Customer")
 
@@ -43,12 +43,12 @@ const UserSheet = ({ user, onOpenChange, onDeactivate }: UserSheetProps) => {
 
           <DetailSection title="Account">
             <DetailRow label="Joined">{formatActivityDate(user.date_joined)}</DetailRow>
-            <DetailRow label="Last signed in">{user.last_login ? formatActivityDate(user.last_login) : "No record"}</DetailRow>
+            <DetailRow label="Last Signed In">{user.last_login ? formatActivityDate(user.last_login) : "No record"}</DetailRow>
             <DetailRow label="Bookings">{user.bookings}</DetailRow>
-            <DetailRow label="Open bookings">{user.open_bookings}</DetailRow>
+            <DetailRow label="Open Bookings">{user.open_bookings}</DetailRow>
           </DetailSection>
 
-          <DetailSection title="Contact and location">
+          <DetailSection title="Contact and Location">
             <DetailRow label="Email">{user.email}</DetailRow>
             <DetailRow label="Phone">{user.contact}</DetailRow>
             <DetailRow label="Address">{user.address}</DetailRow>
@@ -61,7 +61,7 @@ const UserSheet = ({ user, onOpenChange, onDeactivate }: UserSheetProps) => {
               <DetailRow label="Review">{REVIEW_LABEL[user.verification_status]}</DetailRow>
               <DetailRow label="Wallet">{formatNairaAmount(user.wallet_balance)}</DetailRow>
               <Button variant="outline" className="mt-3 w-full" render={<Link href={ROUTES.artisans} />} nativeButton={false}>
-                Open artisan reviews
+                Open Artisan Reviews
               </Button>
             </DetailSection>
           )}
@@ -72,7 +72,7 @@ const UserSheet = ({ user, onOpenChange, onDeactivate }: UserSheetProps) => {
             <div className="pt-5">
               {user.is_active ? (
                 <Button variant="destructive" className="w-full" onClick={() => onDeactivate(user)}>
-                  Deactivate account
+                  Deactivate Account
                 </Button>
               ) : (
                 <SubmitButton
@@ -83,7 +83,7 @@ const UserSheet = ({ user, onOpenChange, onDeactivate }: UserSheetProps) => {
                   pendingText="Reactivating…"
                   onClick={() => reactivate(user.id, { onSuccess: () => onOpenChange(false) })}
                 >
-                  Reactivate account
+                  Reactivate Account
                 </SubmitButton>
               )}
             </div>

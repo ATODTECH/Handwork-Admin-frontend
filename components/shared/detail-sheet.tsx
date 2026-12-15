@@ -19,7 +19,7 @@ export const DetailSheet = ({ open, onOpenChange, title, children, className }: 
   <Sheet open={open} onOpenChange={onOpenChange}>
     <SheetContent side="right" className={cn("w-full gap-0 bg-hw-base-white p-0 sm:max-w-105", className)}>
       <SheetHeader className="px-6 py-5 border-b border-b-hw-grey-200">
-        <SheetTitle className="text-lg font-semibold text-hw-grey-900">{title} details</SheetTitle>
+        <SheetTitle className="text-lg font-semibold text-hw-grey-900">{title} Details</SheetTitle>
       </SheetHeader>
       <div className="flex flex-1 flex-col gap-y-7 overflow-y-auto px-6 py-5 scrollbar-thin">{children}</div>
     </SheetContent>

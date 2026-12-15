@@ -19,7 +19,7 @@ const PAGE_SIZE = 10
 
 const TABS: { value: ReportFilter, label: string }[] = [
   { value: "open", label: "Open" },
-  { value: "actioned", label: "Action taken" },
+  { value: "actioned", label: "Action Taken" },
   { value: "dismissed", label: "Dismissed" },
 ]
 

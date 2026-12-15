@@ -48,7 +48,7 @@ export const payoutColumns = ({ onApprove, onReject, canCheck = false }: PayoutA
     }),
     column.display({
       id: "account",
-      header: "Bank account",
+      header: "Bank Account",
       meta: { cellClassName: "text-hw-grey-700" },
       cell: ({ row: { original } }) => (
         <div className="flex min-w-0 flex-col">

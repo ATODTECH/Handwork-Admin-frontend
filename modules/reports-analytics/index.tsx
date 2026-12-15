@@ -31,12 +31,12 @@ const numbers = (values: (string | number)[]) => values.map((value) => Number(va
 const Headlines = ({ data, period }: { data: Analytics, period: string }) => {
   const { totals: now, previous: before } = data
   const tiles = [
-    { label: "Our fees", value: formatNairaAmount(now.fees), current: Number(now.fees), prior: Number(before.fees), icon: HandCoins, tone: "brand" as const },
-    { label: "Job value released", value: formatNairaAmount(now.job_value), current: Number(now.job_value), prior: Number(before.job_value), icon: ReceiptText, tone: "info" as const },
+    { label: "Our Fees", value: formatNairaAmount(now.fees), current: Number(now.fees), prior: Number(before.fees), icon: HandCoins, tone: "brand" as const },
+    { label: "Job Value Released", value: formatNairaAmount(now.job_value), current: Number(now.job_value), prior: Number(before.job_value), icon: ReceiptText, tone: "info" as const },
     { label: "Bookings", value: count(now.bookings), current: now.bookings, prior: before.bookings, icon: BriefcaseBusiness, tone: "info" as const },
-    { label: "Jobs completed", value: count(now.completed), current: now.completed, prior: before.completed, icon: BadgeCheck, tone: "success" as const },
-    { label: "New customers", value: count(now.new_customers), current: now.new_customers, prior: before.new_customers, icon: UserPlus, tone: "neutral" as const },
-    { label: "New artisans", value: count(now.new_artisans), current: now.new_artisans, prior: before.new_artisans, icon: Wrench, tone: "neutral" as const },
+    { label: "Jobs Completed", value: count(now.completed), current: now.completed, prior: before.completed, icon: BadgeCheck, tone: "success" as const },
+    { label: "New Customers", value: count(now.new_customers), current: now.new_customers, prior: before.new_customers, icon: UserPlus, tone: "neutral" as const },
+    { label: "New Artisans", value: count(now.new_artisans), current: now.new_artisans, prior: before.new_artisans, icon: Wrench, tone: "neutral" as const },
   ]
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
@@ -63,25 +63,25 @@ const FunnelStep = ({ label, value, total }: { label: string, value: number, tot
 )
 
 const Funnel = ({ funnel }: { funnel: Analytics["funnel"] }) => (
-  <SectionCard title="From request to finished job" description="Requests posted in this period and how far they got.">
+  <SectionCard title="From Request to Finished Job" description="Requests posted in this period and how far they got.">
     {funnel.posted ? (
       <div className="flex flex-col gap-5">
         <ol className="flex flex-col gap-4">
           <FunnelStep label="Posted" value={funnel.posted} total={funnel.posted} />
-          <FunnelStep label="Got at least one offer" value={funnel.with_offer} total={funnel.posted} />
-          <FunnelStep label="Offer accepted" value={funnel.accepted} total={funnel.posted} />
-          <FunnelStep label="Job finished and paid" value={funnel.completed} total={funnel.posted} />
+          <FunnelStep label="Got at Least One Offer" value={funnel.with_offer} total={funnel.posted} />
+          <FunnelStep label="Offer Accepted" value={funnel.accepted} total={funnel.posted} />
+          <FunnelStep label="Job Finished and Paid" value={funnel.completed} total={funnel.posted} />
         </ol>
         <dl className="grid grid-cols-2 gap-3 border-t border-hw-border pt-4 text-sm">
           <div className="flex flex-col">
-            <dt className="text-xs text-hw-grey-500">Offers per request</dt>
+            <dt className="text-xs text-hw-grey-500">Offers per Request</dt>
             <dd className="font-medium text-hw-grey-900 tabular-nums">{funnel.average_offers}</dd>
           </div>
           <div className="flex flex-col">
-            <dt className="text-xs text-hw-grey-500">Typical wait for a first offer</dt>
+            <dt className="text-xs text-hw-grey-500">Typical Wait for a First Offer</dt>
             <dd className="font-medium text-hw-grey-900 tabular-nums">
               {funnel.median_hours_to_first_offer === null
-                ? "No offers yet"
+                ? "No Offers Yet"
                 : funnel.median_hours_to_first_offer < 1
                   ? "Under an hour"
                   : funnel.median_hours_to_first_offer < 48
@@ -99,17 +99,17 @@ const Funnel = ({ funnel }: { funnel: Analytics["funnel"] }) => (
 
 const Health = ({ totals }: { totals: Analytics["totals"] }) => {
   const rows = [
-    ["Paid to artisans", formatNairaAmount(totals.paid_to_artisans)],
+    ["Paid to Artisans", formatNairaAmount(totals.paid_to_artisans)],
     ["Refunds", totals.refunds ? `${formatCount(totals.refunds)} (${formatNairaAmount(totals.refunded_amount)})` : "None"],
-    ["Problems reported", formatCount(totals.problems_reported)],
-    ["Cancelled or declined", formatCount(totals.cancelled)],
-    ["Artisans approved", formatCount(totals.artisans_approved)],
-    ["Offers sent", formatCount(totals.offers)],
+    ["Problems Reported", formatCount(totals.problems_reported)],
+    ["Cancelled or Declined", formatCount(totals.cancelled)],
+    ["Artisans Approved", formatCount(totals.artisans_approved)],
+    ["Offers Sent", formatCount(totals.offers)],
     ["Reviews", totals.reviews ? `${formatCount(totals.reviews)} · ${totals.average_rating?.toFixed(1)} average` : "None"],
-    ["Reports from users", formatCount(totals.reports)],
+    ["Reports from Users", formatCount(totals.reports)],
   ]
   return (
-    <SectionCard title="Also in this period">
+    <SectionCard title="Also in This Period">
       <dl className="flex flex-col divide-y divide-hw-border">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-baseline justify-between gap-4 py-2 text-sm first:pt-0 last:pb-0">
@@ -124,7 +124,7 @@ const Health = ({ totals }: { totals: Analytics["totals"] }) => {
 
 const Leaders = ({ data }: { data: Analytics }) => (
   <div className="grid gap-6 lg:grid-cols-2">
-    <SectionCard title="Top categories" description="By bookings made in this period.">
+    <SectionCard title="Top Categories" description="By bookings made in this period.">
       {data.top_categories.length ? (
         <Table>
           <TableHeader>
@@ -132,7 +132,7 @@ const Leaders = ({ data }: { data: Analytics }) => (
               <TableHead>Category</TableHead>
               <TableHead className="text-right">Bookings</TableHead>
               <TableHead className="text-right">Requests</TableHead>
-              <TableHead className="text-right">Job value</TableHead>
+              <TableHead className="text-right">Job Value</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -150,15 +150,15 @@ const Leaders = ({ data }: { data: Analytics }) => (
         <p className="text-sm text-hw-grey-500">No bookings or requests yet in this period.</p>
       )}
     </SectionCard>
-    <SectionCard title="Top artisans" description="By the value of jobs released to them in this period.">
+    <SectionCard title="Top Artisans" description="By the value of jobs released to them in this period.">
       {data.top_artisans.length ? (
         <Table>
           <TableHeader>
             <TableRow>
               <TableHead>Artisan</TableHead>
               <TableHead className="text-right">Jobs</TableHead>
-              <TableHead className="text-right">Job value</TableHead>
-              <TableHead className="text-right">They earned</TableHead>
+              <TableHead className="text-right">Job Value</TableHead>
+              <TableHead className="text-right">They Earned</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -185,13 +185,13 @@ const MonthlyTable = ({ data }: { data: Analytics }) => (
     <TableHeader>
       <TableRow>
         <TableHead>Month</TableHead>
-        <TableHead className="text-right">Our fees</TableHead>
-        <TableHead className="text-right">Job value</TableHead>
+        <TableHead className="text-right">Our Fees</TableHead>
+        <TableHead className="text-right">Job Value</TableHead>
         <TableHead className="text-right">Bookings</TableHead>
         <TableHead className="text-right">Completed</TableHead>
         <TableHead className="text-right">Requests</TableHead>
-        <TableHead className="text-right">New customers</TableHead>
-        <TableHead className="text-right">New artisans</TableHead>
+        <TableHead className="text-right">New Customers</TableHead>
+        <TableHead className="text-right">New Artisans</TableHead>
       </TableRow>
     </TableHeader>
     <TableBody>
@@ -239,7 +239,7 @@ const ReportsIndex = () => {
         <FilterTabs label="Period" tabs={RANGES} value={`${range}`} onChange={(next) => setRange(Number(next) as AnalyticsRange)} className="w-fit" />
         <div className="flex items-center gap-2">
           <Button variant="outline" size="sm" disabled={!data} onClick={() => setAsTable((table) => !table)}>
-            {asTable ? "Show charts" : "Show as table"}
+            {asTable ? "Show Charts" : "Show as Table"}
           </Button>
           <Button
             size="sm"
@@ -257,9 +257,9 @@ const ReportsIndex = () => {
       ) : isError || !data ? (
         <EmptyState
           icon={ReceiptText}
-          title="Couldn't load the reports"
+          title="Couldn't Load the Reports"
           description="Check your connection and try again."
-          action={<Button onClick={() => refetch()}>Try again</Button>}
+          action={<Button onClick={() => refetch()}>Try Again</Button>}
         />
       ) : (
         <div className={isFetching ? "flex flex-col gap-6 opacity-60 transition-opacity" : "flex flex-col gap-6 transition-opacity"}>
@@ -269,15 +269,15 @@ const ReportsIndex = () => {
           <Headlines data={data} period={period} />
 
           {asTable ? (
-            <SectionCard title="Month by month" contentClassName="overflow-x-auto">
+            <SectionCard title="Month by Month" contentClassName="overflow-x-auto">
               <MonthlyTable data={data} />
             </SectionCard>
           ) : (
             <div className="grid gap-6 lg:grid-cols-2">
-              <SectionCard title="Our fees" description="10% of each job, counted when the artisan is paid.">
+              <SectionCard title="Our Fees" description="10% of each job, counted when the artisan is paid.">
                 <MonthlyChart
                   months={data.months}
-                  series={[{ key: "fees", label: "Our fees", values: numbers(data.series.fees) }]}
+                  series={[{ key: "fees", label: "Our Fees", values: numbers(data.series.fees) }]}
                   format={formatNairaAmount}
                   axisFormat={nairaAxis}
                   label="Our fees by month"
@@ -287,8 +287,8 @@ const ReportsIndex = () => {
                 <MonthlyChart
                   months={data.months}
                   series={[
-                    { key: "bookings", label: "Bookings made", values: data.series.bookings },
-                    { key: "completed", label: "Jobs completed", values: data.series.completed },
+                    { key: "bookings", label: "Bookings Made", values: data.series.bookings },
+                    { key: "completed", label: "Jobs Completed", values: data.series.completed },
                   ]}
                   format={count}
                   label="Bookings made and jobs completed by month"
@@ -305,10 +305,10 @@ const ReportsIndex = () => {
                   label="New customers and artisans by month"
                 />
               </SectionCard>
-              <SectionCard title="Requests posted" description="Customers asking for offers, each month.">
+              <SectionCard title="Requests Posted" description="Customers asking for offers, each month.">
                 <MonthlyChart
                   months={data.months}
-                  series={[{ key: "requests", label: "Requests posted", values: data.series.requests }]}
+                  series={[{ key: "requests", label: "Requests Posted", values: data.series.requests }]}
                   format={count}
                   label="Requests posted by month"
                 />
