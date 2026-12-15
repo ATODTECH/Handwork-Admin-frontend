@@ -14,7 +14,7 @@ const TakeTourButton = ({ role }: { role: "customer" | "artisan" }) => {
   return (
     <Button variant="outline" onClick={() => startProductTour(role === "artisan" ? ARTISAN_TOUR_ID : CUSTOMER_TOUR_ID)}>
       <Compass data-icon="inline-start" />
-      Take the tour
+      Take the Tour
     </Button>
   )
 }

@@ -11,9 +11,9 @@ import type { ReportStatus } from "@/types/account/reports"
 
 /** How a report's outcome reads to the person who sent it (staff notes stay private) */
 const OUTCOME: Record<ReportStatus, { label: string, tone: "warning" | "success" | "neutral" }> = {
-  OPEN: { label: "Being looked at", tone: "warning" },
-  ACTIONED: { label: "We took action", tone: "success" },
-  DISMISSED: { label: "Nothing against our rules", tone: "neutral" },
+  OPEN: { label: "Being Looked At", tone: "warning" },
+  ACTIONED: { label: "We Took Action", tone: "success" },
+  DISMISSED: { label: "Nothing Against Our Rules", tone: "neutral" },
 }
 
 /** Reports this person sent about accounts, requests, offers, messages, bookings or reviews; hidden while there are none */
@@ -21,7 +21,7 @@ const MyReports = () => {
   const { data = [] } = useMyReports()
   if (!data.length) return null
   return (
-    <SectionCard title="Your reports" description="What you've reported to our team, and what happened. We never tell anyone who reported them.">
+    <SectionCard title="Your Reports" description="What you've reported to our team, and what happened. We never tell anyone who reported them.">
       <ul className="flex flex-col divide-y divide-hw-border">
         {data.map((report) => (
           <li key={report.id} className="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0">

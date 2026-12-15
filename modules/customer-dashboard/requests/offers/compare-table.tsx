@@ -16,17 +16,17 @@ interface Row {
 // The same rows for every offer, so they can be weighed up line by line (BRD US-015)
 const ROWS: Row[] = [
   { label: "Price", value: (offer) => formatNairaAmount(offer.price) },
-  { label: "Price type", value: (offer) => (offer.is_estimate ? "Estimate" : "Final") },
-  { label: "Ready in", value: (offer) => completionLabel(offer.completion_days) },
+  { label: "Price Type", value: (offer) => (offer.is_estimate ? "Estimate" : "Final") },
+  { label: "Ready In", value: (offer) => completionLabel(offer.completion_days) },
   { label: "Materials", value: (offer) => includedLabel(offer.materials_included) },
   { label: "Labour", value: (offer) => includedLabel(offer.labour_included) },
-  { label: "Extra charges", value: (offer) => offer.additional_charges || "None stated", missing: (offer) => !offer.additional_charges },
+  { label: "Extra Charges", value: (offer) => offer.additional_charges || "None stated", missing: (offer) => !offer.additional_charges },
   { label: "Warranty", value: (offer) => offer.warranty || NOT_STATED, missing: (offer) => !offer.warranty },
-  { label: "Valid until", value: (offer) => validUntilLabel(offer.valid_until) },
+  { label: "Valid Until", value: (offer) => validUntilLabel(offer.valid_until) },
   { label: "Rating", value: (offer) => ratingLabel(offer.provider) },
-  { label: "Jobs done here", value: (offer) => String(offer.provider.completed_jobs) },
-  { label: "ID verified", value: (offer) => (offer.provider.verified ? "Yes" : "No") },
-  { label: "Based in", value: (offer) => formatLocation(offer.provider) ?? NOT_STATED, missing: (offer) => !formatLocation(offer.provider) },
+  { label: "Jobs Done Here", value: (offer) => String(offer.provider.completed_jobs) },
+  { label: "ID Verified", value: (offer) => (offer.provider.verified ? "Yes" : "No") },
+  { label: "Based In", value: (offer) => formatLocation(offer.provider) ?? NOT_STATED, missing: (offer) => !formatLocation(offer.provider) },
 ]
 
 interface CompareTableProps {

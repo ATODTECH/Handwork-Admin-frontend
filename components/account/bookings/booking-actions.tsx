@@ -33,14 +33,14 @@ const ConfirmDialog = ({ booking, open, onOpenChange }: { booking: Booking, open
           </DialogDescription>
         </DialogHeader>
         <p className="text-sm leading-relaxed text-hw-grey-700">
-          Something wrong? Choose <strong className="font-medium text-hw-grey-900">Report a problem</strong>
+          Something wrong? Choose <strong className="font-medium text-hw-grey-900">Report a Problem</strong>
           {releaseAt ? ` before ${RELEASE_DATE.format(releaseAt)}` : ""}, and we&apos;ll hold the payment while we sort it out.
           Otherwise we pay the artisan automatically then. You can also{" "}
           <Link href={ACCOUNT_ROUTES.customerSupport} className="font-medium text-hw-primary underline-offset-4 hover:underline">contact support</Link>.
         </p>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            Not yet
+            Not Yet
           </Button>
           <SubmitButton
             type="button"
@@ -79,8 +79,8 @@ const CancelDialog = ({ booking, open, onOpenChange }: { booking: Booking, open:
       description={`This cancels your booking with ${booking.artisan}, and we'll let them know. You haven't paid anything, and you can book another artisan any time.`}
       quickReasons={CANCEL_REASONS}
       placeholder="Tell the artisan why (optional)"
-      submitLabel={quoted ? "Decline and cancel" : "Cancel booking"}
-      cancelLabel="Keep booking"
+      submitLabel={quoted ? "Decline and Cancel" : "Cancel Booking"}
+      cancelLabel="Keep Booking"
       minLength={0}
       pending={isPending}
       onSubmit={(reason, done) => mutate({ id: booking.id, reason }, { onSuccess: done })}
@@ -96,11 +96,11 @@ const ReportDialog = ({ booking, open, onOpenChange }: { booking: Booking, open:
     <ReasonDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Report a problem"
+      title="Report a Problem"
       description={`We'll hold your ${formatNairaAmount(customerPays(booking))} and won't pay ${booking.artisan} until our team has looked into it with you both.`}
       quickReasons={REPORT_REASONS}
       placeholder="What went wrong? Add anything that helps us sort it out."
-      submitLabel="Report problem"
+      submitLabel="Report Problem"
       cancelLabel="Back"
       pending={isPending}
       onSubmit={(reason, done) => mutate({ id: booking.id, reason }, { onSuccess: done })}
@@ -131,13 +131,13 @@ const BookingActions = ({ booking, className, expanded = false }: BookingActions
       {canCancel && (
         <Button size="sm" variant="outline" onClick={() => setDialog("cancel")}>
           <X data-icon="inline-start" />
-          {action === "pay" ? "Decline price" : "Cancel booking"}
+          {action === "pay" ? "Decline Price" : "Cancel Booking"}
         </Button>
       )}
       {canReport && (
         <Button size="sm" variant="outline" onClick={() => setDialog("report")}>
           <CircleAlert data-icon="inline-start" />
-          Report a problem
+          Report a Problem
         </Button>
       )}
       {action === "pay" && referralDiscount(booking) > 0 && (
@@ -160,13 +160,13 @@ const BookingActions = ({ booking, className, expanded = false }: BookingActions
       {action === "confirm" && (
         <Button size="sm" onClick={() => setDialog("confirm")}>
           <CircleCheckBig data-icon="inline-start" />
-          Confirm job done
+          Confirm Job Done
         </Button>
       )}
       {reviewable && (
         <Button size="sm" variant="outline" onClick={() => setDialog("review")}>
           <Star data-icon="inline-start" />
-          Leave a review
+          Leave a Review
         </Button>
       )}
       <ReviewDialog

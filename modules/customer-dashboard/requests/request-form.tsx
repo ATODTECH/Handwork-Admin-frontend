@@ -189,11 +189,11 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
   // A quote goes to one provider, so it can only be for what they offer
   const categoryOptions = [
     ...categories.map(({ id, name }) => ({ value: id, label: name })),
-    ...(provider ? [] : [{ value: UNLISTED, label: "Not listed / Other" }]),
+    ...(provider ? [] : [{ value: UNLISTED, label: "Not Listed / Other" }]),
   ]
   const serviceOptions = [
     ...(category?.service ?? []).map(({ id, name }) => ({ value: id, label: name })),
-    ...(category && !provider ? [{ value: UNLISTED, label: "Something else" }] : []),
+    ...(category && !provider ? [{ value: UNLISTED, label: "Something Else" }] : []),
   ]
   const typesService = notListed || values.serviceIds.includes(UNLISTED)
   const detailFields = category ? CATEGORY_DETAILS[category.name] ?? [] : []
@@ -344,7 +344,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
                 onValueChange={(state) => setFieldValue("state", state ?? "")}
                 onTouch={touch(formik, "state")}
               />
-              <FormField {...textFieldProps(formik, "city")} label="City or area" placeholder="e.g. Yaba" maxLength={60} />
+              <FormField {...textFieldProps(formik, "city")} label="City or Area" placeholder="e.g. Yaba" maxLength={60} />
             </div>
           )}
           {values.fulfilment === "ON_SITE" && (
@@ -358,7 +358,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
                 />
                 <FormField
                   {...textFieldProps(formik, "landmark")}
-                  label="Nearest landmark (optional)"
+                  label="Nearest Landmark (optional)"
                   placeholder="e.g. Opposite Shoprite"
                   maxLength={120}
                 />
@@ -372,8 +372,8 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
       <NumberedSection step={3} title="Budget & Timing" optional description="A budget and preferred date help artisans send realistic offers.">
         <FieldGroup className="gap-5">
           <div className="grid gap-5 sm:grid-cols-2 sm:gap-3">
-            <FormField {...textFieldProps(formik, "budgetMin", { digits: true })} label="Lowest budget" placeholder="10000" startAddon={NairaAddon} />
-            <FormField {...textFieldProps(formik, "budgetMax", { digits: true })} label="Highest budget" placeholder="25000" startAddon={NairaAddon} />
+            <FormField {...textFieldProps(formik, "budgetMin", { digits: true })} label="Lowest Budget" placeholder="10000" startAddon={NairaAddon} />
+            <FormField {...textFieldProps(formik, "budgetMax", { digits: true })} label="Highest Budget" placeholder="25000" startAddon={NairaAddon} />
           </div>
           <Field orientation="horizontal">
             <Checkbox
@@ -389,7 +389,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
           <div className="grid gap-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-3">
             <DateField
               {...fieldState(formik, "deadline")}
-              label="Needed by"
+              label="Needed By"
               disablePast
               value={values.deadline}
               onValueChange={(deadline) => setFieldValue("deadline", deadline)}
@@ -417,7 +417,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
         <div className="flex flex-col gap-3">
           <MediaDropzone
             name="media"
-            label="Add photos, videos or documents"
+            label="Add Photos, Videos or Documents"
             items={media}
             limits={REQUEST_MEDIA}
             disabled={submitting}
@@ -457,7 +457,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
         <div className="flex flex-col-reverse gap-2 sm:flex-row">
           {published ? (
             <SubmitButton pending={submitting} pendingText="Saving…" className="h-10.5 w-full px-4 sm:w-auto" onClick={() => chooseIntent("draft")}>
-              Save changes
+              Save Changes
             </SubmitButton>
           ) : (
             <>
@@ -469,7 +469,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
                 className="h-10.5 w-full px-4 sm:w-auto"
                 onClick={() => chooseIntent("draft")}
               >
-                Save as draft
+                Save as Draft
               </SubmitButton>
               <SubmitButton
                 pending={submitting && pendingIntent === "publish"}
@@ -478,7 +478,7 @@ const RequestForm = ({ request, provider }: { request?: JobRequest, provider?: Q
                 className="h-10.5 w-full px-4 sm:w-auto"
                 onClick={() => chooseIntent("publish")}
               >
-                {provider ? `Send to ${provider.firstName}` : isPrivate ? "Send request" : "Publish request"}
+                {provider ? `Send to ${provider.firstName}` : isPrivate ? "Send Request" : "Publish Request"}
                 {!(submitting && pendingIntent === "publish") && <ArrowRight data-icon="inline-end" />}
               </SubmitButton>
             </>

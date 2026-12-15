@@ -16,7 +16,7 @@ const MIN_PRICE = 500
 /** What the customer asked for, in their own words */
 export const JobRequest = ({ booking }: { booking: Booking }) => (
   <div className="flex flex-col gap-1.5 rounded-xl bg-secondary px-4 py-3">
-    <span className="text-xs font-semibold tracking-wide text-hw-grey-500 uppercase">What they need</span>
+    <span className="text-xs font-semibold tracking-wide text-hw-grey-500 uppercase">What They Need</span>
     <p className="max-h-48 overflow-y-auto text-sm leading-relaxed whitespace-pre-line text-hw-grey-900">
       {booking.description || "No details given."}
     </p>
@@ -54,7 +54,7 @@ const AcceptDialog = ({ booking, open, onOpenChange }: { booking: Booking, open:
 
           <FormField
             name={`price-${booking.id}`}
-            label="Your price"
+            label="Your Price"
             startAddon={<span className="text-hw-grey-700">₦</span>}
             inputMode="numeric"
             autoComplete="off"
@@ -83,7 +83,7 @@ const AcceptDialog = ({ booking, open, onOpenChange }: { booking: Booking, open:
               Cancel
             </Button>
             <SubmitButton pending={isPending} pendingText="Accepting…" size="default">
-              Accept job
+              Accept Job
             </SubmitButton>
           </DialogFooter>
         </form>
@@ -106,7 +106,7 @@ const DeclineDialog = ({ booking, open, onOpenChange }: { booking: Booking, open
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={isPending}>
-            Keep it
+            Keep It
           </Button>
           <SubmitButton
             type="button"
@@ -159,7 +159,7 @@ const JobActions = ({ booking }: { booking: Booking }) => {
         onClick={() => mutate({ id: booking.id, status: starting ? "In Progress" : "Completed" })}
       >
         {starting ? <Play data-icon="inline-start" /> : <CircleCheckBig data-icon="inline-start" />}
-        {starting ? "Start job" : "Mark as done"}
+        {starting ? "Start Job" : "Mark as Done"}
       </SubmitButton>
     )
   }

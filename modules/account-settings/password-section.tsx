@@ -44,7 +44,7 @@ const PasswordSection = ({ email }: { email: string }) => {
       }}
     >
       <p className="max-w-md text-sm text-hw-grey-700">We&apos;ll email a code to {email} to confirm it&apos;s you.</p>
-      <SubmitButton variant="outline" pending={isPending} pendingText="Sending code…">Change password</SubmitButton>
+      <SubmitButton variant="outline" pending={isPending} pendingText="Sending code…">Change Password</SubmitButton>
     </form>
   )
 }

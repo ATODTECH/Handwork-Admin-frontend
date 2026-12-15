@@ -92,12 +92,12 @@ const RequestChatThread = ({ conversation, viewer, onBack }: RequestChatThreadPr
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-sm font-semibold text-hw-grey-900">{conversation.with.name}</span>
           <span className="truncate text-xs text-hw-grey-500">
-            {isCustomer ? "Your request" : "Request"}: {conversation.request_title}
+            {isCustomer ? "Your Request" : "Request"}: {conversation.request_title}
           </span>
         </div>
         <Button variant="outline" size="sm" render={<Link href={requestHref} />} nativeButton={false}>
           <ExternalLink data-icon="inline-start" />
-          <span className="hidden sm:inline">{isCustomer ? "See offers" : "See request"}</span>
+          <span className="hidden sm:inline">{isCustomer ? "See Offers" : "See Request"}</span>
         </Button>
       </header>
       {isCustomer ? (

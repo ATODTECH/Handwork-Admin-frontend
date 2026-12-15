@@ -63,13 +63,13 @@ const ShareCard = ({ data, viewer }: { data: MyReferrals, viewer: Viewer }) => {
   }
 
   return (
-    <SectionCard title="Your invite link" description={`Send it to ${COPY[viewer].friend}.`}>
+    <SectionCard title="Your Invite Link" description={`Send it to ${COPY[viewer].friend}.`}>
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-2 rounded-xl border border-hw-border bg-muted/50 p-3 sm:flex-row sm:items-center">
           <code className="min-w-0 flex-1 truncate text-sm text-hw-grey-900">{link}</code>
           <Button variant="outline" size="sm" onClick={() => copy("link")}>
             {copied === "link" ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
-            {copied === "link" ? "Copied" : "Copy link"}
+            {copied === "link" ? "Copied" : "Copy Link"}
           </Button>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -80,7 +80,7 @@ const ShareCard = ({ data, viewer }: { data: MyReferrals, viewer: Viewer }) => {
           {canShare && (
             <Button variant="outline" onClick={() => navigator.share({ text: message }).catch(() => undefined)}>
               <Share2 data-icon="inline-start" />
-              More ways to share
+              More Ways to Share
             </Button>
           )}
           <span className="text-sm text-hw-grey-700">
@@ -98,7 +98,7 @@ const ShareCard = ({ data, viewer }: { data: MyReferrals, viewer: Viewer }) => {
 
 const REWARD_STATUS = {
   AVAILABLE: { label: "Ready", tone: "success" as const },
-  RESERVED: { label: "On a booking being paid", tone: "info" as const },
+  RESERVED: { label: "On a Booking Being Paid", tone: "info" as const },
   USED: { label: "Used", tone: "neutral" as const },
 }
 
@@ -122,7 +122,7 @@ const ReferPage = ({ viewer }: { viewer: Viewer }) => {
           <div className="flex flex-col gap-6">
             <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
               <ShareCard data={data} viewer={viewer} />
-              <SectionCard title="Your rewards">
+              <SectionCard title="Your Rewards">
                 <div className="flex items-center gap-4">
                   <span className={cn("flex size-12 items-center justify-center rounded-xl", SEMANTIC_TONES.brand.icon)}>
                     <Gift className="size-6" />
@@ -137,7 +137,7 @@ const ReferPage = ({ viewer }: { viewer: Viewer }) => {
               </SectionCard>
             </div>
 
-            <SectionCard title="How it works">
+            <SectionCard title="How it Works">
               <ol className="grid gap-4 sm:grid-cols-3">
                 {copy.steps.map((step, index) => (
                   <li key={step} className="flex gap-3">
@@ -153,7 +153,7 @@ const ReferPage = ({ viewer }: { viewer: Viewer }) => {
               </p>
             </SectionCard>
 
-            <SectionCard title="Who signed up">
+            <SectionCard title="Who Signed Up">
               {data.referrals.length ? (
                 <ul className="flex flex-col divide-y divide-hw-border">
                   {data.referrals.map((referral) => (
@@ -169,12 +169,12 @@ const ReferPage = ({ viewer }: { viewer: Viewer }) => {
                   ))}
                 </ul>
               ) : (
-                <EmptyState icon={UserPlus} title="Nobody yet" description="When someone signs up with your link or code, they'll show here." className="border-0 bg-transparent" />
+                <EmptyState icon={UserPlus} title="Nobody Yet" description="When someone signs up with your link or code, they'll show here." className="border-0 bg-transparent" />
               )}
             </SectionCard>
 
             {data.rewards.length > 0 && (
-              <SectionCard title="Reward history">
+              <SectionCard title="Reward History">
                 <ul className="flex flex-col divide-y divide-hw-border">
                   {data.rewards.map((reward) => (
                     <li key={reward.id} className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">

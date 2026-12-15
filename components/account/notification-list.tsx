@@ -11,13 +11,13 @@ import QueryContent, { ListSkeleton } from "./query-content"
 
 // Every `notification_type` the API creates
 const TYPE_STYLE: Record<string, { icon: LucideIcon, tone: SemanticTone, title: string }> = {
-  BOOKING: { icon: CalendarCheck, tone: "info", title: "Booking update" },
+  BOOKING: { icon: CalendarCheck, tone: "info", title: "Booking Update" },
   PAYMENT: { icon: CreditCard, tone: "success", title: "Payment" },
-  MATERIAL_REQUEST: { icon: PackageOpen, tone: "warning", title: "Materials request" },
+  MATERIAL_REQUEST: { icon: PackageOpen, tone: "warning", title: "Materials Request" },
   AVAILABILITY: { icon: ToggleRight, tone: "neutral", title: "Availability" },
-  SIGNUP: { icon: PartyPopper, tone: "brand", title: "Welcome aboard" },
+  SIGNUP: { icon: PartyPopper, tone: "brand", title: "Welcome Aboard" },
   PASSWORD_RESET: { icon: KeyRound, tone: "warning", title: "Security" },
-  RATING: { icon: Star, tone: "warning", title: "New rating" },
+  RATING: { icon: Star, tone: "warning", title: "New Rating" },
   BANK_DETAILS: { icon: Banknote, tone: "success", title: "Payments" },
   SKILL: { icon: Wrench, tone: "info", title: "Profile" },
 }
@@ -43,7 +43,7 @@ const NotificationList = ({ limit, className }: NotificationListProps) => {
       onRetry={refetch}
       isEmpty={!items.length}
       skeleton={<ListSkeleton rows={limit ?? 3} />}
-      empty={<EmptyState icon={BadgeCheck} title="You're all caught up" description="Booking updates and payment receipts will show up here." />}
+      empty={<EmptyState icon={BadgeCheck} title="You're All Caught Up" description="Booking updates and payment receipts will show up here." />}
     >
       <ItemGroup className={cn("gap-1", className)}>
         {items.map((notification) => {

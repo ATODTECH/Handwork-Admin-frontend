@@ -34,7 +34,7 @@ const Hero = () => (
     <div className="flex flex-1 flex-col items-start gap-2.5 px-6 py-7 sm:px-8">
       <span className="flex items-center gap-1.5 rounded-full bg-[#F8D5C7] px-2.5 py-1 text-[10px] font-semibold tracking-[0.12em] text-[#74321F] uppercase">
         <ShieldCheck className="size-3.5" />
-        Verified artisans
+        Verified Artisans
       </span>
       <h1 className="text-3xl font-bold tracking-tight text-[#19214D] sm:text-[46px] sm:leading-[52px]">Find an Artisan</h1>
       <p className="max-w-md text-[15px] leading-relaxed text-[#453F48]">
@@ -111,7 +111,7 @@ const FindArtisan = ({ initialCategory }: { initialCategory?: string }) => {
 
         <ChipFilter
           label="Category"
-          allLabel="All trades"
+          allLabel="All Trades"
           options={categoryOptions}
           value={filters.category}
           onChange={(category) => update({ category })}
@@ -122,7 +122,7 @@ const FindArtisan = ({ initialCategory }: { initialCategory?: string }) => {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-0.5">
             <h2 id="results-heading" className="text-xl font-semibold text-secondary-blue">
-              {filters.state ? "Artisans near you" : "Verified artisans"}
+              {filters.state ? "Artisans Near You" : "Verified Artisans"}
             </h2>
             <p className="text-sm text-hw-grey-500" aria-live="polite">
               {artisans.isPending
@@ -154,12 +154,12 @@ const FindArtisan = ({ initialCategory }: { initialCategory?: string }) => {
           empty={
             <EmptyState
               icon={SearchX}
-              title={filtered ? "No artisans match your search" : "No artisans yet"}
+              title={filtered ? "No Artisans Match Your Search" : "No Artisans Yet"}
               description={filtered ? "Try another trade or area, or clear the filters." : "Verified artisans will appear here as soon as they're approved."}
               action={
                 filtered && (
                   <Button variant="outline" onClick={() => setFilters(NO_FILTERS)}>
-                    Clear filters
+                    Clear Filters
                   </Button>
                 )
               }

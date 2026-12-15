@@ -98,11 +98,11 @@ const AcceptOfferDialog = ({ request, offer, onOpenChange }: AcceptOfferDialogPr
 
             <div className="flex flex-col gap-2 rounded-xl border border-hw-border p-4">
               <Line label="Price" value={formatNairaAmount(offer.price)} />
-              <Line label="Ready in" value={completionLabel(offer.completion_days)} />
+              <Line label="Ready In" value={completionLabel(offer.completion_days)} />
               <Line label="Materials" value={includedLabel(offer.materials_included)} />
               <Line label="Labour" value={includedLabel(offer.labour_included)} />
               <Line label="Warranty" value={offer.warranty || NOT_STATED} />
-              <Line label="Extra charges" value={offer.additional_charges || "None stated"} />
+              <Line label="Extra Charges" value={offer.additional_charges || "None stated"} />
             </div>
 
             {offer.is_estimate && (
@@ -133,7 +133,7 @@ const AcceptOfferDialog = ({ request, offer, onOpenChange }: AcceptOfferDialogPr
               {needsAddress && (
                 <FormField
                   {...textFieldProps(formik, "address")}
-                  label={request.fulfilment === "DELIVERY" ? "Delivery address" : "Address for the job"}
+                  label={request.fulfilment === "DELIVERY" ? "Delivery Address" : "Address for the Job"}
                   placeholder="House number, street and area"
                   autoComplete="street-address"
                   description={`${offer.provider.name.split(" ")[0]} will see it once you accept.`}
@@ -156,10 +156,10 @@ const AcceptOfferDialog = ({ request, offer, onOpenChange }: AcceptOfferDialogPr
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-                Not yet
+                Not Yet
               </Button>
               <SubmitButton pending={formik.isSubmitting} pendingText="Accepting…" size="default">
-                Accept offer
+                Accept Offer
               </SubmitButton>
             </DialogFooter>
           </form>

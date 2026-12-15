@@ -89,7 +89,7 @@ const ReportForm = ({ target, subject, onDone }: Omit<ReportDialogProps, "open" 
           Cancel
         </Button>
         <SubmitButton pending={isPending} pendingText="Sending…" size="default" variant="destructive">
-          Send report
+          Send Report
         </SubmitButton>
       </DialogFooter>
     </form>

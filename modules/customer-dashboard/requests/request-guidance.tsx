@@ -1,6 +1,6 @@
 const STEPS = [
   { title: "Artisans see your request", text: "Your request is shown to artisans who offer the service you picked." },
-  { title: "Offers arrive in Requests", text: "Compare the suggested price and timing." },
+  { title: "Offers arrive in requests", text: "Compare the suggested price and timing." },
   { title: "You choose who to hire", text: "Nothing is agreed until you accept an offer." },
 ]
 
@@ -9,7 +9,7 @@ const RequestGuidance = ({ providerName }: { providerName?: string }) => {
   const steps = providerName
     ? [
       { title: `${providerName} sees your request`, text: "No other artisan does." },
-      { title: "Their offer arrives in Requests", text: "Check the price, timing and what's included." },
+      { title: "Their offer arrives in requests", text: "Check the price, timing and what's included." },
       STEPS[2],
     ]
     : STEPS
@@ -19,7 +19,7 @@ const RequestGuidance = ({ providerName }: { providerName?: string }) => {
       <section className="flex flex-col gap-4 rounded-[14px] bg-[#FCE9E1] p-5">
         <div className="flex flex-col gap-1">
           <span className="text-[10px] font-bold tracking-[0.11em] text-[#763721] uppercase">How it works</span>
-          <h2 className="text-xl font-semibold text-secondary-blue">After you {providerName ? "send" : "publish"}</h2>
+          <h2 className="text-xl font-semibold text-secondary-blue">After You {providerName ? "Send" : "Publish"}</h2>
         </div>
         <ol className="flex flex-col gap-4">
           {steps.map(({ title, text }, index) => (
@@ -34,7 +34,7 @@ const RequestGuidance = ({ providerName }: { providerName?: string }) => {
         </ol>
       </section>
       <section className="flex flex-col gap-2.5 rounded-[14px] border border-[#E0E5F0] bg-white px-5 py-4">
-        <h2 className="text-[15px] font-bold text-secondary-blue">Get more accurate offers</h2>
+        <h2 className="text-[15px] font-bold text-secondary-blue">Get More Accurate Offers</h2>
         <p className="text-[13px] leading-5 text-[#535E77]">Include measurements, what you&apos;ve already tried, or anything that could affect the work.</p>
       </section>
     </aside>

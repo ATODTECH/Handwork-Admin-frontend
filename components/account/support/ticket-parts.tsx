@@ -5,17 +5,17 @@ import { SEMANTIC_TONES, type SemanticTone } from "@/lib/tones"
 import type { TicketCategory, TicketMessage, TicketStatus } from "@/types/account/support"
 
 export const TICKET_CATEGORIES: { value: TicketCategory, label: string }[] = [
-  { value: "PAYMENT", label: "Payments and refunds" },
-  { value: "BOOKING", label: "A booking" },
-  { value: "REQUEST", label: "Requests and offers" },
-  { value: "ACCOUNT", label: "My account" },
-  { value: "VERIFICATION", label: "Artisan verification" },
-  { value: "OTHER", label: "Something else" },
+  { value: "PAYMENT", label: "Payments and Refunds" },
+  { value: "BOOKING", label: "A Booking" },
+  { value: "REQUEST", label: "Requests and Offers" },
+  { value: "ACCOUNT", label: "My Account" },
+  { value: "VERIFICATION", label: "Artisan Verification" },
+  { value: "OTHER", label: "Something Else" },
 ]
 
 /** The same status reads differently for the person asking and for our team */
 const STATUS: Record<TicketStatus, { user: string, staff: string, tone: SemanticTone }> = {
-  OPEN: { user: "With our team", staff: "Waiting on us", tone: "warning" },
+  OPEN: { user: "With Our Team", staff: "Waiting on us", tone: "warning" },
   WAITING: { user: "Replied", staff: "Waiting on them", tone: "info" },
   RESOLVED: { user: "Resolved", staff: "Resolved", tone: "success" },
 }

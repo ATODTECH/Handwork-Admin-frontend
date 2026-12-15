@@ -57,7 +57,7 @@ const ProfileHero = ({ artisan }: { artisan: PublicArtisan }) => {
       <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
         <span className="flex items-center gap-1.5 rounded-full bg-[#E7F6EC] px-2.5 py-1 text-xs font-medium text-hw-text-green-solid">
           <BadgeCheck className="size-3.5" />
-          Verified artisan
+          Verified Artisan
         </span>
         <h1 className="text-2xl font-bold tracking-tight text-[#19214D] sm:text-[28px]">{name}</h1>
         {trade && <p className="text-sm text-hw-grey-700">{trade}</p>}
@@ -69,11 +69,11 @@ const ProfileHero = ({ artisan }: { artisan: PublicArtisan }) => {
               <HeroStat
                 icon={<Star className="size-4 fill-[#F5B400] text-[#F5B400]" />}
                 value={summary.average === null ? "New" : summary.average.toFixed(1)}
-                label={summary.average === null ? "No reviews yet" : reviewCountLabel(summary.count)}
+                label={summary.average === null ? "No Reviews Yet" : reviewCountLabel(summary.count)}
               />
             )}
             {summary && location && <span className="h-9 w-px bg-black/10" aria-hidden />}
-            {location && <HeroStat icon={<MapPin className="size-4 text-hw-grey-500" />} value={location} label="Based in" />}
+            {location && <HeroStat icon={<MapPin className="size-4 text-hw-grey-500" />} value={location} label="Based In" />}
           </div>
         )}
         <ReportButton target={{ type: "USER", id: artisan.id }} subject={name} />
@@ -95,7 +95,7 @@ const ArtisanDetails = ({ artisan }: { artisan: PublicArtisan }) => {
       )}
 
       {!!skill?.services.length && (
-        <SectionCard title="Services offered" className={sectionClass} titleClassName={sectionTitleClass}>
+        <SectionCard title="Services Offered" className={sectionClass} titleClassName={sectionTitleClass}>
           <ul className="flex flex-wrap gap-2">
             {skill.services.map(({ id, name: service }) => (
               <li key={id} className="rounded-full bg-[#F0F3FF] px-3 py-1.5 text-xs font-medium text-secondary-blue">
@@ -107,7 +107,7 @@ const ArtisanDetails = ({ artisan }: { artisan: PublicArtisan }) => {
       )}
 
       {!!skill?.images.length && (
-        <SectionCard title="Past jobs" className={sectionClass} titleClassName={sectionTitleClass}>
+        <SectionCard title="Past Jobs" className={sectionClass} titleClassName={sectionTitleClass}>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {skill.images.map(({ url }, index) => (
               <a key={url} href={url} target="_blank" rel="noreferrer" className="block aspect-[4/3] overflow-hidden rounded-lg">
@@ -132,15 +132,15 @@ const ArtisanProfile = ({ id }: { id: string }) => {
 
   return (
     <>
-      <PageBreadcrumb parent={{ label: "Find an Artisan", href: ACCOUNT_ROUTES.customerArtisans }} current="Artisan profile" />
+      <PageBreadcrumb parent={{ label: "Find an Artisan", href: ACCOUNT_ROUTES.customerArtisans }} current="Artisan Profile" />
       {notFound ? (
         <EmptyState
           icon={UserRoundX}
-          title="This artisan isn't available"
+          title="This Artisan Isn't Available"
           description="They may not be verified yet, or their profile was removed."
           action={
             <Button render={<Link href={ACCOUNT_ROUTES.customerArtisans} />} nativeButton={false}>
-              Find another artisan
+              Find Another Artisan
             </Button>
           }
         />

@@ -44,10 +44,10 @@ const DeleteDraftDialog = ({ request, open, onOpenChange }: { request: JobReques
           <DialogDescription>&ldquo;{request.title}&rdquo; and its attachments will be deleted. This can&apos;t be undone.</DialogDescription>
         </DialogHeader>
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>Keep it</Button>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>Keep It</Button>
           <Button variant="destructive" disabled={remove.isPending} onClick={() => remove.mutate(request.id)}>
             {remove.isPending && <Spinner data-icon="inline-start" />}
-            Delete draft
+            Delete Draft
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -72,19 +72,19 @@ const RequestActions = ({ request }: { request: JobRequest }) => {
       {(request.stage === "DRAFT" || request.stage === "EXPIRED") && (
         <Button disabled={publish.isPending} onClick={() => publish.mutate(request.id)}>
           {publish.isPending ? <Spinner data-icon="inline-start" /> : request.stage === "DRAFT" ? <Send data-icon="inline-start" /> : <RotateCw data-icon="inline-start" />}
-          {request.stage === "DRAFT" ? "Publish" : "Renew for 30 days"}
+          {request.stage === "DRAFT" ? "Publish" : "Renew for 30 Days"}
         </Button>
       )}
       {request.status === "OPEN" && (
         <Button variant="outline" onClick={() => setClosing(true)}>
           <ClipboardX data-icon="inline-start" />
-          Close request
+          Close Request
         </Button>
       )}
       {request.status === "DRAFT" && (
         <Button variant="ghost" className="text-[#C2271D]" onClick={() => setDeleting(true)}>
           <Trash2 data-icon="inline-start" />
-          Delete draft
+          Delete Draft
         </Button>
       )}
 
@@ -95,8 +95,8 @@ const RequestActions = ({ request }: { request: JobRequest }) => {
         description="Artisans won't be able to send offers, and any offers you have are turned down."
         quickReasons={CLOSE_REASONS}
         placeholder="Why are you closing it? (optional)"
-        submitLabel="Close request"
-        cancelLabel="Keep it open"
+        submitLabel="Close Request"
+        cancelLabel="Keep It Open"
         minLength={0}
         pending={close.isPending}
         onSubmit={(reason, done) => close.mutate({ id: request.id, reason }, { onSuccess: done })}
@@ -137,7 +137,7 @@ const RequestDetails = ({ request }: { request: JobRequest }) => {
       {request.booking_id && <BookingCard request={request} />}
       {request.status !== "DRAFT" && !request.booking_id && <OffersSection request={request} />}
 
-      <SectionCard title="What you need">
+      <SectionCard title="What You Need">
         <div className="flex flex-col gap-5">
           <RequestServiceBadges
             category={category?.name ?? (request.custom_service ? null : undefined)}
@@ -150,12 +150,12 @@ const RequestDetails = ({ request }: { request: JobRequest }) => {
       </SectionCard>
 
       {request.attachments.length > 0 && (
-        <SectionCard title="Photos, videos and documents">
+        <SectionCard title="Photos, Videos and Documents">
           <MediaGallery attachments={request.attachments} />
         </SectionCard>
       )}
 
-      <SectionCard title="Where and when">
+      <SectionCard title="Where and When">
         <WhereAndWhen request={request} />
         {request.published_at && (
           <p className="mt-5 text-xs text-hw-grey-500">
@@ -184,7 +184,7 @@ const RequestPage = ({ id }: { id: number }) => {
     <>
       <BackToRequests />
       {notFound ? (
-        <EmptyState icon={ClipboardX} title="We couldn't find this request" description="It may have been deleted." />
+        <EmptyState icon={ClipboardX} title="We Couldn't Find This Request" description="It may have been deleted." />
       ) : (
         <QueryContent isPending={isPending} isError={isError} onRetry={refetch} isEmpty={!request} empty={null} skeleton={<PageSkeleton />}>
           {request && (

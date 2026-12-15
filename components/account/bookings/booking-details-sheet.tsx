@@ -67,10 +67,10 @@ const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSh
               Price
             </h4>
             <div className="grid grid-cols-2 divide-x divide-black/10">
-              <PriceFigure label={isArtisan ? "Their budget" : "Your budget"} value={formatNairaAmount(booking.budget)} />
+              <PriceFigure label={isArtisan ? "Their Budget" : "Your Budget"} value={formatNairaAmount(booking.budget)} />
               <PriceFigure
-                label={isArtisan ? "Your price" : "Artisan's price"}
-                value={booking.agreed_amount ? formatNairaAmount(booking.agreed_amount) : "Not set yet"}
+                label={isArtisan ? "Your Price" : "Artisan's Price"}
+                value={booking.agreed_amount ? formatNairaAmount(booking.agreed_amount) : "Not Set Yet"}
                 className="pl-4"
               />
             </div>
@@ -79,13 +79,13 @@ const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSh
             )}
             {!isArtisan && referralDiscount(booking) > 0 && (
               <div className="border-t border-black/10 pt-2">
-                <DetailRow label="Refer & Earn discount" className="text-hw-text-green-solid">−{formatNairaAmount(referralDiscount(booking))}</DetailRow>
-                <DetailRow label={booking.status === "Accepted" ? "You'll pay" : "You paid"}>{formatNairaAmount(customerPays(booking))}</DetailRow>
+                <DetailRow label="Refer & Earn Discount" className="text-hw-text-green-solid">−{formatNairaAmount(referralDiscount(booking))}</DetailRow>
+                <DetailRow label={booking.status === "Accepted" ? "You'll Pay" : "You Paid"}>{formatNairaAmount(customerPays(booking))}</DetailRow>
               </div>
             )}
             {isArtisan && booking.agreed_amount && (
               <div className="border-t border-black/10 pt-2">
-                <DetailRow label="You receive">{formatNairaAmount(artisanEarnings(bookingPrice(booking)))}</DetailRow>
+                <DetailRow label="You Receive">{formatNairaAmount(artisanEarnings(bookingPrice(booking)))}</DetailRow>
               </div>
             )}
           </section>
@@ -93,7 +93,7 @@ const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSh
 
           <AdvanceSection booking={booking} viewer={viewer} />
 
-          <DetailSection title="When and where">
+          <DetailSection title="When and Where">
             <DetailRow label="Date">{formatSchedule(booking.scheduled_date, booking.scheduled_time)}</DetailRow>
             <DetailRow label="Address">{booking.address}</DetailRow>
             <DetailRow label="Requested">{formatActivityDate(booking.created_at)}</DetailRow>
@@ -118,7 +118,7 @@ const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSh
               nativeButton={false}
             >
               <MessageSquareText data-icon="inline-start" />
-              Message {isArtisan ? "the customer" : "the artisan"}
+              {isArtisan ? "Message the Customer" : "Start a Conversation"}
             </Button>
             <ReportButton
               target={{ type: "BOOKING", id: booking.id }}
@@ -128,9 +128,9 @@ const BookingDetailsSheet = ({ booking, viewer, onOpenChange }: BookingDetailsSh
             />
           </DetailSection>
 
-          {booking.cancellation_reason && <Note title="Why it was cancelled">{booking.cancellation_reason}</Note>}
-          {booking.dispute_reason && <Note title="Problem reported">{booking.dispute_reason}</Note>}
-          {booking.resolution_note && <Note title="How our team settled it">{booking.resolution_note}</Note>}
+          {booking.cancellation_reason && <Note title="Why It Was Cancelled">{booking.cancellation_reason}</Note>}
+          {booking.dispute_reason && <Note title="Problem Reported">{booking.dispute_reason}</Note>}
+          {booking.resolution_note && <Note title="How Our Team Settled It">{booking.resolution_note}</Note>}
           <BookingReview booking={booking} viewer={viewer} />
 
           <div className="flex justify-end pt-5 empty:hidden">

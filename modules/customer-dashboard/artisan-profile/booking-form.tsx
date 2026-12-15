@@ -62,7 +62,7 @@ const BookingForm = ({ artisan }: { artisan: PublicArtisan }) => {
     <StepForm
       onSubmit={formik.handleSubmit}
       pending={isPending}
-      submitLabel="Send booking request"
+      submitLabel="Send Booking Request"
       pendingLabel="Sending…"
       formError={formLevelError(error, API_FIELDS)}
       wideSubmit
@@ -75,14 +75,14 @@ const BookingForm = ({ artisan }: { artisan: PublicArtisan }) => {
     >
       {artisan.skill && (
         <div className="flex flex-col gap-0.5 rounded-lg bg-[#FCE9E1] px-3 py-2.5">
-          <span className="text-xs text-[#74321F]">Listed price range</span>
+          <span className="text-xs text-[#74321F]">Listed Price Range</span>
           <span className="text-base font-semibold text-secondary-blue tabular-nums">{priceRange(artisan.skill)}</span>
         </div>
       )}
 
       <FormField
         {...textFieldProps(formik, "budget", { digits: true })}
-        label="Your budget"
+        label="Your Budget"
         placeholder="15000"
         startAddon={NairaAddon}
       />
@@ -100,14 +100,14 @@ const BookingForm = ({ artisan }: { artisan: PublicArtisan }) => {
 
       <TextareaField
         {...textFieldProps(formik, "description")}
-        label="Job description"
+        label="Job Description"
         placeholder="Describe the issue and what you need done."
         maxLength={DESCRIPTION_MAX}
       />
 
       <FormField
         {...textFieldProps(formik, "address")}
-        label="Job location"
+        label="Job Location"
         placeholder="House number, street and area"
         autoComplete="street-address"
       />
@@ -115,7 +115,7 @@ const BookingForm = ({ artisan }: { artisan: PublicArtisan }) => {
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         <DateField
           {...fieldState(formik, "date")}
-          label="Preferred date"
+          label="Preferred Date"
           disablePast
           value={formik.values.date}
           onValueChange={(date) => formik.setFieldValue("date", date)}
@@ -136,7 +136,7 @@ const BookingForm = ({ artisan }: { artisan: PublicArtisan }) => {
         className="flex w-fit items-center gap-2 rounded-sm text-sm font-medium text-secondary-blue outline-none hover:underline focus-visible:ring-3 focus-visible:ring-hw-primary/40"
       >
         <Paperclip className="size-4" />
-        Add photos
+        Add Photos
         <span className="text-xs font-normal text-hw-grey-500">(sends a detailed quote request instead)</span>
       </Link>
     </StepForm>

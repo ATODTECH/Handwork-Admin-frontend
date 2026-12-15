@@ -37,12 +37,12 @@ const QueryContent = ({ isPending, isError, onRetry, isEmpty, empty, skeleton, c
     return (
       <EmptyState
         icon={WifiOff}
-        title="Couldn't load this"
+        title="Couldn't Load This"
         description="Check your connection and try again."
         action={
           <Button variant="outline" size="sm" onClick={onRetry}>
             <RefreshCw />
-            Try again
+            Try Again
           </Button>
         }
       />

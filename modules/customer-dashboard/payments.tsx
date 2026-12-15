@@ -130,12 +130,12 @@ const CustomerPayments = () => {
       <PageHeader title="Payments" description="What you've paid, what we're holding for you, and any refunds." />
 
       <div className="grid gap-3 sm:gap-5 lg:grid-cols-3">
-        <StatCard layout="side" label="Total paid" value={formatNairaAmount(totals.paid)} hint="Not counting refunds" icon={CircleDollarSign} tone="brand" loading={isPending} />
-        <StatCard layout="side" label="Awaiting release" value={formatNairaAmount(totals.held)} hint="Until you confirm the job" icon={ShieldCheck} tone="info" loading={isPending} />
+        <StatCard layout="side" label="Total Paid" value={formatNairaAmount(totals.paid)} hint="Not counting refunds" icon={CircleDollarSign} tone="brand" loading={isPending} />
+        <StatCard layout="side" label="Awaiting Release" value={formatNairaAmount(totals.held)} hint="Until you confirm the job" icon={ShieldCheck} tone="info" loading={isPending} />
         <StatCard layout="side" label="Refunded" value={formatNairaAmount(totals.refunded)} hint="Back to your account" icon={RotateCcw} tone="neutral" loading={isPending} />
       </div>
 
-      <SectionCard title="Payment history" className="rounded-xl! ring-black/10!" titleClassName="text-xl! text-secondary-blue!">
+      <SectionCard title="Payment History" className="rounded-xl! ring-black/10!" titleClassName="text-xl! text-secondary-blue!">
         <QueryContent
           isPending={isPending}
           isError={isError}
@@ -144,7 +144,7 @@ const CustomerPayments = () => {
           empty={
             <EmptyState
               icon={CreditCard}
-              title="No payments yet"
+              title="No Payments Yet"
               description="You pay once an artisan accepts your request."
               action={
                 <Button render={<Link href={ACCOUNT_ROUTES.customerBookings} />} nativeButton={false} variant="outline">

@@ -45,7 +45,7 @@ const isVisible = (selector: string) => {
 const addSkipButton = (popover: PopoverDOM, skip: () => void) => {
   const button = document.createElement("button")
   button.type = "button"
-  button.textContent = "Skip tour"
+  button.textContent = "Skip Tour"
   button.className = "hw-tour-skip"
   button.addEventListener("click", skip)
   popover.footerButtons.prepend(button)
@@ -88,8 +88,8 @@ const ProductTour = ({ id, steps, autoStartPath, enabled = true }: ProductTourPr
       progressText: "{{current}} of {{total}}",
       nextBtnText: "Next",
       prevBtnText: "Back",
-      doneBtnText: "Got it",
-      closeBtnLabel: "Skip tour",
+      doneBtnText: "Got It",
+      closeBtnLabel: "Skip Tour",
       popoverClass: "hw-tour",
       overlayOpacity: 0.55,
       stagePadding: 6,

@@ -21,7 +21,7 @@ interface ProviderReviewsSectionProps {
 const ProviderReviewsSection = ({ providerId, className, titleClassName }: ProviderReviewsSectionProps) => {
   const { data = [], isPending } = useProviderReviews(providerId)
   const [showAll, setShowAll] = useState(false)
-  const title = "Ratings and reviews"
+  const title = "Ratings and Reviews"
   if (isPending) {
     return (
       <SectionCard title={title} className={className} titleClassName={titleClassName}>
@@ -55,7 +55,7 @@ const ProviderReviewsSection = ({ providerId, className, titleClassName }: Provi
         </div>
         {data.length > FIRST_PAGE && (
           <Button variant="outline" className="w-fit" onClick={() => setShowAll((all) => !all)}>
-            {showAll ? "Show fewer" : `Show all ${data.length} reviews`}
+            {showAll ? "Show Fewer" : `Show All ${data.length} Reviews`}
           </Button>
         )}
         <p className="text-xs text-hw-grey-500">Only customers who paid for a job through Handwork Expert can review it.</p>

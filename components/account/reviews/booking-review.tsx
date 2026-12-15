@@ -21,7 +21,7 @@ const BookingReview = ({ booking, viewer }: { booking: Booking, viewer: "custome
   const editable = isCustomer && review && canEditReview(review)
 
   return (
-    <DetailSection title={isCustomer ? "Your review" : "The customer's review"}>
+    <DetailSection title={isCustomer ? "Your Review" : "The Customer's Review"}>
       {isPending ? (
         <Skeleton className="h-20 rounded-xl" />
       ) : isError || !review ? (

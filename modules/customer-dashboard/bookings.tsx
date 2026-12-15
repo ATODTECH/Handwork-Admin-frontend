@@ -14,7 +14,7 @@ import { PostRequestButton } from "./requests"
 const TABS: { value: BookingGroup | "all", label: string }[] = [
   { value: "all", label: "All" },
   { value: "active", label: "Active" },
-  { value: "action", label: "Needs your action" },
+  { value: "action", label: "Needs Your Action" },
   { value: "done", label: "Completed" },
   { value: "closed", label: "Closed" },
 ]
@@ -27,7 +27,7 @@ const CustomerBookings = () => {
   const [tab, setTab] = useState<BookingGroup | "all">("all")
   const bookings = sortByRecent(data)
   const visible = filterByGroup(bookings, tab)
-  const tabLabel = TABS.find(({ value }) => value === tab)?.label.toLowerCase()
+  const tabLabel = TABS.find(({ value }) => value === tab)?.label
 
   return (
     <>
@@ -48,7 +48,7 @@ const CustomerBookings = () => {
           isError={isError}
           onRetry={refetch}
           isEmpty={!visible.length}
-          empty={<NoBookingsYet title={tab === "all" ? "No bookings yet" : `No ${tabLabel} bookings`} />}
+          empty={<NoBookingsYet title={tab === "all" ? undefined : tab === "action" ? "Nothing Needs Your Action" : `No ${tabLabel} Bookings`} />}
         >
           <RecentBookings bookings={visible} panel />
         </QueryContent>

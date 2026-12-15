@@ -93,7 +93,7 @@ const ArtisanEarnings = () => {
           loading={isPending}
         />
         <StatCard
-          label="Way"
+          label="Pending Release"
           value={wallet && formatNairaAmount(wallet.on_the_way)}
           hint={`Paid by customers; yours once they confirm, or ${RELEASE_AFTER_HOURS} hours after you finish`}
           icon={Clock}

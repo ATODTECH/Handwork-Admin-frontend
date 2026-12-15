@@ -11,14 +11,14 @@ export const REQUEST_MEDIA = {
 } as const
 
 export const FULFILMENT_OPTIONS: { value: Fulfilment, label: string, description: string }[] = [
-  { value: "ON_SITE", label: "At my place", description: "The artisan comes to you." },
-  { value: "DELIVERY", label: "Made and delivered", description: "They make it and deliver it to you." },
+  { value: "ON_SITE", label: "At My Place", description: "The artisan comes to you." },
+  { value: "DELIVERY", label: "Made and Delivered", description: "They make it and deliver it to you." },
   { value: "REMOTE", label: "Remotely", description: "No visit needed: online or by phone." },
 ]
 
 export const URGENCY_OPTIONS: { value: Urgency, label: string }[] = [
   { value: "FLEXIBLE", label: "Flexible" },
-  { value: "SOON", label: "Within a few days" },
+  { value: "SOON", label: "Within a Few Days" },
   { value: "URGENT", label: "Urgent" },
 ]
 
@@ -29,9 +29,9 @@ export const JOB_TYPE_OPTIONS: { value: JobType, label: string }[] = [
   { value: "REPAIR", label: "Repair" },
   { value: "INSTALLATION", label: "Installation" },
   { value: "MAINTENANCE", label: "Maintenance" },
-  { value: "NEW_CONSTRUCTION", label: "New construction" },
+  { value: "NEW_CONSTRUCTION", label: "New Construction" },
   { value: "REPLACEMENT", label: "Replacement" },
-  { value: "CUSTOM_PRODUCTION", label: "Custom production" },
+  { value: "CUSTOM_PRODUCTION", label: "Custom Production" },
   { value: "INSPECTION", label: "Inspection" },
   { value: "CONSULTATION", label: "Consultation" },
   { value: "OTHER", label: "Other" },
@@ -39,10 +39,10 @@ export const JOB_TYPE_OPTIONS: { value: JobType, label: string }[] = [
 
 /** Mirrors JobRequest.MATERIALS on the API */
 export const MATERIALS_OPTIONS: { value: MaterialsChoice, label: string, description: string, short: string }[] = [
-  { value: "CUSTOMER", label: "Labour only", description: "I already have the materials.", short: "Customer has the materials" },
-  { value: "PROVIDER", label: "Labour and materials", description: "The artisan provides the materials.", short: "Artisan provides materials" },
-  { value: "RECOMMEND", label: "Recommend materials", description: "Tell me what to buy.", short: "Wants advice on what to buy" },
-  { value: "NONE", label: "No materials needed", description: "It's labour or advice only.", short: "No materials needed" },
+  { value: "CUSTOMER", label: "Labour Only", description: "I already have the materials.", short: "Customer has the materials" },
+  { value: "PROVIDER", label: "Labour and Materials", description: "The artisan provides the materials.", short: "Artisan provides materials" },
+  { value: "RECOMMEND", label: "Recommend Materials", description: "Tell me what to buy.", short: "Wants advice on what to buy" },
+  { value: "NONE", label: "No Materials Needed", description: "It's labour or advice only.", short: "No materials needed" },
 ]
 
 export const jobTypeLabel = (jobType: JobType | "") => JOB_TYPE_OPTIONS.find(({ value }) => value === jobType)?.label ?? null
@@ -140,17 +140,17 @@ interface StageMeta {
 
 export const STAGE_META: Record<RequestStage, StageMeta> = {
   DRAFT: { label: "Draft", tone: "neutral", hint: "Only you can see this. Publish it so artisans can send offers." },
-  PUBLISHED: { label: "Waiting for offers", tone: "info", hint: "Artisans who offer this service have been told. Offers will show up here." },
-  RECEIVING_OFFERS: { label: "Receiving offers", tone: "brand", hint: "Compare the offers and accept the one that suits you best." },
+  PUBLISHED: { label: "Waiting for Offers", tone: "info", hint: "Artisans who offer this service have been told. Offers will show up here." },
+  RECEIVING_OFFERS: { label: "Receiving Offers", tone: "brand", hint: "Compare the offers and accept the one that suits you best." },
   EXPIRED: { label: "Expired", tone: "neutral", hint: "This request stopped taking offers. Renew it to keep looking." },
   CLOSED: { label: "Closed", tone: "neutral", hint: "You closed this request." },
-  OFFER_ACCEPTED: { label: "Offer accepted", tone: "info", hint: "You accepted an offer." },
-  AWAITING_PAYMENT: { label: "Pay to confirm", tone: "warning", hint: "Pay for the offer you accepted to confirm the booking." },
-  IN_PROGRESS: { label: "In progress", tone: "info", hint: "The job is booked. Follow it in Bookings." },
-  AWAITING_APPROVAL: { label: "Confirm the job", tone: "warning", hint: "The artisan says the job is done. Confirm it in Bookings." },
+  OFFER_ACCEPTED: { label: "Offer Accepted", tone: "info", hint: "You accepted an offer." },
+  AWAITING_PAYMENT: { label: "Pay to Confirm", tone: "warning", hint: "Pay for the offer you accepted to confirm the booking." },
+  IN_PROGRESS: { label: "In Progress", tone: "info", hint: "The job is booked. Follow it in Bookings." },
+  AWAITING_APPROVAL: { label: "Confirm the Job", tone: "warning", hint: "The artisan says the job is done. Confirm it in Bookings." },
   COMPLETED: { label: "Completed", tone: "success", hint: "The job is done and the artisan has been paid." },
   CANCELLED: { label: "Cancelled", tone: "neutral", hint: "The booking was cancelled." },
-  DISPUTED: { label: "Problem reported", tone: "danger", hint: "We're holding the payment while our team looks into it." },
+  DISPUTED: { label: "Problem Reported", tone: "danger", hint: "We're holding the payment while our team looks into it." },
   REFUNDED: { label: "Refunded", tone: "neutral", hint: "We refunded your payment." },
 }
 

@@ -57,9 +57,9 @@ const ArtisanOverview = () => {
           loading={wallet.isPending}
         />
         <StatCard
-          label="Way"
+          label="Pending Release"
           value={wallet.data && formatNairaAmount(wallet.data.on_the_way)}
-          hint={`Paid by customers; yours when they confirm or after ${RELEASE_AFTER_HOURS} hours`}
+          hint={`Payment is collected from the customer and released to you once the job is confirmed or after ${RELEASE_AFTER_HOURS} hours.`}
           icon={Clock}
           tone="info"
           loading={wallet.isPending}
@@ -74,7 +74,7 @@ const ArtisanOverview = () => {
         <SectionCard
           title="Jobs"
           description="Accepted jobs, soonest first."
-          action={<ViewAllLink href={ACCOUNT_ROUTES.artisanJobs} label="All jobs" />}
+          action={<ViewAllLink href={ACCOUNT_ROUTES.artisanJobs} label="All Jobs" />}
           className="min-w-0 lg:col-span-2"
         >
           <QueryContent
@@ -85,7 +85,7 @@ const ArtisanOverview = () => {
             empty={
               <EmptyState
                 icon={BriefcaseBusiness}
-                title="No upcoming jobs"
+                title="No Upcoming Jobs"
                 description="When you accept a request and the customer pays, the job shows up here."
               />
             }
