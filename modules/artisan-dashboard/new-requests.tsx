@@ -23,7 +23,7 @@ const NewRequests = () => {
       description="Accept with your price, or decline so the customer can book someone else."
       action={
         <Button variant="link" size="sm" className="h-auto px-0" render={<Link href={ACCOUNT_ROUTES.artisanJobs} />} nativeButton={false}>
-          All jobs
+          All Jobs
           <ArrowRight data-icon="inline-end" />
         </Button>
       }

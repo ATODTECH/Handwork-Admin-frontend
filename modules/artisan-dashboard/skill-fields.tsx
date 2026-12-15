@@ -14,9 +14,9 @@ import type { ServiceOption, WorkAvailability } from "@/types/account/artisan"
 import RetryHint from "./onboarding/retry-hint"
 
 const AVAILABILITY: ChoiceOption<WorkAvailability>[] = [
-  { value: "weekdays_and_weekends", label: "Any day", description: "Weekdays and weekends", icon: CalendarRange },
-  { value: "weekdays_only", label: "Weekdays only", description: "Monday to Friday", icon: CalendarDays },
-  { value: "weekends_only", label: "Weekends only", description: "Saturday and Sunday", icon: Sun },
+  { value: "weekdays_and_weekends", label: "Any Day", description: "Weekdays and weekends", icon: CalendarRange },
+  { value: "weekdays_only", label: "Weekdays Only", description: "Monday to Friday", icon: CalendarDays },
+  { value: "weekends_only", label: "Weekends Only", description: "Saturday and Sunday", icon: Sun },
 ]
 
 const DESCRIPTION_MAX = 1000
@@ -56,7 +56,7 @@ const SkillFields = ({ formik, currentServices = [], existingPhotos, onRemoveExi
       <ComboboxField
         {...fieldState(formik, "serviceIds")}
         multiple
-        label="Services you offer"
+        label="Services You Offer"
         placeholder={services.isPending ? "Loading services…" : "Search, e.g. plumbing"}
         description={
           services.isError ? (
@@ -74,7 +74,7 @@ const SkillFields = ({ formik, currentServices = [], existingPhotos, onRemoveExi
 
       <TextareaField
         {...textFieldProps(formik, "description")}
-        label="Tell customers about your experience"
+        label="Tell Customers About Your Experience"
         placeholder="e.g. 8 years fixing leaks, installing water heaters and full bathroom plumbing across Lagos."
         maxLength={DESCRIPTION_MAX}
       />
@@ -82,14 +82,14 @@ const SkillFields = ({ formik, currentServices = [], existingPhotos, onRemoveExi
       <div className="grid gap-6 sm:grid-cols-2">
         <FormField
           {...textFieldProps(formik, "baseCharge", { digits: true })}
-          label="Lowest charge"
+          label="Lowest Charge"
           placeholder="20000"
           startAddon={NairaAddon}
           description="What a small job usually costs."
         />
         <FormField
           {...textFieldProps(formik, "capCharge", { digits: true })}
-          label="Highest charge"
+          label="Highest Charge"
           placeholder="50000"
           startAddon={NairaAddon}
           description="What a big job usually costs."

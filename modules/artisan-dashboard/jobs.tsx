@@ -13,7 +13,7 @@ import { useMyBookings } from "@/hooks/account/use-dashboard"
 import { filterJobs, sortByRecent, type JobGroup } from "@/lib/bookings"
 
 const TABS: { value: JobGroup, label: string, empty: string }[] = [
-  { value: "new", label: "New requests", empty: "No new requests. We'll notify you when a customer books you." },
+  { value: "new", label: "New Requests", empty: "No new requests. We'll notify you when a customer books you." },
   { value: "active", label: "Active", empty: "No jobs in progress." },
   { value: "done", label: "Paid", empty: "Jobs appear here once the customer confirms and we pay you." },
   { value: "closed", label: "Closed", empty: "Declined, cancelled and refunded jobs appear here." },
@@ -52,7 +52,7 @@ const ArtisanJobs = () => {
           isError={isError}
           onRetry={refetch}
           isEmpty={!visible.length}
-          empty={<EmptyState icon={BriefcaseBusiness} title={`No ${current?.label.toLowerCase()}`} description={current?.empty} />}
+          empty={<EmptyState icon={BriefcaseBusiness} title={tab === "new" ? "No New Requests" : `No ${current?.label} Jobs`} description={current?.empty} />}
         >
           <BookingList bookings={visible} viewer="artisan" />
         </QueryContent>

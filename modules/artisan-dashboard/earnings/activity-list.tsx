@@ -9,7 +9,7 @@ const TITLES: Record<WalletActivity["kind"], string> = {
   earning: "Earnings",
   advance: "Advance",
   withdrawal: "Withdrawal",
-  advance_back: "Advance taken back",
+  advance_back: "Advance Taken Back",
 }
 
 /** Money in from confirmed jobs and advances, and out to the bank or taken back, newest first */

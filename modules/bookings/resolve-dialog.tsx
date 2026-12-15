@@ -43,7 +43,7 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
   const options: ChoiceOption<ResolveBooking["outcome"]>[] = [
     {
       value: "refund",
-      label: "Refund the customer",
+      label: "Refund the Customer",
       description: advanced
         ? `Paystack returns ${formatNairaAmount(refund)} to ${booking?.client.name ?? "them"}. The artisan already had ${formatNairaAmount(advanced)} as an advance and gets nothing more.`
         : `Paystack returns ${formatNairaAmount(paid)} to ${booking?.client.name ?? "them"}. The artisan gets nothing.`,
@@ -51,7 +51,7 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
     },
     {
       value: "release",
-      label: "Pay the artisan",
+      label: "Pay the Artisan",
       description: advanced
         ? `${booking?.artisan?.name ?? "The artisan"} gets the rest of their ${formatNairaAmount(artisanEarnings(amount))}: ${formatNairaAmount(Math.max(artisanEarnings(amount) - advanced, 0))}, after the ${formatNairaAmount(advanced)} advance.`
         : `${booking?.artisan?.name ?? "The artisan"} gets ${formatNairaAmount(artisanEarnings(amount))} after our fee.`,
@@ -115,7 +115,7 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
 
           <TextareaField
             name="resolution-note"
-            label="Note to both sides"
+            label="Note to Both Sides"
             value={note}
             onChange={(event) => setNote(event.target.value)}
             onBlur={() => setTouched(true)}
@@ -131,7 +131,7 @@ const ResolveDialog = ({ booking, onOpenChange }: ResolveDialogProps) => {
               Cancel
             </Button>
             <SubmitButton pending={isPending} pendingText="Settling…" size="default">
-              {outcome === "refund" ? "Refund customer" : "Pay artisan"}
+              {outcome === "refund" ? "Refund Customer" : "Pay Artisan"}
             </SubmitButton>
           </DialogFooter>
         </form>

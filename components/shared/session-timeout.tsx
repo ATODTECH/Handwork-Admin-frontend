@@ -215,10 +215,10 @@ const WarningDialog = ({ open, secondsLeft, onStay, onSignOut }: { open: boolean
       </DialogHeader>
       <DialogFooter className="m-0 grid grid-cols-2 gap-3 border-[#E9EBFB] bg-[#F7F8FF] px-6 py-4">
         <Button variant="outline" size="lg" onClick={onSignOut}>
-          Sign out
+          Sign Out
         </Button>
         <Button size="lg" onClick={onStay} autoFocus>
-          Stay signed in
+          Stay Signed In
         </Button>
       </DialogFooter>
     </DialogContent>
@@ -338,7 +338,7 @@ const LockDialog = ({ open, scope, tokens, identity, reauthenticate, onUnlocked,
 
           <DialogFooter className="m-0 grid grid-cols-2 gap-3 border-[#E9EBFB] bg-[#F7F8FF] px-6 py-4">
             <Button type="button" variant="outline" size="lg" onClick={onSignOut} disabled={unlock.isPending}>
-              Sign out
+              Sign Out
             </Button>
             <SubmitButton pending={unlock.isPending} pendingText="Checking…">
               Continue

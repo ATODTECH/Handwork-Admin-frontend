@@ -14,10 +14,10 @@ const column = createDataTableColumns<RequestForStaff>()
 
 /** The customer-facing labels speak to the customer ("Pay to confirm"); staff get neutral ones */
 const STAFF_STAGE_LABELS: Partial<Record<RequestStage, string>> = {
-  PUBLISHED: "No offers yet",
-  AWAITING_PAYMENT: "Awaiting payment",
+  PUBLISHED: "No Offers Yet",
+  AWAITING_PAYMENT: "Awaiting Payment",
   IN_PROGRESS: "Booked",
-  AWAITING_APPROVAL: "Awaiting customer confirmation",
+  AWAITING_APPROVAL: "Awaiting Customer Confirmation",
   CLOSED: "Closed",
 }
 

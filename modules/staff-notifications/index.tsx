@@ -19,14 +19,14 @@ import { SEMANTIC_TONES, type SemanticTone } from "@/lib/tones"
 import type { StaffNotification, StaffNotificationKind, StaffNotificationPage } from "@/types/admin/notifications"
 
 const KINDS: Record<StaffNotificationKind, { icon: LucideIcon, tone: SemanticTone, label: string }> = {
-  ARTISAN_REVIEW: { icon: UserRoundCheck, tone: "info", label: "Artisans to review" },
-  PROBLEM_REPORTED: { icon: CircleAlert, tone: "danger", label: "Problems to settle" },
-  PROBLEM_SETTLED: { icon: BadgeCheck, tone: "success", label: "Problems settled" },
-  WITHDRAWAL_REQUESTED: { icon: Wallet, tone: "warning", label: "Payouts to approve" },
-  ADVANCE_REQUESTED: { icon: BanknoteArrowUp, tone: "warning", label: "Advances to release" },
-  PAYOUT_FAILED: { icon: WalletCards, tone: "danger", label: "Failed payouts" },
-  REPORT: { icon: Flag, tone: "brand", label: "Reports to review" },
-  SUPPORT: { icon: Headset, tone: "info", label: "Support requests" },
+  ARTISAN_REVIEW: { icon: UserRoundCheck, tone: "info", label: "Artisans to Review" },
+  PROBLEM_REPORTED: { icon: CircleAlert, tone: "danger", label: "Problems to Settle" },
+  PROBLEM_SETTLED: { icon: BadgeCheck, tone: "success", label: "Problems Settled" },
+  WITHDRAWAL_REQUESTED: { icon: Wallet, tone: "warning", label: "Payouts to Approve" },
+  ADVANCE_REQUESTED: { icon: BanknoteArrowUp, tone: "warning", label: "Advances to Release" },
+  PAYOUT_FAILED: { icon: WalletCards, tone: "danger", label: "Failed Payouts" },
+  REPORT: { icon: Flag, tone: "brand", label: "Reports to Review" },
+  SUPPORT: { icon: Headset, tone: "info", label: "Support Requests" },
 }
 
 const PAGES: Record<StaffNotificationPage, string> = {
@@ -52,7 +52,7 @@ const NotificationRow = ({ notification, unseen, onOpen }: { notification: Staff
           {unseen && <span className="size-2 shrink-0 rounded-full bg-hw-primary" aria-label="New" />}
           <span className={cn("text-sm text-hw-grey-900", unseen ? "font-semibold" : "font-medium")}>{notification.title}</span>
           {notification.needs_action && (
-            <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", SEMANTIC_TONES.warning.chip)}>Needs action</span>
+            <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-medium", SEMANTIC_TONES.warning.chip)}>Needs Action</span>
           )}
         </div>
         {notification.detail && <p className="line-clamp-2 text-xs text-hw-grey-700">{notification.detail}</p>}
@@ -82,7 +82,7 @@ const StaffNotificationsIndex = () => {
       <PageHeader title={heading?.title ?? "Notifications"} description={heading?.description ?? "What needs your attention."} action={null} />
 
       {waiting.length > 0 && (
-        <div className="flex flex-wrap gap-2" aria-label="Waiting on staff">
+        <div className="flex flex-wrap gap-2" aria-label="Waiting on Staff">
           {waiting.map(([kind, count]) => {
             const { icon: Icon, label } = KINDS[kind]
             return (
@@ -100,8 +100,8 @@ const StaffNotificationsIndex = () => {
         <FilterTabs
           label="Show"
           tabs={[
-            { label: "Needs action", value: "action", count: data?.needs_action },
-            { label: `Last ${NOTIFICATION_DAYS} days`, value: "all", count: items.length },
+            { label: "Needs Action", value: "action", count: data?.needs_action },
+            { label: `Last ${NOTIFICATION_DAYS} Days`, value: "all", count: items.length },
           ]}
           value={view}
           onChange={setView}
@@ -109,15 +109,15 @@ const StaffNotificationsIndex = () => {
         />
         <Button variant="outline" size="sm" disabled={!unseenIds.length} onClick={() => markSeen(unseenIds)}>
           <CheckCheck data-icon="inline-start" />
-          Mark all as seen
+          Mark All as Seen
         </Button>
       </div>
 
-      <SectionCard title={view === "action" ? "Waiting on staff" : "Recent activity"}>
+      <SectionCard title={view === "action" ? "Waiting on Staff" : "Recent Activity"}>
         {isPending ? (
           <ListSkeleton rows={5} />
         ) : isError ? (
-          <EmptyState icon={BellRing} title="Couldn't load notifications" description="Check your connection and try again." action={<Button onClick={() => refetch()}>Try again</Button>} />
+          <EmptyState icon={BellRing} title="Couldn't Load Notifications" description="Check your connection and try again." action={<Button onClick={() => refetch()}>Try Again</Button>} />
         ) : shown.length ? (
           <ul className="flex flex-col divide-y divide-hw-border">
             {shown.map((notification) => (
@@ -132,7 +132,7 @@ const StaffNotificationsIndex = () => {
         ) : (
           <EmptyState
             icon={BellRing}
-            title={view === "action" ? "Nothing waiting" : "No activity yet"}
+            title={view === "action" ? "Nothing Waiting" : "No Activity Yet"}
             description={
               view === "action"
                 ? "New artisans to review, problems, payouts and reports will show up here."

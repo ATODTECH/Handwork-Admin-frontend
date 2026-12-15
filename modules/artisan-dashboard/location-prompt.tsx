@@ -14,10 +14,10 @@ const LocationPrompt = () => {
 
   return (
     <SectionCard
-      title="Add your location"
+      title="Add Your Location"
       description="Customers look for artisans near them. Tell us where you're based so they can find you."
     >
-      <LocationStep submitLabel="Save location" />
+      <LocationStep submitLabel="Save Location" />
     </SectionCard>
   )
 }

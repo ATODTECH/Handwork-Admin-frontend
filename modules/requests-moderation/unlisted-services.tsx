@@ -20,7 +20,7 @@ const UnlistedServices = ({ onSearch }: { onSearch: (name: string) => void }) =>
       <div className="flex items-start gap-2">
         <Lightbulb className="mt-0.5 size-4 shrink-0 text-hw-secondary" />
         <div className="flex flex-col gap-0.5">
-          <span className="text-sm font-semibold text-hw-grey-900">Services customers asked for</span>
+          <span className="text-sm font-semibold text-hw-grey-900">Services Customers Asked For</span>
           <span className="text-xs text-hw-grey-500">
             Click one to see its requests, then open a request and move it to a listed service.
           </span>
@@ -40,7 +40,7 @@ const UnlistedServices = ({ onSearch }: { onSearch: (name: string) => void }) =>
               >
                 <span className="flex flex-col">
                   <span className="font-medium text-hw-grey-900">{name}</span>
-                  <span className="text-xs text-hw-grey-500">{category ?? "Not listed"}</span>
+                  <span className="text-xs text-hw-grey-500">{category ?? "Not Listed"}</span>
                 </span>
                 <Badge variant="secondary" className="tabular-nums">{count}</Badge>
               </button>

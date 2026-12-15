@@ -31,7 +31,7 @@ const DeactivateDialog = ({ member, onOpenChange }: { member: StaffMember | null
         </DialogHeader>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)} disabled={deactivate.isPending}>
-            Keep access
+            Keep Access
           </Button>
           <SubmitButton
             type="button"
@@ -93,7 +93,7 @@ const StaffPanel = ({ isAdmin }: { isAdmin: boolean }) => {
         isAdmin && (
           <Button size="sm" onClick={() => setAdding(true)}>
             <UserPlus data-icon="inline-start" />
-            Add staff
+            Add Staff
           </Button>
         )
       }

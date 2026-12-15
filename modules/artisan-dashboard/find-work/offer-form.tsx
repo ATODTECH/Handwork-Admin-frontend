@@ -156,21 +156,21 @@ const OfferForm = ({ requestId, offer, materialsWanted, onDone }: OfferFormProps
     <StepForm
       onSubmit={formik.handleSubmit}
       pending={isSubmitting}
-      submitLabel={revising ? "Update offer" : "Send offer"}
+      submitLabel={revising ? "Update Offer" : "Send Offer"}
       pendingLabel={revising ? "Updating…" : "Sending…"}
       formError={formLevelError(error, API_FIELDS)}
     >
       <div className="grid gap-6 sm:grid-cols-2">
         <FormField
           {...textFieldProps(formik, "price", { digits: true })}
-          label="Your price"
+          label="Your Price"
           placeholder="20000"
           startAddon={NairaAddon}
           description={price >= 500 ? `You'd receive ${formatNairaAmount(artisanEarnings(price))} after our 10% fee.` : "The total the customer pays."}
         />
         <FormField
           {...textFieldProps(formik, "completionDays", { digits: true })}
-          label="Days to finish"
+          label="Days to Finish"
           placeholder="2"
           endAddon={<span className="text-hw-grey-500">days</span>}
         />
@@ -178,7 +178,7 @@ const OfferForm = ({ requestId, offer, materialsWanted, onDone }: OfferFormProps
 
       <Check
         id="isEstimate"
-        label="This is an estimate"
+        label="This Is an Estimate"
         description="Tick it if you need to see the job before you can give a final price (a car or an AC unit, say)."
         checked={values.isEstimate}
         disabled={isSubmitting}
@@ -187,7 +187,7 @@ const OfferForm = ({ requestId, offer, materialsWanted, onDone }: OfferFormProps
 
       <TextareaField
         {...textFieldProps(formik, "description")}
-        label="What you'll do"
+        label="What You'll Do"
         placeholder="How you'll do the job, what you'll use, and anything that sets your offer apart."
         maxLength={3000}
       />
@@ -195,14 +195,14 @@ const OfferForm = ({ requestId, offer, materialsWanted, onDone }: OfferFormProps
       <div className="grid gap-4 sm:grid-cols-2">
         <Check
           id="materialsIncluded"
-          label="Materials included"
+          label="Materials Included"
           checked={values.materialsIncluded}
           disabled={isSubmitting}
           onChange={(checked) => setFieldValue("materialsIncluded", checked)}
         />
         <Check
           id="labourIncluded"
-          label="Labour included"
+          label="Labour Included"
           checked={values.labourIncluded}
           disabled={isSubmitting}
           onChange={(checked) => setFieldValue("labourIncluded", checked)}
@@ -211,7 +211,7 @@ const OfferForm = ({ requestId, offer, materialsWanted, onDone }: OfferFormProps
 
       <TextareaField
         {...textFieldProps(formik, "additionalCharges")}
-        label="Anything that could cost extra (optional)"
+        label="Anything That Could Cost Extra (optional)"
         placeholder="e.g. Parts are extra, usually ₦3,000–₦6,000. Leave empty if there's nothing."
         maxLength={1000}
       />
@@ -220,7 +220,7 @@ const OfferForm = ({ requestId, offer, materialsWanted, onDone }: OfferFormProps
         <FormField {...textFieldProps(formik, "warranty")} label="Warranty (optional)" placeholder="e.g. 3 months on workmanship" maxLength={300} />
         <DateField
           {...fieldState(formik, "validUntil")}
-          label="Offer valid until (optional)"
+          label="Offer Valid Until (optional)"
           disablePast
           value={values.validUntil}
           onValueChange={(date) => setFieldValue("validUntil", date)}

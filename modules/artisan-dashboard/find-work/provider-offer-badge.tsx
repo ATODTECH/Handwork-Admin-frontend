@@ -6,9 +6,9 @@ import type { OfferStatus, ProviderOffer } from "@/types/account/requests"
 
 // How a provider's own offer stands, in their words
 const PROVIDER_OFFER_STATUS: Record<OfferStatus, { label: string, tone: SemanticTone }> = {
-  SUBMITTED: { label: "Offer sent", tone: "info" },
+  SUBMITTED: { label: "Offer Sent", tone: "info" },
   ACCEPTED: { label: "Accepted", tone: "success" },
-  REJECTED: { label: "Not chosen", tone: "neutral" },
+  REJECTED: { label: "Not Chosen", tone: "neutral" },
   WITHDRAWN: { label: "Withdrawn", tone: "neutral" },
   EXPIRED: { label: "Expired", tone: "warning" },
 }

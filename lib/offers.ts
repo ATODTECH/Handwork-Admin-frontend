@@ -8,7 +8,7 @@ export const NOT_STATED = "Not stated"
 export const OFFER_STATUS: Record<OfferStatus, { label: string, tone: SemanticTone }> = {
   SUBMITTED: { label: "Open", tone: "info" },
   ACCEPTED: { label: "Accepted", tone: "success" },
-  REJECTED: { label: "Turned down", tone: "neutral" },
+  REJECTED: { label: "Turned Down", tone: "neutral" },
   WITHDRAWN: { label: "Withdrawn", tone: "neutral" },
   EXPIRED: { label: "Expired", tone: "warning" },
 }
@@ -46,9 +46,9 @@ export type OfferSort = "newest" | "price" | "fastest" | "rating"
 
 export const OFFER_SORTS: { value: OfferSort, label: string }[] = [
   { value: "newest", label: "Newest" },
-  { value: "price", label: "Lowest price" },
+  { value: "price", label: "Lowest Price" },
   { value: "fastest", label: "Fastest" },
-  { value: "rating", label: "Best rated" },
+  { value: "rating", label: "Best Rated" },
 ]
 
 /** Sorting only orders the list: nothing is labelled "best", the customer weighs it up */

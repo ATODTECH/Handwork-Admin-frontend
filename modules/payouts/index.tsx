@@ -17,10 +17,10 @@ import { payoutColumns } from "./columns"
 const PAGE_SIZE = 10
 
 const TABS: { value: WithdrawalFilter, label: string }[] = [
-  { value: "pending", label: "Waiting for approval" },
+  { value: "pending", label: "Waiting for Approval" },
   { value: "processing", label: "Sending" },
   { value: "paid", label: "Sent" },
-  { value: "unsuccessful", label: "Failed or rejected" },
+  { value: "unsuccessful", label: "Failed or Rejected" },
 ]
 
 const EMPTY: Record<WithdrawalFilter, string> = {
@@ -105,7 +105,7 @@ const PayoutsIndex = () => {
         description="The money goes back to their balance. We'll send them this reason in the app."
         quickReasons={QUICK_REASONS}
         placeholder="e.g. The account name doesn't match your ID. Please update your bank details."
-        submitLabel="Reject withdrawal"
+        submitLabel="Reject Withdrawal"
         pending={reject.isPending}
         onSubmit={(reason, done) =>
           rejecting &&

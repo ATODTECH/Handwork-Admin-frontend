@@ -36,25 +36,25 @@ const ArtisanReviews = () => {
           <SectionCard title="Reviews">
             <EmptyState
               icon={Star}
-              title="No reviews yet"
+              title="No Reviews Yet"
               description="Once a customer confirms a job and you're paid, they can leave a review. Good reviews help you win more offers."
             />
           </SectionCard>
         }
       >
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-          <SectionCard title="Your rating" description="Customers see this on your profile and your offers." className="lg:sticky lg:top-24">
+          <SectionCard title="Your Rating" description="Customers see this on your profile and your offers." className="lg:sticky lg:top-24">
             <ReviewSummary stats={stats} />
           </SectionCard>
 
-          <SectionCard title="What customers said" contentClassName="flex flex-col gap-5">
+          <SectionCard title="What Customers Said" contentClassName="flex flex-col gap-5">
             <FilterTabs
               label="Show reviews"
               value={filter}
               onChange={setFilter}
               tabs={[
                 { label: "All", value: "all", count: data.length },
-                { label: "Needs a reply", value: "unanswered", count: stats.unanswered },
+                { label: "Needs a Reply", value: "unanswered", count: stats.unanswered },
               ]}
             />
             {shown.length ? (
@@ -64,7 +64,7 @@ const ArtisanReviews = () => {
                 ))}
               </div>
             ) : (
-              <EmptyState icon={Star} title="All caught up" description="You've replied to every review." />
+              <EmptyState icon={Star} title="All Caught Up" description="You've replied to every review." />
             )}
           </SectionCard>
         </div>

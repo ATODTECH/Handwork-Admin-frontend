@@ -50,11 +50,11 @@ const OfferRow = ({ offer, onWithdraw }: { offer: OfferForStaff, onWithdraw: () 
       <Text>{offer.description}</Text>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
         {[
-          ["Ready in", completionLabel(offer.completion_days)],
+          ["Ready In", completionLabel(offer.completion_days)],
           ["Materials", includedLabel(offer.materials_included)],
           ["Warranty", offer.warranty || NOT_STATED],
-          ["Valid until", validUntilLabel(offer.valid_until)],
-          ["Extra charges", offer.additional_charges || "None stated"],
+          ["Valid Until", validUntilLabel(offer.valid_until)],
+          ["Extra Charges", offer.additional_charges || "None stated"],
           ["Revised", offer.revision_count ? `${offer.revision_count}×` : "No"],
         ].map(([term, value]) => (
           <div key={term} className="flex justify-between gap-2">
@@ -69,7 +69,7 @@ const OfferRow = ({ offer, onWithdraw }: { offer: OfferForStaff, onWithdraw: () 
         {offer.status === "SUBMITTED" && (
           <Button variant="outline" size="sm" className="ml-auto" onClick={onWithdraw}>
             <Undo2 data-icon="inline-start" />
-            Withdraw offer
+            Withdraw Offer
           </Button>
         )}
       </div>
@@ -103,7 +103,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
       </div>
 
       {request.custom_service && (
-        <DetailSection title="Service not on our list">
+        <DetailSection title="Service Not on Our List">
           <div className="flex flex-col gap-3">
             <Text>
               The customer typed &ldquo;{request.custom_service}&rdquo;
@@ -112,7 +112,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
             {closable && (
               <Button variant="outline" className="w-fit" onClick={() => setAssigning(true)}>
                 <ArrowRightLeft data-icon="inline-start" />
-                Move to a listed service
+                Move to a Listed Service
               </Button>
             )}
           </div>
@@ -120,12 +120,12 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
       )}
 
       {request.close_reason && (
-        <DetailSection title="Why it was closed">
+        <DetailSection title="Why It Was Closed">
           <Text>{request.close_reason}</Text>
         </DetailSection>
       )}
 
-      <DetailSection title="What they need">
+      <DetailSection title="What They Need">
         <div className="flex flex-col gap-4">
           <Text>{request.description}</Text>
           <DetailsGrid details={request.details} jobType={request.job_type} materials={request.materials} />
@@ -133,7 +133,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
         </div>
       </DetailSection>
 
-      <DetailSection title="Where and when">
+      <DetailSection title="Where and When">
         <WhereAndWhen request={request} />
       </DetailSection>
 
@@ -141,13 +141,13 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
         <DetailRow label="Name">{request.customer.name}</DetailRow>
         <DetailRow label="Email">{request.customer.email}</DetailRow>
         <DetailRow label="Account">{request.customer.is_active ? "Active" : "Deactivated"}</DetailRow>
-        {request.target_provider && <DetailRow label="Sent only to">{request.target_provider.name}</DetailRow>}
+        {request.target_provider && <DetailRow label="Sent Only To">{request.target_provider.name}</DetailRow>}
       </DetailSection>
 
       <DetailSection title="Timeline">
         <DetailRow label="Started">{formatActivityDate(request.created_at)}</DetailRow>
         {request.published_at && <DetailRow label="Posted">{formatActivityDate(request.published_at)}</DetailRow>}
-        {request.expires_at && request.status === "OPEN" && <DetailRow label="Stops taking offers">{formatActivityDate(request.expires_at)}</DetailRow>}
+        {request.expires_at && request.status === "OPEN" && <DetailRow label="Stops Taking Offers">{formatActivityDate(request.expires_at)}</DetailRow>}
         {request.closed_at && <DetailRow label="Closed">{formatActivityDate(request.closed_at)}</DetailRow>}
       </DetailSection>
 
@@ -173,7 +173,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
         {closable && (
           <Button variant="destructive" className="w-full" onClick={() => setClosing(true)}>
             <Ban data-icon="inline-start" />
-            Close this request
+            Close This Request
           </Button>
         )}
       </div>
@@ -186,7 +186,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
         description={`It stops taking offers${offers.some(({ status }) => status === "SUBMITTED") ? " and the waiting offers are turned down" : ""}. ${request.customer.name} and those artisans are told, with your reason. This can't be undone.`}
         quickReasons={QUICK_REASONS}
         placeholder="Why it's being removed. The customer sees this."
-        submitLabel="Close request"
+        submitLabel="Close Request"
         pending={close.isPending}
         onSubmit={(reason, done) => close.mutate({ id: request.id, reason }, { onSuccess: done })}
       />
@@ -197,7 +197,7 @@ const RequestDetails = ({ request }: { request: RequestDetailForStaff }) => {
         description="The customer can no longer accept it. The artisan is told why, and the customer that an offer was removed."
         quickReasons={QUICK_REASONS}
         placeholder="Why it's being removed. The artisan sees this."
-        submitLabel="Withdraw offer"
+        submitLabel="Withdraw Offer"
         pending={withdraw.isPending}
         onSubmit={(reason, done) => withdrawing && withdraw.mutate({ id: withdrawing.id, reason }, { onSuccess: done })}
       />
@@ -226,7 +226,7 @@ const RequestSheet = ({ requestId, onOpenChange }: RequestSheetProps) => {
         ) : isError || !data ? (
           <div className="flex flex-col items-start gap-3">
             <Text>We couldn&apos;t load this request.</Text>
-            <Button variant="outline" size="sm" onClick={() => refetch()}>Try again</Button>
+            <Button variant="outline" size="sm" onClick={() => refetch()}>Try Again</Button>
           </div>
         ) : (
           <RequestDetails request={data} />

@@ -50,20 +50,20 @@ const adminNav = (openReports: number, waiting: number, supportOpen: number, adv
       { title: "Dashboard", href: ROUTES.dashboard, icon: LayoutDashboard },
       { title: "Artisans", href: ROUTES.artisans, icon: UserRoundCheck },
       { title: "Payouts", href: ROUTES.payouts, icon: Wallet },
-      { title: "Advances", href: ROUTES.advances, icon: BanknoteArrowUp, badge: advancesToRelease, badgeLabel: "Ready to release" },
+      { title: "Advances", href: ROUTES.advances, icon: BanknoteArrowUp, badge: advancesToRelease, badgeLabel: "Ready to Release" },
       { title: "User Management", href: ROUTES.users, icon: Users },
       { title: "Requests and Offers", href: ROUTES.requests, icon: ClipboardList },
       { title: "Bookings", href: ROUTES.bookings, icon: BookOpenCheck },
       { title: "Services", href: ROUTES.services, icon: Wrench },
-      { title: "Reported Content", href: ROUTES.reportedContent, icon: Flag, badge: openReports, badgeLabel: "Open reports" },
+      { title: "Reported Content", href: ROUTES.reportedContent, icon: Flag, badge: openReports, badgeLabel: "Open Reports" },
     ],
   },
   {
     label: "Insights",
     items: [
       { title: "Reports", href: ROUTES.reports, icon: ChartColumn },
-      { title: "Support", href: ROUTES.support, icon: Headset, badge: supportOpen, badgeLabel: "Waiting on us" },
-      { title: "Notifications", href: ROUTES.notifications, icon: BellRing, badge: waiting, badgeLabel: "Waiting on staff" },
+      { title: "Support", href: ROUTES.support, icon: Headset, badge: supportOpen, badgeLabel: "Waiting on Us" },
+      { title: "Notifications", href: ROUTES.notifications, icon: BellRing, badge: waiting, badgeLabel: "Waiting on Staff" },
       { title: "Settings", href: ROUTES.settings, icon: Settings },
     ],
   },
@@ -95,7 +95,7 @@ const AdminMenu = () => {
           <DropdownMenuLabel className="flex flex-col">
             <span className="truncate text-sm font-semibold text-hw-grey-900">{name}</span>
             <span className="text-xs font-normal text-hw-grey-500">
-              {me ? `${me.role === "ADMIN" ? "Admin" : "Support"} · Handwork Expert` : "Handwork Expert staff"}
+              {me ? `${me.role === "ADMIN" ? "Admin" : "Support"} · Handwork Expert` : "Handwork Expert Staff"}
             </span>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
@@ -106,11 +106,11 @@ const AdminMenu = () => {
         </DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/" />}>
           <Globe />
-          Back to website
+          Back to Website
         </DropdownMenuItem>
         <DropdownMenuItem variant="destructive" onClick={signOut}>
           <LogOut />
-          Sign out
+          Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

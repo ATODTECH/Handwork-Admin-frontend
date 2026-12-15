@@ -36,8 +36,8 @@ const ServicesStep = () => {
     <StepForm
       onSubmit={formik.handleSubmit}
       pending={isPending}
-      submitLabel="Save and continue"
-      pendingLabel="Saving your services…"
+      submitLabel="Save and Continue"
+      pendingLabel="Saving Your Services…"
       formError={formLevelError(error, SKILL_API_FIELDS)}
     >
       <SkillFields formik={formik} />

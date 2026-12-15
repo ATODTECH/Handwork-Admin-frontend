@@ -68,7 +68,7 @@ const Target = ({ target }: { target: ReportTargetDetails }) => {
         <>
           <DetailRow label="Reference">{target.reference}</DetailRow>
           <DetailRow label="Title">{target.title}</DetailRow>
-          <DetailRow label="Stage">{target.stage.replaceAll("_", " ").toLowerCase()}</DetailRow>
+          <DetailRow label="Stage">{target.stage.replaceAll("_", " ").toLowerCase().replace(/\b[a-z]/g, (letter) => letter.toUpperCase())}</DetailRow>
           <Text>{target.description}</Text>
         </>
       )
@@ -109,7 +109,7 @@ const ReportSheet = ({ report, onOpenChange, onResolve }: ReportSheetProps) => {
             <ReportStatusBadge status={report.status} />
           </div>
 
-          <DetailSection title="What the reporter said">
+          <DetailSection title="What the Reporter Said">
             <Text>{report.details || "No details given."}</Text>
           </DetailSection>
 
@@ -121,7 +121,7 @@ const ReportSheet = ({ report, onOpenChange, onResolve }: ReportSheetProps) => {
 
           <Person title="Reported" person={report.reported_user}>
             {report.reported_user && (
-              <DetailRow label="Reports about them">
+              <DetailRow label="Reports About Them">
                 {`${report.reported_user.reports_received} in all, ${report.reported_user.reports_actioned} acted on`}
               </DetailRow>
             )}
@@ -131,7 +131,7 @@ const ReportSheet = ({ report, onOpenChange, onResolve }: ReportSheetProps) => {
           {report.status !== "OPEN" && (
             <DetailSection title={`Settled by ${report.resolved_by ?? "staff"}`}>
               {report.resolved_at && <DetailRow label="When">{formatActivityDate(report.resolved_at)}</DetailRow>}
-              <DetailRow label="Content removed">{report.content_hidden ? "Yes" : "No"}</DetailRow>
+              <DetailRow label="Content Removed">{report.content_hidden ? "Yes" : "No"}</DetailRow>
               <Text>{report.resolution_note}</Text>
             </DetailSection>
           )}
@@ -145,7 +145,7 @@ const ReportSheet = ({ report, onOpenChange, onResolve }: ReportSheetProps) => {
                 </p>
               )}
               <Button className="w-full" onClick={() => onResolve(report)}>
-                Settle this report
+                Settle This Report
               </Button>
             </div>
           )}

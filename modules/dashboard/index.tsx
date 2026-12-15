@@ -56,7 +56,7 @@ const ListCard = <T,>({ title, description, href, linkLabel, items, empty, rende
       isError={query.isError}
       onRetry={query.refetch}
       isEmpty={!items.length}
-      empty={<EmptyState icon={ShieldCheck} title="All clear" description={empty} className="p-6" />}
+      empty={<EmptyState icon={ShieldCheck} title="All Clear" description={empty} className="p-6" />}
     >
       <ItemGroup className="gap-3">{items.map(render)}</ItemGroup>
     </QueryContent>
@@ -66,7 +66,7 @@ const ListCard = <T,>({ title, description, href, linkLabel, items, empty, rende
 const Stats = ({ data, loading }: { data?: AdminOverview, loading: boolean }) => (
   <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5">
     <StatCard
-      label="Revenue this month"
+      label="Revenue This Month"
       value={data && formatNairaAmount(data.revenue.this_month)}
       hint={data ? `${monthOnMonth(Number(data.revenue.this_month), Number(data.revenue.last_month))} · our 10% fee` : undefined}
       icon={TrendingUp}
@@ -74,7 +74,7 @@ const Stats = ({ data, loading }: { data?: AdminOverview, loading: boolean }) =>
       loading={loading}
     />
     <StatCard
-      label="Held for customers"
+      label="Held for Customers"
       value={data && formatNairaAmount(data.held.amount)}
       hint={data && `${formatCount(data.held.bookings)} paid jobs waiting for confirmation`}
       icon={Landmark}
@@ -90,7 +90,7 @@ const Stats = ({ data, loading }: { data?: AdminOverview, loading: boolean }) =>
       loading={loading}
     />
     <StatCard
-      label="Approved artisans"
+      label="Approved Artisans"
       value={data && formatCount(data.artisans.approved)}
       hint={data && `${formatCount(data.artisans.awaiting_review)} awaiting review · ${formatCount(data.artisans.onboarding)} onboarding`}
       icon={UserRoundCheck}
@@ -98,7 +98,7 @@ const Stats = ({ data, loading }: { data?: AdminOverview, loading: boolean }) =>
       loading={loading}
     />
     <StatCard
-      label="Bookings this month"
+      label="Bookings This Month"
       value={data && formatCount(data.bookings.this_month)}
       hint={
         data &&
@@ -127,7 +127,7 @@ const DashboardOverview = () => {
         action={
           <Button render={<Link href={ROUTES.artisans} />} nativeButton={false}>
             <ShieldCheck data-icon="inline-start" />
-            Review artisans
+            Review Artisans
           </Button>
         }
       />
@@ -136,7 +136,7 @@ const DashboardOverview = () => {
 
       <div className="grid gap-6 xl:grid-cols-2">
         <ListCard
-          title="Artisans awaiting review"
+          title="Artisans Awaiting Review"
           description={data ? `${formatCount(data.artisans.awaiting_review)} finished onboarding and can't take jobs until approved.` : "Finished onboarding, waiting for approval."}
           href={ROUTES.artisans}
           linkLabel="Review"
@@ -154,7 +154,7 @@ const DashboardOverview = () => {
           )}
         />
         <ListCard
-          title="Withdrawals awaiting approval"
+          title="Withdrawals Awaiting Approval"
           description={pendingWithdrawals ? `${formatCount(pendingWithdrawals)} totalling ${formatNairaAmount(data?.withdrawals.pending_amount ?? 0)}.` : "Artisans' requests to be paid out."}
           href={ROUTES.payouts}
           linkLabel="Payouts"
@@ -176,7 +176,7 @@ const DashboardOverview = () => {
           )}
         />
         <ListCard
-          title="Recent bookings"
+          title="Recent Bookings"
           description="The latest requests customers made."
           href={ROUTES.bookings}
           linkLabel="Bookings"
@@ -203,7 +203,7 @@ const DashboardOverview = () => {
           )}
         />
         <ListCard
-          title="Recent sign-ups"
+          title="Recent Sign-Ups"
           description="New customers and artisans, newest first."
           href={ROUTES.users}
           linkLabel="Users"

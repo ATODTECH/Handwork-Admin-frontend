@@ -29,9 +29,9 @@ const ApproveDialog = ({ withdrawal, onOpenChange }: ApproveDialogProps) => {
         {withdrawal && (
           <div className="flex flex-col gap-2 rounded-xl bg-secondary px-4 py-3 text-sm">
             <DetailRow label="Artisan">{withdrawal.artisan.name}</DetailRow>
-            <DetailRow label="Account name">{withdrawal.account_name}</DetailRow>
+            <DetailRow label="Account Name">{withdrawal.account_name}</DetailRow>
             <DetailRow label="Bank">{withdrawal.bank_name}</DetailRow>
-            <DetailRow label="Account number">{withdrawal.account_number}</DetailRow>
+            <DetailRow label="Account Number">{withdrawal.account_number}</DetailRow>
           </div>
         )}
         <DialogFooter>
@@ -45,7 +45,7 @@ const ApproveDialog = ({ withdrawal, onOpenChange }: ApproveDialogProps) => {
             pendingText="Sending…"
             onClick={() => withdrawal && mutate(withdrawal.id, { onSettled: () => onOpenChange(false) })}
           >
-            Approve and send
+            Approve and Send
           </SubmitButton>
         </DialogFooter>
       </DialogContent>

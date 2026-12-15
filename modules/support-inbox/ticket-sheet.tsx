@@ -48,11 +48,11 @@ const StaffReplyBox = ({ ticket }: { ticket: TicketForStaff }) => {
       <div className="flex flex-wrap justify-end gap-2">
         <Button variant="outline" disabled={!text.trim() || reply.isPending} onClick={() => send("RESOLVED")}>
           {reply.isPending && then === "RESOLVED" ? <Spinner data-icon="inline-start" /> : <CircleCheckBig data-icon="inline-start" />}
-          Send and resolve
+          Send and Resolve
         </Button>
         <Button disabled={!text.trim() || reply.isPending} onClick={() => send("WAITING")}>
           {reply.isPending && then === "WAITING" ? <Spinner data-icon="inline-start" /> : <SendHorizontal data-icon="inline-start" />}
-          Send reply
+          Send Reply
         </Button>
       </div>
     </div>
@@ -85,7 +85,7 @@ const Details = ({ ticket }: { ticket: TicketForStaff }) => {
         <StaffReplyBox ticket={ticket} />
       </div>
 
-      <DetailSection title="Who asked">
+      <DetailSection title="Who Asked">
         <DetailRow label="Name">{ticket.contact.name}</DetailRow>
         <DetailRow label="Email">{ticket.contact.email || null}</DetailRow>
         <DetailRow label="Phone">{ticket.contact.phone || null}</DetailRow>
@@ -100,13 +100,13 @@ const Details = ({ ticket }: { ticket: TicketForStaff }) => {
       <DetailSection title="Handling">
         <div className="flex flex-col gap-3">
           <label className="flex items-center justify-between gap-3 text-[13px] text-hw-grey-900">
-            <span className="font-medium">Assigned to</span>
+            <span className="font-medium">Assigned To</span>
             <Select
               items={assignItems}
               value={ticket.assigned_to?.id ?? UNASSIGNED}
               onValueChange={(next) => assign.mutate({ id: ticket.id, staff: next === UNASSIGNED ? null : String(next) })}
             >
-              <SelectTrigger className="h-9 w-48" aria-label="Assigned to">
+              <SelectTrigger className="h-9 w-48" aria-label="Assigned To">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -122,7 +122,7 @@ const Details = ({ ticket }: { ticket: TicketForStaff }) => {
               onClick={() => update.mutate({ id: ticket.id, priority: ticket.priority === "HIGH" ? "NORMAL" : "HIGH" })}
             >
               <Flag data-icon="inline-start" />
-              {ticket.priority === "HIGH" ? "Set to normal priority" : "Mark high priority"}
+              {ticket.priority === "HIGH" ? "Set to Normal Priority" : "Mark High Priority"}
             </Button>
             {ticket.status === "RESOLVED" ? (
               <Button variant="outline" size="sm" disabled={update.isPending} onClick={() => update.mutate({ id: ticket.id, status: "OPEN" })}>
@@ -132,7 +132,7 @@ const Details = ({ ticket }: { ticket: TicketForStaff }) => {
             ) : (
               <Button variant="outline" size="sm" disabled={update.isPending} onClick={() => update.mutate({ id: ticket.id, status: "RESOLVED" })}>
                 <CircleCheckBig data-icon="inline-start" />
-                Resolve without replying
+                Resolve Without Replying
               </Button>
             )}
           </div>
@@ -153,14 +153,14 @@ const TicketSheet = ({ ticketId, onOpenChange }: { ticketId: number | null, onOp
   }, [loaded, ticketId, queryClient])
 
   return (
-    <DetailSheet open={ticketId !== null} onOpenChange={onOpenChange} title="Support request">
+    <DetailSheet open={ticketId !== null} onOpenChange={onOpenChange} title="Support Request">
       {ticketId !== null &&
         (isPending ? (
           <Skeleton className="h-80 rounded-xl" />
         ) : isError || !data ? (
           <div className="flex flex-col items-start gap-3">
             <p className="text-sm text-hw-grey-500">We couldn&apos;t load this request.</p>
-            <Button variant="outline" size="sm" onClick={() => refetch()}>Try again</Button>
+            <Button variant="outline" size="sm" onClick={() => refetch()}>Try Again</Button>
           </div>
         ) : (
           <Details ticket={data} />

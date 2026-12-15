@@ -46,23 +46,23 @@ const BookingSheet = ({ booking, onOpenChange, onResolve }: BookingSheetProps) =
           <BookingStatusBadge status={booking.status} viewer="staff" />
         </div>
 
-        {booking.dispute_reason && <Note title="Problem reported">{booking.dispute_reason}</Note>}
+        {booking.dispute_reason && <Note title="Problem Reported">{booking.dispute_reason}</Note>}
         {booking.resolution_note && <Note title={`Settled by ${booking.resolved_by ?? "staff"}`}>{booking.resolution_note}</Note>}
-        {booking.cancellation_reason && <Note title="Why it was cancelled">{booking.cancellation_reason}</Note>}
+        {booking.cancellation_reason && <Note title="Why It Was Cancelled">{booking.cancellation_reason}</Note>}
 
-        <Note title="What the customer asked for">{booking.description || "No details given."}</Note>
+        <Note title="What the Customer Asked For">{booking.description || "No details given."}</Note>
 
         <DetailSection title="Money">
           <DetailRow label="Budget">{formatNairaAmount(booking.budget)}</DetailRow>
-          <DetailRow label="Artisan's price">{booking.agreed_amount && formatNairaAmount(booking.agreed_amount)}</DetailRow>
-          {booking.agreed_amount && <DetailRow label="Artisan receives">{formatNairaAmount(artisanEarnings(bookingAmount(booking)))}</DetailRow>}
-          <DetailRow label="Paystack reference">{booking.payment_reference || null}</DetailRow>
+          <DetailRow label="Artisan's Price">{booking.agreed_amount && formatNairaAmount(booking.agreed_amount)}</DetailRow>
+          {booking.agreed_amount && <DetailRow label="Artisan Receives">{formatNairaAmount(artisanEarnings(bookingAmount(booking)))}</DetailRow>}
+          <DetailRow label="Paystack Reference">{booking.payment_reference || null}</DetailRow>
         </DetailSection>
 
         {booking.advance && booking.advance.requests.length > 0 && (
           <DetailSection title="Advances">
-            <DetailRow label="Released to the artisan">{formatNairaAmount(booking.advance.released)}</DetailRow>
-            <DetailRow label="Limit (half of what was paid)">{formatNairaAmount(booking.advance.cap)}</DetailRow>
+            <DetailRow label="Released to the Artisan">{formatNairaAmount(booking.advance.released)}</DetailRow>
+            <DetailRow label="Limit (Half of What Was Paid)">{formatNairaAmount(booking.advance.cap)}</DetailRow>
             <ul className="flex flex-col gap-2 pt-2">
               {booking.advance.requests.map((request) => (
                 <li key={request.id} className="flex flex-col gap-1.5 rounded-xl border border-hw-grey-200 p-3">
@@ -80,8 +80,8 @@ const BookingSheet = ({ booking, onOpenChange, onResolve }: BookingSheetProps) =
           </DetailSection>
         )}
 
-        <DetailSection title="When and where">
-          <DetailRow label="Job date">{formatSchedule(booking.scheduled_date, booking.scheduled_time)}</DetailRow>
+        <DetailSection title="When and Where">
+          <DetailRow label="Job Date">{formatSchedule(booking.scheduled_date, booking.scheduled_time)}</DetailRow>
           <DetailRow label="Address">{booking.address}</DetailRow>
         </DetailSection>
 
@@ -91,10 +91,10 @@ const BookingSheet = ({ booking, onOpenChange, onResolve }: BookingSheetProps) =
         <DetailSection title="Timeline">
           <DetailRow label="Booked">{formatActivityDate(booking.created_at)}</DetailRow>
           {booking.fully_paid_at && <DetailRow label="Paid">{formatActivityDate(booking.fully_paid_at)}</DetailRow>}
-          {booking.completed_at && <DetailRow label="Marked done">{formatActivityDate(booking.completed_at)}</DetailRow>}
-          {booking.disputed_at && <DetailRow label="Problem reported">{formatActivityDate(booking.disputed_at)}</DetailRow>}
+          {booking.completed_at && <DetailRow label="Marked Done">{formatActivityDate(booking.completed_at)}</DetailRow>}
+          {booking.disputed_at && <DetailRow label="Problem Reported">{formatActivityDate(booking.disputed_at)}</DetailRow>}
           {booking.resolved_at && <DetailRow label="Settled">{formatActivityDate(booking.resolved_at)}</DetailRow>}
-          {booking.released_at && <DetailRow label="Artisan paid">{formatActivityDate(booking.released_at)}</DetailRow>}
+          {booking.released_at && <DetailRow label="Artisan Paid">{formatActivityDate(booking.released_at)}</DetailRow>}
           {booking.cancelled_at && <DetailRow label="Cancelled">{formatActivityDate(booking.cancelled_at)}</DetailRow>}
         </DetailSection>
 
@@ -104,7 +104,7 @@ const BookingSheet = ({ booking, onOpenChange, onResolve }: BookingSheetProps) =
           <div className="pt-5">
             {onResolve ? (
               <Button className="w-full" onClick={() => onResolve(booking)}>
-                Settle the problem
+                Settle the Problem
               </Button>
             ) : (
               <p className="text-xs text-hw-grey-500">Only admins can refund the customer or pay the artisan. Ask an admin to settle it.</p>

@@ -50,8 +50,8 @@ const FindWork = () => {
   const notApproved = feed.isError && isApiError(feed.error) && feed.error.status === 403
   const filtered = !!term.trim() || category !== ANY || state !== ANY
 
-  const categoryItems = [{ value: ANY, label: "All categories" }, ...categories.map(({ id, name }) => ({ value: String(id), label: name }))]
-  const stateItems = [{ value: ANY, label: "All states" }, ...NIGERIAN_STATES.map((name) => ({ value: name, label: name }))]
+  const categoryItems = [{ value: ANY, label: "All Categories" }, ...categories.map(({ id, name }) => ({ value: String(id), label: name }))]
+  const stateItems = [{ value: ANY, label: "All States" }, ...NIGERIAN_STATES.map((name) => ({ value: name, label: name }))]
 
   return (
     <>
@@ -59,7 +59,7 @@ const FindWork = () => {
       {notApproved ? (
         <EmptyState
           icon={ShieldCheck}
-          title="Requests open up once you're approved"
+          title="Requests Open Up Once You're Approved"
           description="Our team is reviewing your account. You'll be able to see customers' requests and send offers as soon as you're approved."
         />
       ) : (
@@ -107,7 +107,7 @@ const FindWork = () => {
             empty={
               <EmptyState
                 icon={SearchX}
-                title={scope === "saved" ? "Nothing saved yet" : filtered ? "No requests match" : "No open requests right now"}
+                title={scope === "saved" ? "Nothing Saved Yet" : filtered ? "No Requests Match" : "No Open Requests Right Now"}
                 description={
                   scope === "saved"
                     ? "Save a request to come back to it before you send an offer."

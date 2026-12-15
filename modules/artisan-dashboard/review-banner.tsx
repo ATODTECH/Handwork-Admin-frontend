@@ -21,7 +21,7 @@ const ReviewBanner = () => {
     return (
       <Alert variant="warning">
         <Hourglass />
-        <AlertTitle className="line-clamp-none">Your account is under review</AlertTitle>
+        <AlertTitle className="line-clamp-none">Your Account Is Under Review</AlertTitle>
         <AlertDescription>
           <p>
             Thanks for joining Handwork Expert! Our team is checking your details. We&apos;ll notify you once you&apos;re
@@ -37,7 +37,7 @@ const ReviewBanner = () => {
     return (
       <Alert variant="destructive" className="border-[#F5C2BE] bg-[#FFF0EF]">
         <TriangleAlert />
-        <AlertTitle className="line-clamp-none">We need a few changes before we can approve you</AlertTitle>
+        <AlertTitle className="line-clamp-none">We Need a Few Changes Before We Can Approve You</AlertTitle>
         <AlertDescription>
           <p>
             {onOverview ? (
@@ -45,7 +45,7 @@ const ReviewBanner = () => {
             ) : (
               <>
                 <Link href={ACCOUNT_ROUTES.artisanHome} className="font-medium underline underline-offset-2">
-                  See what to update
+                  See What to Update
                 </Link>{" "}
                 and we&apos;ll review your account again.
               </>

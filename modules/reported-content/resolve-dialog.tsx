@@ -22,13 +22,13 @@ const MAX_NOTE = 2000
 const OPTIONS: ChoiceOption<ResolveReport["outcome"]>[] = [
   {
     value: "action",
-    label: "Something was wrong",
+    label: "Something Was Wrong",
     description: "We tell the reporter we took action.",
     icon: ShieldAlert,
   },
   {
     value: "dismiss",
-    label: "Nothing against our rules",
+    label: "Nothing Against Our Rules",
     description: "We tell the reporter we looked and found nothing wrong.",
     icon: ShieldCheck,
   },
@@ -55,7 +55,7 @@ const ResolveForm = ({ report, onDone }: { report: ReportForStaff, onDone: () =>
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <DialogHeader>
-        <DialogTitle>Settle this report</DialogTitle>
+        <DialogTitle>Settle This Report</DialogTitle>
         <DialogDescription>
           {report.other_open_reports > 0
             ? `This also settles ${report.other_open_reports} other open ${report.other_open_reports === 1 ? "report" : "reports"} about the same ${TARGET_NOUNS[report.target_type]}.`
@@ -89,7 +89,7 @@ const ResolveForm = ({ report, onDone }: { report: ReportForStaff, onDone: () =>
 
       <TextareaField
         name="report-note"
-        label={removing ? "Note (sent to the person whose content is removed)" : "Note for our records"}
+        label={removing ? "Note (sent to the person whose content is removed)" : "Note for Our Records"}
         value={note}
         onChange={(event) => setNote(event.target.value)}
         onBlur={() => setTouched(true)}
@@ -105,7 +105,7 @@ const ResolveForm = ({ report, onDone }: { report: ReportForStaff, onDone: () =>
           Cancel
         </Button>
         <SubmitButton pending={isPending} pendingText="Settling…" size="default" variant={removing ? "destructive" : "default"}>
-          {outcome === "dismiss" ? "Dismiss report" : removing ? "Remove and settle" : "Settle report"}
+          {outcome === "dismiss" ? "Dismiss Report" : removing ? "Remove and Settle" : "Settle Report"}
         </SubmitButton>
       </DialogFooter>
     </form>
