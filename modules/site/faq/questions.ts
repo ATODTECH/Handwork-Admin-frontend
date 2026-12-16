@@ -1,29 +1,28 @@
-"use client"
-
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Plus } from "lucide-react";
-import { JoinNetwork } from "@/components/site/join-network";
-
+import { Compass, LockKeyhole, Ruler, UserRound, type LucideIcon } from "lucide-react"
 
 interface FaqItem {
-  question: string;
-  answer: string;
+  question: string
+  answer: string
 }
 
-interface FaqGroup {
-  title: string;
-  items: FaqItem[];
+interface FaqTopic {
+  /** Anchor the topic list links to */
+  id: string
+  icon: LucideIcon
+  title: string
+  items: FaqItem[]
 }
 
-const FAQ_GROUPS: FaqGroup[] = [
+export const faqTopics: FaqTopic[] = [
   {
-    title: "Getting started",
+    id: "getting-started",
+    icon: Compass,
+    title: "Getting Started",
     items: [
       {
         question: "What is Handwork Expert?",
         answer:
-          "Handwork Expert is a marketplace in Nigeria that connects customers with verified artisans: plumbers, electricians, tailors, mechanics, cleaners and more. You can post a request and compare offers, or book an artisan directly, and your payment is held safely until the job is done.",
+          "Handwork Expert is a Nigerian marketplace that connects customers with verified artisans. Your payment is held safely until the job is done.",
       },
       {
         question: "How does it work?",
@@ -43,7 +42,9 @@ const FAQ_GROUPS: FaqGroup[] = [
     ],
   },
   {
-    title: "For customers",
+    id: "for-customers",
+    icon: UserRound,
+    title: "For Customers",
     items: [
       {
         question: "How do I book an artisan?",
@@ -78,7 +79,9 @@ const FAQ_GROUPS: FaqGroup[] = [
     ],
   },
   {
-    title: "For artisans",
+    id: "for-artisans",
+    icon: Ruler,
+    title: "For Artisans",
     items: [
       {
         question: "How do I sign up as an artisan?",
@@ -113,7 +116,9 @@ const FAQ_GROUPS: FaqGroup[] = [
     ],
   },
   {
-    title: "Payments and safety",
+    id: "payments-and-safety",
+    icon: LockKeyhole,
+    title: "Payments and Safety",
     items: [
       {
         question: "How do I pay?",
@@ -142,91 +147,4 @@ const FAQ_GROUPS: FaqGroup[] = [
       },
     ],
   },
-];
-
-function AccordionItem({
-  item,
-  isOpen,
-  onToggle,
-}: {
-  item: FaqItem;
-  isOpen: boolean;
-  onToggle: () => void;
-}) {
-  return (
-    <div className="rounded-xl px-5 bg-white">
-      <button
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        className="flex w-full items-center justify-between gap-4 py-5 text-left"
-      >
-        <span className="text-[1rem] 425xl:text-lg font-semibold text-primary-text">{item.question}</span>
-        <motion.span
-          animate={{ rotate: isOpen ? 45 : 0 }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="shrink-0 text-[#858585]"
-        >
-          <Plus size={18} strokeWidth={2.5} />
-        </motion.span>
-      </button>
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="content"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="overflow-hidden"
-          >
-            <p className="pb-5 font-normal text-sm 425xl:text-[1rem] leading-relaxed text-black">
-              {item.answer}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
-
-const ContentFAQIndex = () => {
-  const [openQuestion, setOpenQuestion] = useState<string | null>(FAQ_GROUPS[0].items[0].question);
-
-  const handleToggle = (question: string) => {
-    setOpenQuestion((prev) => (prev === question ? null : question));
-  };
-
-  return (
-    <section className="w-full flex flex-col items-center relative px-4 p-16 sm:px-16 xl:px-28 bg-[#FCFCFC]">
-      <div className="flex flex-col w-full lg:max-w-[90%] items-center">
-        <div className="flex flex-col items-center w-[90%] md:w-full my-16">
-          <h3 className="font-semibold text-center text-2xl 425xl:text-3xl sm:text-4xl lg:text-[2.75rem] lg:leading-14 tracking-[2%] text-secondary-orange mb-6.25">Frequently Asked Questions</h3>
-          <p className=" text-[#858585] tracking-[2%] text-center text-sm 425xl:text-[1rem] max-w-[95%] 425xl:max-w-[80%] md:max-w-[50%]">
-            Have questions? Here you’ll find the answers most valued by our customers, along with access to step-by-step instructions and support.
-          </p>
-        </div>
-
-        <div className="flex flex-col gap-12 w-full my-16">
-          {FAQ_GROUPS.map((group) => (
-            <div key={group.title} className="flex flex-col gap-4">
-              <h4 className="text-xl 425xl:text-2xl font-semibold text-primary-text">{group.title}</h4>
-              {group.items.map((item) => (
-                <AccordionItem
-                  key={item.question}
-                  item={item}
-                  isOpen={openQuestion === item.question}
-                  onToggle={() => handleToggle(item.question)}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-
-        <JoinNetwork />
-      </div>
-    </section>
-  )
-}
-
-export default ContentFAQIndex
+]

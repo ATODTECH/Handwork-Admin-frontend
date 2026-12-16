@@ -4,6 +4,8 @@ export type FieldName = "name" | "phoneNumber" | "email" | "message";
 export interface FieldConfig {
   name: FieldName;
   label: string;
+  placeholder: string;
+  autoComplete?: string;
   type?: "text" | "email" | "tel" | "textarea";
 }
 

@@ -77,3 +77,8 @@ export const Pill = ({ children, variant = "solid" }: { children: ReactNode, var
 
 /** Side padding shared by every landing section, matching the top bar */
 export const sectionX = "px-4 sm:px-16 xl:px-28"
+
+/** Full-width page section with the standard padding; set the background with className */
+export const Section = ({ id, className, children }: { id?: string, className?: string, children: ReactNode }) => (
+  <section id={id} className={cn("w-full py-16 sm:py-20 xl:py-26", sectionX, className)}>{children}</section>
+)

@@ -13,8 +13,8 @@ export { default as hero4 } from "./hero_4.webp";
 export { default as hero5 } from "./hero_5.webp";
 export { default as aboutHero } from "./happy-young-african-businessman.webp";
 export { default as categoriesHero } from "./plumber-foreground.webp";
-export { default as contactHero } from "./contact-us.webp";
-export { default as faqHero } from "./faq-lady-foreground.webp";
+export { default as contactHero } from "./contact/hero.webp";
+export { default as faqHero } from "./faq/hero.webp";
 
 // home
 export { default as work1 } from "./work_1.webp";
@@ -103,6 +103,7 @@ export { default as landingHowItWorks } from "./landing/how-it-works.jpg";
 export { default as landingCurvedArrow } from "./landing/curved-arrow.svg";
 export { default as landingPlumbingTile } from "./landing/plumbing-tile.jpg";
 export { default as landingRequestPath } from "./landing/request-path.svg";
+export { default as landingRequestPathEnd } from "./landing/request-path-end.svg";
 export { default as landingClientPhoto } from "./landing/client-photo.jpg";
 export { default as landingBackdropCircle } from "./landing/backdrop-circle.svg";
 export { default as landingArtisanPhoto } from "./landing/artisan-photo.png";

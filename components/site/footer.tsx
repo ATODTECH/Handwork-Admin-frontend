@@ -9,39 +9,39 @@ const footerLinks = [
   {
     title: "For Customers",
     links: [
-      { title: "Find an expert", url: "/categories" },
-      { title: "Browse services", url: "/categories" },
-      { title: "Post a request", url: ACCOUNT_ROUTES.customerNewRequest },
-      { title: "How it works", url: "/#how-it-works" },
+      { title: "Find an Expert", url: "/categories" },
+      { title: "Browse Services", url: "/categories" },
+      { title: "Post a Request", url: ACCOUNT_ROUTES.customerNewRequest },
+      { title: "How it Works", url: "/#how-it-works" },
     ],
   },
   {
     title: "For Professionals",
     links: [
-      { title: "Become an expert", url: `${ACCOUNT_ROUTES.register}?role=artisan` },
-      { title: "Artisan login", url: ACCOUNT_ROUTES.login },
+      { title: "Become an Expert", url: `${ACCOUNT_ROUTES.register}?role=artisan` },
+      { title: "Artisan Login", url: ACCOUNT_ROUTES.login },
     ],
   },
   {
     title: "Company",
     links: [
-      { title: "About us", url: "/about-us" },
-      { title: "Contact us", url: "/contact" },
+      { title: "About Us", url: "/about-us" },
+      { title: "Contact Us", url: "/contact" },
     ],
   },
   {
     title: "Help & Support",
     links: [
       { title: "FAQs", url: "/faq" },
-      { title: "Report an issue", url: "/contact#report" },
-      { title: "Email support", url: `mailto:${SITE_CONTACT.email}` },
+      { title: "Report an Issue", url: "/contact#report" },
+      { title: "Email Support", url: `mailto:${SITE_CONTACT.email}` },
     ],
   },
   {
     title: "Legal",
     links: [
-      { title: "Terms and conditions", url: "/terms" },
-      { title: "Privacy policy", url: "/policy" },
+      { title: "Terms and Conditions", url: "/terms" },
+      { title: "Privacy Policy", url: "/policy" },
     ],
   },
 ]

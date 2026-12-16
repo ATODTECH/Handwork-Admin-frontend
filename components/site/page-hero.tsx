@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image"
 import { motion } from "framer-motion"
+import { cn } from "cn"
 
 interface PageHeroProps {
   image: StaticImageData
@@ -19,7 +20,7 @@ export const PageHero = ({
   className = "justify-center",
   children,
 }: PageHeroProps) => (
-  <section className={`min-h-screen w-full flex items-center isolate relative px-4 p-16 sm:px-16 xl:px-28 bg-[#151327] ${className}`}>
+  <section className={cn("min-h-screen w-full flex items-center isolate relative px-4 p-16 sm:px-16 xl:px-28 bg-[#151327]", className)}>
     <div className="absolute inset-0 overflow-hidden">
       <motion.div
         initial={{ opacity: 0, scale: 1.06 }}

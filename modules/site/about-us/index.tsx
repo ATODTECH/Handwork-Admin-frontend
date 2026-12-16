@@ -1,18 +1,18 @@
 import type { ComponentProps, ReactNode } from "react"
 import Image from "next/image"
-import Link from "next/link"
 import {
-  ArrowRight, CalendarDays, House, MapPin, MessageSquare, PencilLine, Search, ShieldCheck, Star, TrendingUp, UserRound, UsersRound, Zap,
+  CalendarDays, House, MapPin, MessageSquare, PencilLine, Search, ShieldCheck, Star, TrendingUp, UserRound, UsersRound, Zap,
   type LucideIcon,
 } from "lucide-react"
 import { cn } from "cn"
 import {
-  aboutFashionDesigner, aboutHairStylist, aboutHeroPhoto, aboutLounge, aboutMechanic, aboutPainter, aboutTailor, aboutTechnician,
+  aboutHairStylist, aboutHeroPhoto, aboutLounge, aboutMechanic, aboutPainter, aboutTailor, aboutTechnician,
 } from "@/assets/site"
-import { ctaVariants, IconTile, SectionHeading, sectionX } from "@/components/site/landing"
+import { ClosingBanner } from "@/components/site/closing-banner"
+import { FindExpertButton } from "@/components/site/find-expert-button"
+import { ctaVariants, IconTile, Section, SectionHeading } from "@/components/site/landing"
 import { JoinButton } from "@/components/site/join-button"
 import { PostRequestCta } from "@/components/site/post-request-button"
-import { Button } from "@/components/ui/button"
 
 interface Point {
   icon: LucideIcon
@@ -40,24 +40,11 @@ const reasons: Point[] = [
 
 const EXPERT_TOUCH = "Every task finds its expert touch."
 
-/** Orange "Find an Expert" link to the categories page */
-const FindExpertButton = ({ leadingIcon, className }: { leadingIcon?: boolean, className?: string }) => (
-  <Button className={cn(ctaVariants({ tone: "orange" }), "w-fit", className)} render={<Link href="/categories" />} nativeButton={false}>
-    {leadingIcon && <Search data-icon="inline-start" />}
-    Find an Expert
-    {!leadingIcon && <ArrowRight data-icon="inline-end" />}
-  </Button>
-)
-
 /** Rounded photo that fills its box */
 const Photo = ({ src, alt, sizes, className, priority }: { src: ComponentProps<typeof Image>["src"], alt: string, sizes: string, className?: string, priority?: boolean }) => (
   <div className={cn("relative overflow-hidden rounded-3xl", className)}>
     <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className="object-cover" />
   </div>
-)
-
-const Section = ({ className, children }: { className?: string, children: ReactNode }) => (
-  <section className={cn("w-full py-16 sm:py-20 xl:py-26", sectionX, className)}>{children}</section>
 )
 
 const AboutUsIndex = () => (
@@ -220,23 +207,10 @@ const AboutUsIndex = () => (
 
     {/* Closing call to action */}
     <Section className="bg-white">
-      <div className="grid overflow-hidden rounded-[32px] bg-secondary-blue lg:grid-cols-2 lg:rounded-[40px]">
-        <div className="relative aspect-848/622 w-full">
-          <Image src={aboutFashionDesigner} alt="A smiling fashion designer at her worktable" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-        </div>
-        <div className="flex flex-col justify-center gap-6 p-6 sm:p-12 xl:px-18">
-          <h2 className="text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-5xl xl:text-6xl">
-            Your Skills. Your Future. Your Opportunity.
-          </h2>
-          <p className="text-base leading-[1.6] text-white/85 sm:text-lg">
-            Whether you need a reliable professional or want to turn your skills into greater opportunities, Handwork Expert is here to connect you.
-          </p>
-          <div className="flex flex-col gap-4 pt-2 425xl:flex-row">
-            <FindExpertButton leadingIcon />
-            <JoinButton role="ARTISAN" label="Become an Expert" className={cn(ctaVariants({ tone: "glass" }), "w-fit")} />
-          </div>
-        </div>
-      </div>
+      <ClosingBanner
+        title="Your Skills. Your Future. Your Opportunity."
+        description="Whether you need a reliable professional or want to turn your skills into greater opportunities, Handwork Expert is here to connect you."
+      />
     </Section>
   </>
 )
