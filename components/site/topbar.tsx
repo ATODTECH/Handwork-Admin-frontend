@@ -40,8 +40,8 @@ export const TopBar = () => {
   // Inside the dialogs: switching between them keeps where to land afterwards
   const switchDialog = (val: string, mode?: string) =>
     val === "register" ? authDialog.switchTo("register", mode === "Become a User" ? "USER" : "ARTISAN") : authDialog.switchTo("login")
-  // category detail pages have no dark hero behind the bar, so it starts solid
-  const isSolid = pathname.startsWith("/categories/")
+  // Category pages have a short navy hero, so the bar fills in as soon as it starts to leave it
+  const hasShortHero = pathname.startsWith("/categories/")
   const isCategories = pathname.startsWith("/categories")
 
   useEffect(() => {
@@ -64,13 +64,13 @@ export const TopBar = () => {
 
   return (
     <>
-      <header id="topbar" className={`fixed top-0 inset-x-0 mx-auto max-w-[1920px] py-3 px-4 sm:px-16 xl:px-28 z-20 transition-[box-shadow,backdrop-filter] duration-300 ${hasScrolled ? "backdrop-blur-[6px] shadow-md" : isSolid ? "shadow-md" : ""} ${isScrolled ? "bg-secondary-blue" : isSolid ? "bg-primary-white" : ""}`}>
+      <header id="topbar" className={`fixed top-0 inset-x-0 mx-auto max-w-[1920px] py-3 px-4 sm:px-16 xl:px-28 z-20 transition-[box-shadow,backdrop-filter] duration-300 ${hasScrolled ? "backdrop-blur-[6px] shadow-md" : ""} ${isScrolled || (hasShortHero && hasScrolled) ? "bg-secondary-blue" : ""}`}>
         <nav className="flex flex-row w-full items-center justify-between">
           <Link href="/" className="outline-0" aria-label="Handwork Expert home">
-            <LogoWordmark className={`h-10 ${isSolid && !isScrolled ? "text-secondary-blue" : "text-white"}`} />
+            <LogoWordmark className="h-10 text-white" />
           </Link>
           {/* Desktop nav */}
-          <div className={`hidden lg:flex items-center text-sm font-medium gap-8 ${isSolid && !isScrolled ? "text-gray-900" : "text-primary-white"}`}>
+          <div className="hidden lg:flex items-center text-sm font-medium gap-8 text-primary-white">
             <Link href="/" className={desktopLinkClass(pathname === "/")}>Home</Link>
             <Link href="/categories" className={`flex items-center gap-1 ${desktopLinkClass(isCategories)}`}>
               <span>Categories</span>
@@ -93,7 +93,7 @@ export const TopBar = () => {
               <Button
                 variant="ghost"
                 onClick={signOut}
-                className={`h-8 py-2 px-2.5 ${isSolid && !isScrolled ? "text-gray-900" : "text-primary-white hover:text-hw-grey-text-900"}`}
+                className="h-8 py-2 px-2.5 text-primary-white hover:text-hw-grey-text-900"
               >
                 <LogOut />
                 <span>Sign out</span>
@@ -123,7 +123,7 @@ export const TopBar = () => {
           <button
             onClick={() => setDrawerOpen(true)}
             aria-label="Open menu"
-            className={`flex lg:hidden ml-2 ${isScrolled ? "text-primary-white" : "text-primary-text"}`}
+            className="flex lg:hidden ml-2 text-primary-white"
           >
             <Menu />
           </button>

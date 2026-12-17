@@ -26,12 +26,12 @@ interface ContactMethod {
 const [emailUser, emailDomain] = SITE_CONTACT.email.split("@")
 
 const methods: ContactMethod[] = [
-  { icon: Phone, title: "Call us", detail: SITE_CONTACT.phone, description: WORKING_HOURS, href: `tel:${SITE_CONTACT.phone}` },
+  { icon: Phone, title: "Call us", detail: SITE_CONTACT.phone, description: WORKING_HOURS, href: `tel:${SITE_CONTACT.phone.replace(/\s/g, "")}` },
   {
     icon: MessageSquare,
     title: "Chat on WhatsApp",
     detail: <span className="flex items-center gap-2.5">Start a chat <ArrowRight aria-hidden className="size-5" /></span>,
-    description: "Send us a message and we will reply there.",
+    description: `Message us on ${SITE_CONTACT.phone} and we will reply there.`,
     href: WHATSAPP_URL,
     external: true,
     highlighted: true,
@@ -77,7 +77,7 @@ const ContactIndex = () => (
     {/* Contact methods */}
     <Section className="bg-site-cream">
       <div className="flex flex-col gap-12">
-        <SectionHeading eyebrow="Reach us directly" title="Pick The Way That Suits You" />
+        <SectionHeading eyebrow="Support at Your Fingertips" title="Pick The Way That Suits You" />
         <ul className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {methods.map((method) => <MethodCard key={method.title} {...method} />)}
         </ul>
