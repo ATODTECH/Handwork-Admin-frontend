@@ -113,6 +113,12 @@ const ReviewSheet = ({ artisan, onOpenChange, onRequestChanges }: ReviewSheetPro
             <DetailRow label="Address">{artisan.address}</DetailRow>
             <DetailRow label="City / State">{formatLocation(artisan)}</DetailRow>
             <DetailRow label="Joined">{formatActivityDate(artisan.date_joined)}</DetailRow>
+            {artisan.customer_since && artisan.artisan_since && (
+              <>
+                <DetailRow label="Artisan Since">{formatActivityDate(artisan.artisan_since)}</DetailRow>
+                <DetailRow label="Also a Customer">Yes</DetailRow>
+              </>
+            )}
           </DetailSection>
 
           {artisan.verified_at && (

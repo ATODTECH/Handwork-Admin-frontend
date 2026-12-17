@@ -8,7 +8,7 @@ import { LogoWordmark } from "@/components/logo"
 import { Button } from "@/components/ui/button"
 import { useAccountProfile, useSignOut } from "@/hooks/site/use-auth"
 import { authDialog, useAuthDialog } from "@/hooks/site/use-auth-dialog"
-import { ACCOUNT_ROUTES } from "@/lib/routes"
+import { ACCOUNT_ROUTES, accountArea } from "@/lib/routes"
 import { CATEGORY_LINKS } from "@/modules/site/categories-details/data"
 import { DropdownButton, DropdownRegister } from "./dropdown"
 import { DialogRegister } from "./dialog-register"
@@ -145,7 +145,7 @@ export const TopBar = () => {
         desc={`Registration for ${isRegisteringUser ? 'Customer': 'Artisan'}`}
         open={dialog.open === "register"}
         onOpenChange={(isOpen) => !isOpen && authDialog.close()}
-        content={<RegisterFormField role={dialog.role} onLogin={() => authDialog.switchTo("login")} />}
+        content={<RegisterFormField role={dialog.role} onLogin={() => authDialog.switchTo("login", dialog.role, dialog.next ?? accountArea(dialog.role))} />}
       />
 
       {/* Mobile drawer */}

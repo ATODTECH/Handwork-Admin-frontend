@@ -1,3 +1,4 @@
+import type { AccountRole } from "@/lib/auth/session"
 import type { TicketCategory, TicketMessage, TicketStatus } from "@/types/account/support"
 
 /** `?status=` on `GET /api/admin/support`; "mine" is open tickets assigned to the signed-in staff member */
@@ -13,6 +14,7 @@ export interface SupportPerson {
   name: string
   email: string
   role: string
+  sides?: AccountRole[]
 }
 
 /** From `GET /api/admin/support` (staff only) */
@@ -23,6 +25,8 @@ export interface TicketForStaff {
   category: TicketCategory
   category_label: string
   source: "APP" | "CONTACT_FORM"
+  /** The side they were on when they asked; empty for the website form */
+  side?: AccountRole | ""
   status: TicketStatus
   priority: "NORMAL" | "HIGH"
   contact: {

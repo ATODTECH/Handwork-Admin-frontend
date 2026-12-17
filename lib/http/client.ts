@@ -118,11 +118,11 @@ export const accountClient = createAuthClient(accountTokens, ACCOUNT_ROUTES.logi
 
 /**
  * Sign-out: asks the API to revoke the refresh token so a copy of it can't start a new session.
- * Best effort and not awaited: the caller clears the cookies straight away either way.
+ * Best effort, and it never rejects: wait for it only when the page is about to be replaced.
  */
-export const revokeRefreshToken = (tokens: TokenStore) => {
+export const revokeRefreshToken = async (tokens: TokenStore) => {
   const refresh = tokens.getRefreshToken()
-  if (refresh) void axios.post(`${env.apiBaseUrl}${REVOKE_PATH}`, { refresh }, baseConfig).catch(() => undefined)
+  if (refresh) await axios.post(`${env.apiBaseUrl}${REVOKE_PATH}`, { refresh }, { ...baseConfig, timeout: 5_000 }).catch(() => undefined)
 }
 
 // ---------------------------------------------------------------------------

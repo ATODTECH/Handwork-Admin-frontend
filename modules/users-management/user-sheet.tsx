@@ -9,12 +9,13 @@ import SubmitButton from "@/components/form/submit-button"
 import { useReactivateUser } from "@/hooks/admin/use-users"
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
 import { ROUTES } from "@/lib/routes"
+import { sidesLabel, userSides } from "@/lib/sides"
 import Link from "next/link"
 import type { AdminUser } from "@/types/admin/users"
 
 const REVIEW_LABEL = { PENDING: "Not Approved Yet", APPROVED: "Approved", REJECTED: "Changes Requested" } as const
 
-const roleLabel = ({ is_staff, role }: AdminUser) => (is_staff ? "Staff" : role === "ARTISAN" ? "Artisan" : "Customer")
+const roleLabel = (user: AdminUser) => (user.is_staff ? "Staff" : sidesLabel(userSides(user)))
 
 interface UserSheetProps {
   user: AdminUser | null
@@ -43,6 +44,12 @@ const UserSheet = ({ user, onOpenChange, onDeactivate }: UserSheetProps) => {
 
           <DetailSection title="Account">
             <DetailRow label="Joined">{formatActivityDate(user.date_joined)}</DetailRow>
+            {user.customer_since && user.artisan_since && (
+              <>
+                <DetailRow label="Customer Since">{formatActivityDate(user.customer_since)}</DetailRow>
+                <DetailRow label="Artisan Since">{formatActivityDate(user.artisan_since)}</DetailRow>
+              </>
+            )}
             <DetailRow label="Last Signed In">{user.last_login ? formatActivityDate(user.last_login) : "No record"}</DetailRow>
             <DetailRow label="Bookings">{user.bookings}</DetailRow>
             <DetailRow label="Open Bookings">{user.open_bookings}</DetailRow>
@@ -56,7 +63,7 @@ const UserSheet = ({ user, onOpenChange, onDeactivate }: UserSheetProps) => {
             <DetailRow label="State">{user.state}</DetailRow>
           </DetailSection>
 
-          {user.role === "ARTISAN" && !user.is_staff && (
+          {userSides(user).includes("ARTISAN") && !user.is_staff && (
             <DetailSection title="Artisan">
               <DetailRow label="Review">{REVIEW_LABEL[user.verification_status]}</DetailRow>
               <DetailRow label="Wallet">{formatNairaAmount(user.wallet_balance)}</DetailRow>

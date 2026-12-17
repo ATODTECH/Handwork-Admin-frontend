@@ -1,5 +1,6 @@
 "use client"
 
+import { Suspense } from "react"
 import { usePathname } from "next/navigation"
 import { AccountSessionTimeout } from "@/components/shared/session-timeout"
 import { Separator } from "@/components/ui/separator"
@@ -7,6 +8,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/s
 import AppSidebar from "./app-sidebar"
 import { findActiveNavItem, type DashboardNavGroup } from "./nav"
 import NotificationsMenu from "./notifications-menu"
+import SideManager from "./side-manager"
 import UserMenu from "./user-menu"
 
 interface DashboardShellProps {
@@ -48,7 +50,14 @@ const DashboardShell = ({ nav, headerActions, onSignOut, showSupport, supportHre
         </header>
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">{children}</div>
       </SidebarInset>
-      {sessionTimeout ?? <AccountSessionTimeout />}
+      {sessionTimeout ?? (
+        <>
+          <AccountSessionTimeout />
+          <Suspense fallback={null}>
+            <SideManager />
+          </Suspense>
+        </>
+      )}
     </SidebarProvider>
   )
 }

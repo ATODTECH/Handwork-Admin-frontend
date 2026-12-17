@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useRouter } from "next/navigation";
 import type { AccountRole } from "@/lib/auth/session";
-import { ACCOUNT_ROUTES } from "@/lib/routes";
+import { ACCOUNT_ROUTES, accountArea } from "@/lib/routes";
 import { toFormErrors } from "@/lib/form-errors";
 
 
@@ -49,6 +49,9 @@ export const RegisterFormField = ({
   referralCode?: string
 }) => {
   const { mutate: RegisterUser, isPending} = useRegister()
+  const router = useRouter()
+  // The email the API said already has an account
+  const [takenEmail, setTakenEmail] = useState<string | null>(null)
   const [focusedField, setFocusedField] = useState<FieldName | null>(null)
 
 
@@ -80,6 +83,7 @@ export const RegisterFormField = ({
 					void setFieldTouched("password", false, false);
           // Show the API's field errors (e.g. email or phone already taken) under the matching inputs
           formik.setErrors(toFormErrors(error, API_FIELD_TO_FORM))
+          if (error.fieldErrors.email) setTakenEmail(values.email)
 				},
       })
     },
@@ -137,6 +141,19 @@ export const RegisterFormField = ({
               {NAME_FIELDS.map(renderField)}
             </div>
             {renderField(EMAIL_FIELD)}
+            {takenEmail !== null && takenEmail === formik.values.email && (
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full text-hw-primary"
+                onClick={() => {
+                  if (onLogin) onLogin()
+                  else router.push(`${ACCOUNT_ROUTES.login}?next=${encodeURIComponent(accountArea(role))}`)
+                }}
+              >
+                Sign In to Your Account
+              </Button>
+            )}
             {renderField(NEW_PASSWORD_FIELD)}
             {renderField(PHONE_FIELD)}
             {renderField(LEGAL_FIELD)}

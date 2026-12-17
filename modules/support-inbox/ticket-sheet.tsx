@@ -19,11 +19,11 @@ import { formatActivityDate } from "@/lib/format"
 import { queryKeys } from "@/lib/query/keys"
 import { ROUTES } from "@/lib/routes"
 import { SEMANTIC_TONES } from "@/lib/tones"
+import { personSides, SIDES } from "@/lib/sides"
 import type { TicketForStaff } from "@/types/admin/support"
 
 const MAX_REPLY = 4000
 const UNASSIGNED = "unassigned"
-const ROLE_LABELS: Record<string, string> = { USER: "Customer", ARTISAN: "Artisan" }
 
 const StaffReplyBox = ({ ticket }: { ticket: TicketForStaff }) => {
   const reply = useReplySupport()
@@ -89,7 +89,10 @@ const Details = ({ ticket }: { ticket: TicketForStaff }) => {
         <DetailRow label="Name">{ticket.contact.name}</DetailRow>
         <DetailRow label="Email">{ticket.contact.email || null}</DetailRow>
         <DetailRow label="Phone">{ticket.contact.phone || null}</DetailRow>
-        <DetailRow label="Account">{ticket.contact.user ? ROLE_LABELS[ticket.contact.user.role] ?? ticket.contact.user.role : "No account (website visitor)"}</DetailRow>
+        <DetailRow label="Account">{ticket.contact.user ? personSides(ticket.contact.user) : "No account (website visitor)"}</DetailRow>
+        {ticket.side && ticket.contact.user && (ticket.contact.user.sides?.length ?? 0) > 1 && (
+          <DetailRow label="Asked As">{SIDES[ticket.side].label}</DetailRow>
+        )}
         {ticket.booking && (
           <DetailRow label="Booking">
             <Link href={ROUTES.bookings} className="font-medium text-hw-primary underline-offset-4 hover:underline">#{ticket.booking}</Link>

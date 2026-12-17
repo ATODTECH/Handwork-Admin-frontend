@@ -1,3 +1,4 @@
+import type { AccountRole } from "@/lib/auth/session"
 import type { BookingStatus } from "@/types/account/dashboard"
 import type { ReportReason, ReportStatus, ReportTargetType } from "@/types/account/reports"
 
@@ -14,6 +15,7 @@ export interface ReportPerson {
   name: string
   email: string
   role: "USER" | "ARTISAN" | string
+  sides?: AccountRole[]
   is_active: boolean
 }
 

@@ -11,9 +11,10 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { IDLE_LIMIT_MS, lastActivity, recordActivity, sessionLock, WARNING_MS, type SessionScope } from "@/lib/auth/idle"
 import { useAdminSignOut } from "@/hooks/admin/use-admin-auth"
 import { useSignOut } from "@/hooks/site/use-auth"
-import { accountTokens, isAccountRole, session, type SessionTokens, type TokenStore } from "@/lib/auth/session"
+import { accountSession, accountTokens, isAccountRole, session, type SessionTokens, type TokenStore } from "@/lib/auth/session"
 import { revokeRefreshToken } from "@/lib/http/client"
 import { ApiError, isApiError } from "@/lib/http/errors"
+import { sidesService } from "@/services/account/sides"
 import { adminAuthService } from "@/services/admin/auth"
 import { siteAuthService } from "@/services/site/auth"
 import type { LoginType } from "@/types/site/auth"
@@ -90,7 +91,7 @@ const SessionTimeout = ({ scope, tokens, reauthenticate, onSignOut }: SessionTim
     }
 
     const lock = () => {
-      if (tokens.getRefreshToken()) revokeRefreshToken(tokens)
+      if (tokens.getRefreshToken()) void revokeRefreshToken(tokens)
       tokens.clear()
       sessionLock.lock(scope)
       void handlers.current.queryClient.cancelQueries()
@@ -365,7 +366,9 @@ export const AdminSessionTimeout = () => {
 const reauthenticateAccount = async (credentials: LoginType) => {
   const data = await siteAuthService.signIn(credentials)
   if (!isAccountRole(data.role)) throw new ApiError("This account can't sign in here.", { status: 403 })
-  return data
+  // Signing in opens the side last used, maybe on another device: pick this page back up on its own side
+  const side = accountSession.getSide()
+  return side && side !== data.role && data.sides?.includes(side) ? sidesService.switchWith(data.access, side) : data
 }
 
 /** Customer and artisan dashboards */

@@ -20,7 +20,7 @@ export const useAdminSignOut = () => {
   const queryClient = useQueryClient()
 
   return () => {
-    revokeRefreshToken(session)
+    void revokeRefreshToken(session)
     session.clear()
     queryClient.removeQueries({ queryKey: queryKeys.admin.all })
     router.replace(ROUTES.login)
