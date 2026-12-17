@@ -91,4 +91,6 @@ export interface BankDetailsPayload {
   /** Paystack's code for the bank */
   bankCode: string
   accountNumber: string
+  /** Needed to change saved details from people who also have a customer side */
+  password?: string
 }

@@ -25,7 +25,7 @@ export const authDialog = {
   login: (options?: { next?: string }) => set({ open: "login", role: state.role, next: options?.next ?? null }),
   register: (role: AccountRole, options?: { next?: string }) => set({ open: "register", role, next: options?.next ?? null }),
   /** Move between the two dialogs, keeping where to land afterwards */
-  switchTo: (open: "login" | "register", role: AccountRole = state.role) => set({ ...state, open, role }),
+  switchTo: (open: "login" | "register", role: AccountRole = state.role, next = state.next) => set({ open, role, next }),
   close: () => set(CLOSED),
   /** Where the open dialog should send the user after signing in */
   next: () => state.next,

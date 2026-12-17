@@ -7,11 +7,11 @@ import { DetailRow, DetailSection } from "@/components/shared/details-part"
 import { Button } from "@/components/ui/button"
 import { formatActivityDate, formatNairaAmount } from "@/lib/format"
 import { TARGET_NOUNS } from "@/lib/reports"
+import { personSides } from "@/lib/sides"
 import type { ReportForStaff, ReportPerson, ReportTargetDetails } from "@/types/admin/reports"
 import { ReportStatusBadge } from "./columns"
 import { elsewhere } from "./moderation"
 
-const ROLE_LABELS: Record<string, string> = { USER: "Customer", ARTISAN: "Artisan" }
 
 const Text = ({ children }: { children: React.ReactNode }) => (
   <p className="text-[13px] leading-relaxed whitespace-pre-line text-[#626773]">{children}</p>
@@ -23,7 +23,7 @@ const Person = ({ title, person, children }: { title: string, person: ReportPers
       <>
         <DetailRow label="Name">{person.name}</DetailRow>
         <DetailRow label="Email">{person.email}</DetailRow>
-        <DetailRow label="Role">{ROLE_LABELS[person.role] ?? person.role}</DetailRow>
+        <DetailRow label="Role">{personSides(person)}</DetailRow>
         <DetailRow label="Account">{person.is_active ? "Active" : "Deactivated"}</DetailRow>
         {children}
       </>

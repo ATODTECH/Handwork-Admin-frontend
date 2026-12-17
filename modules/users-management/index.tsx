@@ -14,6 +14,7 @@ import { usePageHeading } from "@/hooks/admin/use-page-heading"
 import { useAdminUserCounts, useAdminUsers, useDeactivateUser } from "@/hooks/admin/use-users"
 import { formatNairaAmount } from "@/lib/format"
 import { ROUTES } from "@/lib/routes"
+import { userSides } from "@/lib/sides"
 import type { AdminUser, UserFilter } from "@/types/admin/users"
 import { userColumns } from "./columns"
 import UserSheet from "./user-sheet"
@@ -23,6 +24,7 @@ const PAGE_SIZE = 10
 const TABS: { value: UserFilter, label: string }[] = [
   { value: "customers", label: "Customers" },
   { value: "artisans", label: "Artisans" },
+  { value: "both", label: "Customer and Artisan" },
   { value: "staff", label: "Staff" },
   { value: "deactivated", label: "Deactivated" },
 ]
@@ -30,6 +32,7 @@ const TABS: { value: UserFilter, label: string }[] = [
 const EMPTY: Record<UserFilter, string> = {
   customers: "No customers yet.",
   artisans: "No artisans yet.",
+  both: "Nobody has both a customer and an artisan side yet.",
   staff: "No staff accounts.",
   deactivated: "No deactivated accounts.",
 }
@@ -46,8 +49,10 @@ const matchesSearch = (user: AdminUser, terms: string[]) => {
 }
 
 /** What's still going on with the account, so staff know what they'd be interrupting */
-const deactivateWarning = ({ open_bookings, wallet_balance }: AdminUser) => {
+const deactivateWarning = (user: AdminUser) => {
+  const { open_bookings, wallet_balance } = user
   const warnings = []
+  if (userSides(user).length > 1) warnings.push("this stops both their customer and artisan sides")
   if (open_bookings) warnings.push(`${open_bookings} open ${open_bookings === 1 ? "booking stays" : "bookings stay"} as they are`)
   if (Number(wallet_balance) > 0) warnings.push(`${formatNairaAmount(wallet_balance)} stays in their wallet`)
   return warnings.length ? ` Note: ${warnings.join(", and ")}.` : ""

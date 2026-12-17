@@ -2,11 +2,13 @@
 
 import { useFormik } from "formik"
 import { ShieldCheck } from "lucide-react"
+import ConfirmPasswordField from "@/components/account/confirm-password-field"
 import ComboboxField from "@/components/form/combobox-field"
 import FormField from "@/components/form/form-field"
 import { fieldState, textFieldProps, touch } from "@/components/form/formik-field-props"
 import StepForm from "@/components/form/step-form"
 import { useBanks, useSaveBankDetails } from "@/hooks/account/use-artisan-onboarding"
+import { useNeedsPassword } from "@/hooks/account/use-sides"
 import { useUpdateBankDetails } from "@/hooks/account/use-wallet"
 import { formLevelError, toFormErrors } from "@/lib/form-errors"
 import { toApiError } from "@/lib/http/errors"
@@ -17,6 +19,7 @@ const API_FIELDS: Record<string, keyof PayoutFormValues> = {
   name: "bankCode",
   bank_code: "bankCode",
   account_number: "accountNumber",
+  password: "password",
 }
 
 interface BankAccountFormProps {
@@ -35,17 +38,20 @@ export const BankAccountForm = ({ bankId, submitLabel = "Finish Setup", pendingL
   const add = useSaveBankDetails()
   const change = useUpdateBankDetails()
   const { mutateAsync, error, isPending } = bankId ? change : add
+  // Only for changing saved details: there's no money to send anywhere while setting up
+  const needsPassword = useNeedsPassword(error) && !!bankId
+  const schema = payoutSchema(needsPassword)
   const banks = useBanks()
   const bankOptions = (banks.data ?? []).map(({ name, code }) => ({ value: code, label: name }))
 
   const formik = useFormik<PayoutFormValues>({
-    initialValues: { bankCode: "", accountNumber: "" },
-    validationSchema: payoutSchema,
+    initialValues: { bankCode: "", accountNumber: "", password: "" },
+    validationSchema: schema,
     onSubmit: async (values, { setErrors }) => {
-      const { bankCode, accountNumber } = payoutSchema.cast(values)
+      const { bankCode, accountNumber } = schema.cast(values)
       const bankName = banks.data?.find(({ code }) => code === bankCode)?.name ?? ""
       try {
-        await mutateAsync({ id: bankId, bankName, bankCode, accountNumber })
+        await mutateAsync({ id: bankId, bankName, bankCode, accountNumber, password: values.password })
         onSaved?.()
       } catch (saveError) {
         setErrors(toFormErrors(toApiError(saveError), API_FIELDS))
@@ -80,6 +86,8 @@ export const BankAccountForm = ({ bankId, submitLabel = "Finish Setup", pendingL
         maxLength={10}
         description="We'll confirm the account name with your bank. Use an account in your own name."
       />
+
+      {needsPassword && <ConfirmPasswordField {...textFieldProps(formik, "password")} />}
 
       <p className="flex gap-3 rounded-xl bg-secondary px-4 py-3 text-sm leading-relaxed text-hw-grey-700">
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-hw-secondary" />

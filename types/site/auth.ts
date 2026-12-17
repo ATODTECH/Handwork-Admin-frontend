@@ -1,4 +1,6 @@
 
+import type { AccountRole } from "@/lib/auth/session"
+
 export interface LoginType {
   email: string
   password: string
@@ -26,7 +28,11 @@ export interface AccountLoginRes {
   access: string
   refresh: string
   name: string
+  /** The side this session opens on: the one last used */
   role: string
+  /** Every side the account has, and the one it can still add (see `types/account/sides`) */
+  sides?: AccountRole[]
+  can_add?: AccountRole[]
   onboardingComplete: boolean
   /** `[]` when the user has no onboarding record yet */
   onboarding_level: OnboardingLevel | []

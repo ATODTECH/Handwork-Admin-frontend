@@ -14,6 +14,11 @@ export const ACCOUNT_ROLE_COOKIE = "hw_role"
 export const ACCOUNT_ONBOARDED_COOKIE = "hw_onboarded"
 /** Display name for the signed-in header */
 export const ACCOUNT_NAME_COOKIE = "hw_name"
+/** The side this account can still add, so the public site can offer it without asking the API */
+export const ACCOUNT_CAN_ADD_COOKIE = "hw_can_add"
+
+/** localStorage key written when a session starts, so other tabs notice a change of side */
+export const SIDE_CHANGED_KEY = "hw_side_changed"
 
 // Customer/artisan cookies outlive the API's tokens (a 1-day refresh token, renewed on every refresh): the API, and
 // the idle lock in `SessionTimeout`, decide when the session ends. Staff cookies have no Max-Age at all.
@@ -32,6 +37,7 @@ export interface AccountProfile {
   role: AccountRole
   name: string
   onboarded: boolean
+  canAdd?: AccountRole | null
 }
 
 const readCookie = (name: string) => {
@@ -97,22 +103,36 @@ export const accountSession = {
   ...accountTokens,
 
   /** Store the tokens plus what the route guard needs to route this role */
-  start: (tokens: SessionTokens, { role, name, onboarded }: AccountProfile) => {
+  start: (tokens: SessionTokens, { role, name, onboarded, canAdd }: AccountProfile) => {
     accountTokens.save(tokens)
     writeCookie(ACCOUNT_ROLE_COOKIE, role, MAX_AGE_SECONDS)
     writeCookie(ACCOUNT_NAME_COOKIE, name, MAX_AGE_SECONDS)
     writeCookie(ACCOUNT_ONBOARDED_COOKIE, onboarded ? "1" : "0", MAX_AGE_SECONDS)
+    writeCookie(ACCOUNT_CAN_ADD_COOKIE, canAdd ?? "", canAdd ? MAX_AGE_SECONDS : 0)
+    try {
+      window.localStorage.setItem(SIDE_CHANGED_KEY, `${role} ${Date.now()}`)
+    } catch {
+      // Storage blocked: other tabs notice when they're next shown
+    }
   },
 
   /** Null when signed out or the cookies were tampered with */
   getProfile: (): AccountProfile | null => {
     const role = readCookie(ACCOUNT_ROLE_COOKIE)
+    const canAdd = readCookie(ACCOUNT_CAN_ADD_COOKIE)
     if (!accountTokens.getAccessToken() || !isAccountRole(role)) return null
     return {
       role,
       name: readCookie(ACCOUNT_NAME_COOKIE) ?? "",
       onboarded: readCookie(ACCOUNT_ONBOARDED_COOKIE) === "1",
+      canAdd: isAccountRole(canAdd) ? canAdd : null,
     }
+  },
+
+  /** The side last opened in this browser, kept while the session is locked */
+  getSide: (): AccountRole | null => {
+    const role = readCookie(ACCOUNT_ROLE_COOKIE)
+    return isAccountRole(role) ? role : null
   },
 
   /** Keeps the name in the header current after the profile changes */
@@ -123,6 +143,6 @@ export const accountSession = {
 
   clear: () => {
     accountTokens.clear()
-    for (const name of [ACCOUNT_ROLE_COOKIE, ACCOUNT_NAME_COOKIE, ACCOUNT_ONBOARDED_COOKIE]) writeCookie(name, "", 0)
+    for (const name of [ACCOUNT_ROLE_COOKIE, ACCOUNT_NAME_COOKIE, ACCOUNT_ONBOARDED_COOKIE, ACCOUNT_CAN_ADD_COOKIE]) writeCookie(name, "", 0)
   },
 }

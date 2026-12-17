@@ -6,6 +6,7 @@ import FormField from "@/components/form/form-field"
 import SubmitButton from "@/components/form/submit-button"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { useAccountSides } from "@/hooks/account/use-sides"
 import { useDeleteAccount } from "@/hooks/account/use-profile"
 
 const CONFIRM_WORD = "DELETE"
@@ -15,6 +16,7 @@ const DeleteSection = () => {
   const [open, setOpen] = useState(false)
   const [typed, setTyped] = useState("")
   const { mutate, isPending, error, reset } = useDeleteAccount()
+  const { hasOther } = useAccountSides()
 
   const changeOpen = (next: boolean) => {
     setOpen(next)
@@ -43,6 +45,7 @@ const DeleteSection = () => {
             <DialogHeader>
               <DialogTitle>Delete your account?</DialogTitle>
               <DialogDescription>
+                {hasOther && "This deletes both your customer and artisan sides. "}
                 You won&apos;t be able to sign in again, and you can&apos;t sign up with this email or phone number. To undo this you&apos;d need to contact support.
               </DialogDescription>
             </DialogHeader>

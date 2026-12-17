@@ -40,6 +40,10 @@ export interface ArtisanForReview {
   verified_at: string | null
   verified_by: string | null
   date_joined: string
+  /** When they added their artisan side; the day they joined for most */
+  artisan_since: string | null
+  /** Set when they also have a customer side */
+  customer_since: string | null
   skill: ReviewSkill | null
   bank_details: { name: string, account_number: string, account_name: string } | null
 }

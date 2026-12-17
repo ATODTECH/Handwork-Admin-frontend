@@ -1,8 +1,10 @@
 import { UseAvatar } from "@/components/shared/use-avatar"
 import { createDataTableColumns } from "@/components/table-data/columns"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { formatActivityDay } from "@/lib/format"
 import { formatLocation } from "@/lib/locations"
+import { sidesLabel, userSides } from "@/lib/sides"
 import type { AdminUser } from "@/types/admin/users"
 
 const column = createDataTableColumns<AdminUser>()
@@ -16,7 +18,10 @@ export const userColumns = (onView: (user: AdminUser) => void) =>
         <div className="flex min-w-0 items-center gap-3">
           <UseAvatar src={original.profile_image ?? ""} name={original.name} aspectRatio="size-9" className="text-xs" />
           <div className="flex min-w-0 flex-col">
-            <span className="truncate font-medium text-hw-grey-900">{original.name}</span>
+            <span className="flex min-w-0 items-center gap-2">
+              <span className="truncate font-medium text-hw-grey-900">{original.name}</span>
+              {userSides(original).length > 1 && <Badge variant="secondary">{sidesLabel(userSides(original))}</Badge>}
+            </span>
             <span className="truncate text-xs text-hw-grey-500">{original.email}</span>
           </div>
         </div>

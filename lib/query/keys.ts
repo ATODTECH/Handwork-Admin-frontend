@@ -57,6 +57,8 @@ export const queryKeys = {
     wallet: () => [...queryKeys.account.all, "wallet"] as const,
     conversations: () => [...queryKeys.account.all, "conversations"] as const,
     profile: () => [...queryKeys.account.all, "profile"] as const,
+    // Per side in use, so what was loaded on one side is never read on the other
+    sides: (side: string) => [...queryKeys.account.all, "sides", side] as const,
     tours: () => [...queryKeys.account.all, "tours"] as const,
     messages: (bookingId: number) => [...queryKeys.account.all, "messages", bookingId] as const,
     requests: () => [...queryKeys.account.all, "requests"] as const,
@@ -132,6 +134,7 @@ export const mutationKeys = {
     sendMessage: ["account", "messages", "send"] as const,
     markMessagesRead: ["account", "messages", "read"] as const,
     updateProfile: ["account", "profile", "update"] as const,
+    changeSide: ["account", "sides", "change"] as const,
     deleteAccount: ["account", "profile", "delete"] as const,
     saveRequest: ["account", "requests", "save"] as const,
     publishRequest: ["account", "requests", "publish"] as const,

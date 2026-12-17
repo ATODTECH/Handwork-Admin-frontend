@@ -7,20 +7,25 @@ import { recordActivity } from "@/lib/auth/idle"
 import { revokeRefreshToken } from "@/lib/http/client"
 import { ApiError, isApiError } from "@/lib/http/errors"
 import { accountArea, accountHome } from "@/lib/routes"
+import { sideOfPath, SWITCH_PARAM } from "@/lib/sides"
 import { mutationKeys } from "@/lib/query/keys"
 import { siteAuthService, siteSignInMutation } from "@/services/site/auth"
 import type { AccountLoginRes, LoginType } from "@/types/site/auth"
 import type { RegisterType } from "@/types/site/register"
 import { authDialog } from "./use-auth-dialog"
 
-/** Only follow `?next=` (or the dialog's destination) into the signed-in role's own area (prevents open redirects) */
-const getRedirectTarget = (role: AccountRole, onboarded: boolean) => {
+/**
+ * Only follow `?next=` (or the dialog's destination) into a dashboard (prevents open redirects). For a page on the
+ * account's other side, this side's home opens and offers to switch
+ */
+const getRedirectTarget = (role: AccountRole, onboarded: boolean, wanted?: string) => {
   const home = accountHome(role, onboarded)
+  const next = wanted ?? authDialog.next() ?? new URLSearchParams(window.location.search).get("next")
+  const side = sideOfPath(next)
+  if (!next || !side) return home
+  if (side !== role) return `${home}?${SWITCH_PARAM}=${encodeURIComponent(next)}`
   // An artisan mid-onboarding always resumes onboarding first
-  if (home !== accountArea(role)) return home
-  const next = authDialog.next() ?? new URLSearchParams(window.location.search).get("next")
-  const area = accountArea(role)
-  return next && !next.startsWith("//") && (next === area || next.startsWith(`${area}/`)) ? next : home
+  return home === accountArea(role) ? next : home
 }
 
 type AccountSignIn = AccountLoginRes & { role: AccountRole }
@@ -32,13 +37,21 @@ const signInAccount = async (credentials: LoginType): Promise<AccountSignIn> => 
   return data as AccountSignIn
 }
 
-/** Store the session from a sign-in response; returns where the user should go next */
-const startSession = (data: AccountSignIn) => {
-  const onboarded = data.role === "USER" || data.onboardingComplete
-  accountSession.start(data, { role: data.role, name: data.name?.trim() ?? "", onboarded })
+/** Store the session from signing in, or from adding or switching sides */
+export const openSession = (data: AccountLoginRes) => {
+  const { role } = data
+  if (!isAccountRole(role)) throw new ApiError("This account can't sign in here.", { status: 403 })
+  const onboarded = role === "USER" || data.onboardingComplete
+  accountSession.start(data, { role, name: data.name?.trim() ?? "", onboarded, canAdd: data.can_add?.[0] })
   recordActivity("account")
   notifyProfileChange()
-  const target = getRedirectTarget(data.role, onboarded)
+  return { role, onboarded }
+}
+
+/** Open the session from a sign-in response; returns where the user should go next */
+const startSession = (data: AccountSignIn, wanted?: string) => {
+  const { role, onboarded } = openSession(data)
+  const target = getRedirectTarget(role, onboarded, wanted)
   authDialog.close()
   return target
 }
@@ -58,6 +71,10 @@ export const useSiteSignIn = () => {
   })
 }
 
+/** The account has this side, or could add it */
+const couldUse = ({ role, sides, can_add }: AccountSignIn, side: AccountRole) =>
+  role === side || !!sides?.includes(side) || !!can_add?.includes(side)
+
 /**
  * Create the account, then sign in with the same credentials.
  * Resolves to the sign-in, or null when the account was created but signing in failed.
@@ -68,12 +85,13 @@ const registerAndSignIn = async (payload: RegisterType): Promise<AccountSignIn |
     await siteAuthService.register(payload)
   } catch (error) {
     // A timed-out attempt (or an earlier try) may already have created this account:
-    // if these credentials sign in, carry on instead of showing "already exists"
+    // if these credentials sign in, carry on instead of showing "already exists". Someone with only the other side
+    // is signed in too, and their dashboard then asks whether to add this one
     const mayExist = isApiError(error) && (error.timedOut || !!error.fieldErrors.email)
     if (!mayExist) throw error
-    return signInAccount(credentials).catch(() => {
-      throw error
-    })
+    const existing = await signInAccount(credentials).catch(() => null)
+    if (!existing || !couldUse(existing, payload.role)) throw error
+    return existing
   }
   return signInAccount(credentials).catch(() => null)
 }
@@ -85,15 +103,16 @@ export const useRegister = () => {
   return useMutation({
     mutationKey: mutationKeys.site.register,
     mutationFn: registerAndSignIn,
-    onSuccess: (data, { first_name }) => {
+    onSuccess: (data, { first_name, role }) => {
       if (!data) {
         // Account exists but auto sign-in failed: let them sign in by hand
         toast.success("Your account has been created. Please sign in.")
         router.replace("/login")
         return
       }
-      const target = startSession(data)
-      toast.success(`Welcome to Handwork Expert, ${first_name}!`)
+      const isOtherSide = data.role !== role
+      const target = startSession(data, isOtherSide ? accountArea(role) : undefined)
+      toast.success(isOtherSide ? "You already have an account, so we signed you in." : `Welcome to Handwork Expert, ${first_name}!`)
       router.replace(target)
     },
   })
@@ -104,7 +123,7 @@ export const useSignOut = () => {
   const queryClient = useQueryClient()
 
   return () => {
-    revokeRefreshToken(accountTokens)
+    void revokeRefreshToken(accountTokens)
     accountSession.clear()
     queryClient.clear()
     notifyProfileChange()

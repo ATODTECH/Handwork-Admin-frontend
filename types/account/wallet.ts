@@ -39,6 +39,13 @@ export interface Wallet {
   activity: WalletActivity[]
 }
 
+/** Body for `POST /api/withdrawals` */
+export interface WithdrawalRequest {
+  amount: number
+  /** Needed from people who also have a customer side */
+  password?: string
+}
+
 /** From `POST /api/withdrawals` */
 export interface Withdrawal {
   id: number

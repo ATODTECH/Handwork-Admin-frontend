@@ -75,15 +75,18 @@ export const servicesSchema = Yup.object({
 })
 
 /** The account holder's name isn't asked for: the API gets it from the bank through Paystack */
-export const payoutSchema = Yup.object({
+const confirmPassword = (needed: boolean) => (needed ? Yup.string().required("Enter your password") : Yup.string())
+
+export const payoutSchema = (needsPassword = false) => Yup.object({
   bankCode: Yup.string().required("Choose your bank"),
   accountNumber: Yup.string()
     .trim()
     .required("Account number is required")
     .matches(/^\d{10}$/, "Account number must be exactly 10 digits"),
+  password: confirmPassword(needsPassword),
 })
 
-export const withdrawalSchema = (available: number, minimum: number) =>
+export const withdrawalSchema = (available: number, minimum: number, needsPassword = false) =>
   Yup.object({
     amount: Yup.number()
       .transform((_, original) => (original === "" ? undefined : Number(String(original).replace(/,/g, ""))))
@@ -91,6 +94,7 @@ export const withdrawalSchema = (available: number, minimum: number) =>
       .required("Enter an amount")
       .min(minimum, `You can withdraw at least ₦${minimum.toLocaleString("en-NG")}`)
       .max(available, `You can withdraw up to ₦${available.toLocaleString("en-NG")}`),
+    password: confirmPassword(needsPassword),
   })
 
 export type IdentityFormValues = Omit<Yup.InferType<typeof identitySchema>, "document"> & { document: File | null }
@@ -101,4 +105,4 @@ export type ServicesFormValues = Omit<ServicesValues, "baseCharge" | "capCharge"
   baseCharge: string
   capCharge: string
 }
-export type PayoutFormValues = Yup.InferType<typeof payoutSchema>
+export type PayoutFormValues = { bankCode: string, accountNumber: string, password: string }

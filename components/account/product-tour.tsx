@@ -8,6 +8,7 @@ import { toast } from "sonner"
 import "driver.js/dist/driver.css"
 import { accountSession } from "@/lib/auth/session"
 import { queryKeys } from "@/lib/query/keys"
+import { SWITCH_PARAM } from "@/lib/sides"
 import { markTourSeen, seenToursQuery } from "@/services/account/tours"
 
 export interface TourStep {
@@ -112,6 +113,8 @@ const ProductTour = ({ id, steps, autoStartPath, enabled = true }: ProductTourPr
 
   // First visit to the dashboard home, on a new account
   useEffect(() => {
+    // Being asked about their other side (`SideManager`): the tour can wait for the next visit
+    if (new URLSearchParams(window.location.search).has(SWITCH_PARAM)) return
     if (!onHome || !seenTours || seenTours.seen.includes(id) || window.localStorage.getItem(storageKey(id))) return
     // Let the page and sidebar settle so targets have their final position
     const timer = window.setTimeout(start, 800)

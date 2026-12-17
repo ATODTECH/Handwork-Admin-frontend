@@ -6,7 +6,7 @@ import { cn } from "cn"
 import { Button } from "@/components/ui/button"
 import { useAccountProfile } from "@/hooks/site/use-auth"
 import { authDialog } from "@/hooks/site/use-auth-dialog"
-import { ACCOUNT_ROUTES } from "@/lib/routes"
+import { ACCOUNT_ROUTES, accountArea } from "@/lib/routes"
 import type { AccountRole } from "@/lib/auth/session"
 
 interface JoinButtonProps {
@@ -21,6 +21,16 @@ interface JoinButtonProps {
 export const JoinButton = ({ role, label, signedInLabel, className }: JoinButtonProps) => {
   const profile = useAccountProfile()
   const classes = cn("h-12 rounded-lg px-6 text-base", className)
+
+  // Signed in with only the other side: their dashboard asks before adding this one
+  if (profile?.canAdd === role) {
+    return (
+      <Button size="lg" className={classes} render={<Link href={accountArea(role)} prefetch={false} />} nativeButton={false}>
+        {label}
+        <ArrowRight data-icon="inline-end" />
+      </Button>
+    )
+  }
 
   if (profile) {
     if (!signedInLabel) return null

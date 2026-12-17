@@ -2,11 +2,13 @@
 
 import { useFormik } from "formik"
 import { Landmark } from "lucide-react"
+import ConfirmPasswordField from "@/components/account/confirm-password-field"
 import FormField from "@/components/form/form-field"
 import { textFieldProps } from "@/components/form/formik-field-props"
 import SubmitButton from "@/components/form/submit-button"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { useNeedsPassword } from "@/hooks/account/use-sides"
 import { useRequestWithdrawal } from "@/hooks/account/use-wallet"
 import { formLevelError, toFormErrors } from "@/lib/form-errors"
 import { formatNairaAmount } from "@/lib/format"
@@ -23,20 +25,22 @@ interface WithdrawDialogProps {
   bank: WalletBank
 }
 
-const API_FIELDS = { amount: "amount" } as const
+const API_FIELDS = { amount: "amount", password: "password" } as const
 
 /** Asks to move money from the wallet to the artisan's bank; staff approve it before it's sent */
 const WithdrawDialog = ({ open, onOpenChange, available, minimum, bank }: WithdrawDialogProps) => {
   const { mutateAsync, error, isPending, reset } = useRequestWithdrawal()
-  const schema = withdrawalSchema(available, minimum)
+  const needsPassword = useNeedsPassword(error)
+  const schema = withdrawalSchema(available, minimum, needsPassword)
 
-  const formik = useFormik<{ amount: string }>({
-    initialValues: { amount: String(Math.floor(available)) },
+  const formik = useFormik<{ amount: string, password: string }>({
+    initialValues: { amount: String(Math.floor(available)), password: "" },
     enableReinitialize: true,
     validationSchema: schema,
-    onSubmit: async (values, { setErrors }) => {
+    onSubmit: async (values, { setErrors, resetForm }) => {
       try {
-        await mutateAsync(schema.cast(values).amount)
+        await mutateAsync({ amount: schema.cast(values).amount, password: values.password })
+        resetForm()
         onOpenChange(false)
       } catch (saveError) {
         setErrors(toFormErrors(toApiError(saveError), API_FIELDS))
@@ -83,6 +87,8 @@ const WithdrawDialog = ({ open, onOpenChange, available, minimum, bank }: Withdr
               <span className="text-hw-grey-500">{maskedAccount(bank.name, bank.account_number)}</span>
             </div>
           </div>
+
+          {needsPassword && <ConfirmPasswordField {...textFieldProps(formik, "password")} />}
 
           {formError && <p role="alert" className="text-sm text-destructive">{formError}</p>}
 
