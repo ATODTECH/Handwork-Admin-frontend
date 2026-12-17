@@ -14,6 +14,8 @@ export interface ContactUsType {
   phoneNumber: string,
   email: string,
   message: string,
+  /** Optional photos and documents */
+  attachments: File[],
 }
 
 export interface SubscribeType {

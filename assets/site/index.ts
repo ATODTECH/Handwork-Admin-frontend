@@ -105,6 +105,7 @@ export { default as landingPlumbingTile } from "./landing/plumbing-tile.jpg";
 export { default as landingRequestPath } from "./landing/request-path.svg";
 export { default as landingRequestPathEnd } from "./landing/request-path-end.svg";
 export { default as landingClientPhoto } from "./landing/client-photo.jpg";
+export { default as landingQuoteMark } from "./landing/quote-mark.svg";
 export { default as landingBackdropCircle } from "./landing/backdrop-circle.svg";
 export { default as landingArtisanPhoto } from "./landing/artisan-photo.png";
 

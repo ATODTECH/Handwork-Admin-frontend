@@ -81,7 +81,7 @@ const AboutUsIndex = () => (
         </div>
         <SectionHeading
           eyebrow="Who we are"
-          title="Connecting talent. Building trust. Creating opportunities."
+          title="Connecting Talent. Building Trust. Creating Opportunities"
           intro="Handwork Expert is a digital marketplace that connects individuals, households and businesses with skilled artisans, craftsmen and service professionals. We believe finding the right professional should be simple, convenient and reliable, whether you need plumbing, electrical repairs or carpentry, or fashion, beauty, cleaning and car repairs."
           className="gap-5"
         />
@@ -91,7 +91,7 @@ const AboutUsIndex = () => (
     {/* Custom requests */}
     <Section className="bg-white">
       <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)] lg:items-start lg:gap-16">
-        <p className="text-2xl leading-[1.3] font-bold tracking-[-0.01em] text-site-ink sm:text-3xl lg:order-3 xl:text-4xl">
+        <p className="text-2xl leading-[1.3] font-medium tracking-[-0.01em] text-site-ink sm:text-3xl lg:order-3 lg:font-bold xl:text-4xl">
           Beyond finding professionals, you can request custom-made products and personalised services.
         </p>
         <p className="text-base leading-[1.6] text-site-muted sm:text-lg lg:order-2">
