@@ -9,7 +9,7 @@ interface MonthOnMonth<T> {
 
 /** From `GET /api/admin/overview` (staff only) */
 export interface AdminOverview {
-  /** Handwork Expert's 10% fee on jobs customers confirmed */
+  /** HandWorkExpert's 10% fee on jobs customers confirmed */
   revenue: MonthOnMonth<string> & { total: string }
   /** Paid by customers, waiting for them to confirm the job */
   held: { amount: string, bookings: number }

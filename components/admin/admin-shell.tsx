@@ -95,7 +95,7 @@ const AdminMenu = () => {
           <DropdownMenuLabel className="flex flex-col">
             <span className="truncate text-sm font-semibold text-hw-grey-900">{name}</span>
             <span className="text-xs font-normal text-hw-grey-500">
-              {me ? `${me.role === "ADMIN" ? "Admin" : "Support"} · Handwork Expert` : "Handwork Expert Staff"}
+              {me ? `${me.role === "ADMIN" ? "Admin" : "Support"} · HandWorkExpert` : "HandWorkExpert Staff"}
             </span>
           </DropdownMenuLabel>
         </DropdownMenuGroup>

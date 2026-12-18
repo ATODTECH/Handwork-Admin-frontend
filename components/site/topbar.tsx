@@ -66,7 +66,7 @@ export const TopBar = () => {
     <>
       <header id="topbar" className={`fixed top-0 inset-x-0 mx-auto max-w-[1920px] py-3 px-4 sm:px-16 xl:px-28 z-20 transition-[box-shadow,backdrop-filter] duration-300 ${hasScrolled ? "backdrop-blur-[6px] shadow-md" : ""} ${isScrolled || (hasShortHero && hasScrolled) ? "bg-secondary-blue" : ""}`}>
         <nav className="flex flex-row w-full items-center justify-between">
-          <Link href="/" className="outline-0" aria-label="Handwork Expert home">
+          <Link href="/" className="outline-0" aria-label="HandWorkExpert home">
             <LogoWordmark className="h-10 text-white" />
           </Link>
           {/* Desktop nav */}
@@ -154,7 +154,7 @@ export const TopBar = () => {
           <div className="absolute inset-0 bg-black/50" onClick={closeDrawer} />
           <div className="relative h-full w-fit min-w-70 flex flex-col gap-2 bg-primary-white shadow-xl overflow-y-auto">
             <div className="flex justify-between items-center p-4 bg-secondary-blue">
-              <Link href="/" onClick={closeDrawer} aria-label="Handwork Expert home">
+              <Link href="/" onClick={closeDrawer} aria-label="HandWorkExpert home">
                 <LogoWordmark className="h-10 text-white" />
               </Link>
               <button

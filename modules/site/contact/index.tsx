@@ -64,7 +64,7 @@ const ContactIndex = () => (
   <>
     <PhotoHero
       image={contactHero}
-      eyebrow="Contact Handwork Expert"
+      eyebrow="Contact HandWorkExpert"
       title={<>We&rsquo;re Here for You.</>}
       intro="Have a question, need help or want to share feedback? Reach out and our team will get back to you."
     >

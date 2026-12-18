@@ -8,7 +8,7 @@ export const MIN_OTHER_DETAILS = 10
 /** In the order people are asked, with the labels the API uses */
 export const REPORT_REASONS: { value: ReportReason, label: string, description: string }[] = [
   { value: "SCAM", label: "Scam or Fraud", description: "Trying to take money or personal details dishonestly" },
-  { value: "OFF_PLATFORM", label: "Asked to Pay Outside Handwork Expert", description: "Bank transfer, cash or another app instead of paying here" },
+  { value: "OFF_PLATFORM", label: "Asked to Pay Outside HandWorkExpert", description: "Bank transfer, cash or another app instead of paying here" },
   { value: "FAKE", label: "Fake or Misleading", description: "False claims, someone else's photos, or a made-up review" },
   { value: "HARASSMENT", label: "Harassment or Abuse", description: "Threats, insults or unwanted contact" },
   { value: "INAPPROPRIATE", label: "Inappropriate Content", description: "Offensive words or pictures" },

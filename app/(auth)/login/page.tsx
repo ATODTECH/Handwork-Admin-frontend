@@ -3,7 +3,7 @@ import { SiteLogin } from "@/modules/site/auth"
 
 export const metadata = siteMetadata({
   title: "Login",
-  description: "Sign in to your Handwork Expert account to book artisans or manage your jobs.",
+  description: "Sign in to your HandWorkExpert account to book artisans or manage your jobs.",
   path: "/login",
 })
 

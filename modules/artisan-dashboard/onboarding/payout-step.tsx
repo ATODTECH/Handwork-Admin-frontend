@@ -92,7 +92,7 @@ export const BankAccountForm = ({ bankId, submitLabel = "Finish Setup", pendingL
       <p className="flex gap-3 rounded-xl bg-secondary px-4 py-3 text-sm leading-relaxed text-hw-grey-700">
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-hw-secondary" />
         <span>
-          Customers pay Handwork Expert, not you directly. Once a customer confirms a job is done, we add your share
+          Customers pay HandWorkExpert, not you directly. Once a customer confirms a job is done, we add your share
           (the price minus our 10% fee) to your earnings, and you can withdraw it to this account.
         </span>
       </p>

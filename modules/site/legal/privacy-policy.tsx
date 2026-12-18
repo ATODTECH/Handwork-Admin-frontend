@@ -16,8 +16,8 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Handwork Expert is a marketplace that connects customers in Nigeria with verified artisans and service providers. It is a product
-          of ATOD Technology (&ldquo;Handwork Expert&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). We are the data controller for the
+          HandWorkExpert is a marketplace that connects customers in Nigeria with verified artisans and service providers. It is a product
+          of ATOD Technology (&ldquo;HandWorkExpert&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). We are the data controller for the
           personal data described in this policy.
         </p>
         <p>
@@ -137,7 +137,7 @@ const SECTIONS: LegalSection[] = [
     title: "Access by our staff",
     content: (
       <p>
-        Authorised Handwork Expert staff can see account, request, booking, payment and message information when they need it to verify
+        Authorised HandWorkExpert staff can see account, request, booking, payment and message information when they need it to verify
         artisans, answer support tickets, review reports, settle a problem with a job, approve advances and withdrawals, or prevent fraud.
         Staff access is limited by role, and ID documents can only be opened through links that expire after 15 minutes.
       </p>
@@ -269,7 +269,7 @@ const SECTIONS: LegalSection[] = [
       <>
         <p>For questions about this policy or your data:</p>
         <p className="flex flex-col">
-          <b>Handwork Expert (ATOD Technology)</b>
+          <b>HandWorkExpert (ATOD Technology)</b>
           <span>Email: {email}</span>
           <span>Phone: {SITE_CONTACT.phone}</span>
           <span>Address: {SITE_CONTACT.address}, {SITE_CONTACT.city}</span>
@@ -283,7 +283,7 @@ const PolicyContent = () => (
   <LegalDocument
     title="Privacy Policy"
     lastUpdated={LEGAL_LAST_UPDATED}
-    intro={<p>Your privacy matters to us. This policy explains, in plain language, what information Handwork Expert collects and how we use and protect it.</p>}
+    intro={<p>Your privacy matters to us. This policy explains, in plain language, what information HandWorkExpert collects and how we use and protect it.</p>}
     sections={SECTIONS}
   />
 )

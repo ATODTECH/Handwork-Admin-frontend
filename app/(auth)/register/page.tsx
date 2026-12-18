@@ -3,7 +3,7 @@ import { SiteRegister } from "@/modules/site/auth"
 
 export const metadata = siteMetadata({
   title: "Create an account",
-  description: "Join Handwork Expert to book verified artisans near you, or sign up as a professional to get jobs.",
+  description: "Join HandWorkExpert to book verified artisans near you, or sign up as a professional to get jobs.",
   path: "/register",
 })
 

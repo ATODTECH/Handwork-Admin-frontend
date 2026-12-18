@@ -2,7 +2,7 @@ import { formatSchedule } from "@/lib/format"
 import type { SemanticTone } from "@/lib/tones"
 import type { Booking, BookingStatus } from "@/types/account/dashboard"
 
-/** Handwork Expert's cut of each job; the artisan earns the rest (`PLATFORM_FEE` in the API's job_process.py) */
+/** HandWorkExpert's cut of each job; the artisan earns the rest (`PLATFORM_FEE` in the API's job_process.py) */
 export const PLATFORM_FEE_RATE = 0.1
 
 /** Hours after the artisan marks a job done before we pay them without the customer's confirmation (`RELEASE_AFTER_HOURS`) */
@@ -42,8 +42,8 @@ const STATUS_META: Record<BookingStatus, StatusMeta> = {
   "Deposit Paid": { label: "Booked", tone: "info", step: 2, group: "active", hint: "Your artisan will start on the day." },
   "In Progress": { label: "In Progress", tone: "info", step: 3, group: "active", hint: "Your artisan is on the job." },
   Completed: { label: "Confirm Job", tone: "brand", step: 4, group: "action", action: "confirm", hint: "The artisan says the job is done. Confirm it so we can pay them." },
-  Released: { label: "Completed", tone: "success", step: 5, group: "done", hint: "All done. Thanks for using Handwork Expert!" },
-  "Paid in Full": { label: "Completed", tone: "success", step: 5, group: "done", hint: "All done. Thanks for using Handwork Expert!" },
+  Released: { label: "Completed", tone: "success", step: 5, group: "done", hint: "All done. Thanks for using HandWorkExpert!" },
+  "Paid in Full": { label: "Completed", tone: "success", step: 5, group: "done", hint: "All done. Thanks for using HandWorkExpert!" },
   Declined: { label: "Declined", tone: "danger", step: -1, group: "closed", hint: "The artisan couldn't take this job. Try another artisan." },
   Cancelled: { label: "Cancelled", tone: "neutral", step: -1, group: "closed", hint: "You cancelled this booking." },
   Disputed: {

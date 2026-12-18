@@ -27,7 +27,7 @@ const COPY: Record<Viewer, { reward: (percent: string) => string, friend: string
       "They sign up as a customer and book an artisan.",
       "When their first job is done and the artisan is paid, you get 5% off your next booking.",
     ],
-    share: (link) => `I use Handwork Expert to find verified artisans, and you pay safely through the app. Sign up with my link: ${link}`,
+    share: (link) => `I use HandWorkExpert to find verified artisans, and you pay safely through the app. Sign up with my link: ${link}`,
   },
   artisan: {
     reward: (percent) => `${percent}% less taken from your next job`,
@@ -37,7 +37,7 @@ const COPY: Record<Viewer, { reward: (percent: string) => string, friend: string
       "They sign up, get approved by our team and finish a job.",
       "When they're paid for their first job, we take 5% instead of 10% from your next job.",
     ],
-    share: (link) => `I get jobs through Handwork Expert, and payments are safe. Join as an artisan with my link: ${link}`,
+    share: (link) => `I get jobs through HandWorkExpert, and payments are safe. Join as an artisan with my link: ${link}`,
   },
 }
 

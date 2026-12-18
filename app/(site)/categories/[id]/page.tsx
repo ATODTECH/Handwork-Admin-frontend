@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<'/categories/[id]'>
 
   return siteMetadata({
     title: category ? `${category} Artisans` : "Find Artisans",
-    description: `Browse and book verified ${category || "service"} artisans on Handwork Expert. Compare profiles, services and prices to find the right professional near you.`,
+    description: `Browse and book verified ${category || "service"} artisans on HandWorkExpert. Compare profiles, services and prices to find the right professional near you.`,
     path: `/categories/${id}`,
   });
 }

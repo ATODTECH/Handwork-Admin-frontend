@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import ReportsIndex from "@/modules/reports-analytics"
 
 export const metadata: Metadata = {
-  title: "Reports - HandworkExpert",
+  title: "Reports - HandWorkExpert",
 }
 
 const ReportsPage = () => <ReportsIndex />

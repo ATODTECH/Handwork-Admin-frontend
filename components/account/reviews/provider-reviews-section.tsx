@@ -58,7 +58,7 @@ const ProviderReviewsSection = ({ providerId, className, titleClassName }: Provi
             {showAll ? "Show Fewer" : `Show All ${data.length} Reviews`}
           </Button>
         )}
-        <p className="text-xs text-hw-grey-500">Only customers who paid for a job through Handwork Expert can review it.</p>
+        <p className="text-xs text-hw-grey-500">Only customers who paid for a job through HandWorkExpert can review it.</p>
       </div>
     </SectionCard>
   )

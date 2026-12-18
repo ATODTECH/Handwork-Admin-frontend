@@ -67,7 +67,7 @@ const AdminLogin = () => {
             </form>
           </CardContent>
         </Card>
-        <p className="text-xs text-hw-grey-500">Restricted to HandworkExpert staff.</p>
+        <p className="text-xs text-hw-grey-500">Restricted to HandWorkExpert staff.</p>
       </div>
     </main>
   )

@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import StaffNotificationsIndex from "@/modules/staff-notifications"
 
 export const metadata: Metadata = {
-  title: "Notifications - HandworkExpert",
+  title: "Notifications - HandWorkExpert",
 }
 
 const NotificationsPage = () => <StaffNotificationsIndex />

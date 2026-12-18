@@ -5,7 +5,7 @@ import { RELEASE_AFTER_HOURS } from "@/lib/bookings"
 
 const STEPS: Step[] = [
   { icon: Handshake, title: "Agree to a Price", text: "Your artisan reviews the job and accepts with a final price." },
-  { icon: HandCoins, title: "Pay Once, Safely", text: "You pay Handwork Expert through Paystack, and we hold the money." },
+  { icon: HandCoins, title: "Pay Once, Safely", text: "You pay HandWorkExpert through Paystack, and we hold the money." },
   {
     icon: ShieldCheck,
     title: "Confirm When It's Done",

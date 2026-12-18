@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import StaffSettingsIndex from "@/modules/staff-settings"
 
 export const metadata: Metadata = {
-  title: "Settings - HandworkExpert",
+  title: "Settings - HandWorkExpert",
 }
 
 const SettingsPage = () => <StaffSettingsIndex />

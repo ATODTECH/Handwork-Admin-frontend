@@ -2,7 +2,7 @@ import { Metadata } from "next"
 
 // Signed-in areas; `proxy.ts` keeps each role in its own dashboard
 export const metadata: Metadata = {
-  title: { default: "Dashboard", template: "%s | Handwork Expert" },
+  title: { default: "Dashboard", template: "%s | HandWorkExpert" },
   robots: { index: false, follow: false },
 }
 

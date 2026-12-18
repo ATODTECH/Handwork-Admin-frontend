@@ -1,4 +1,4 @@
-/** Handwork Expert only operates in Nigeria for now */
+/** HandWorkExpert only operates in Nigeria for now */
 export const COUNTRY = "Nigeria"
 
 /** The 36 states plus the FCT, as stored in `User.state` */

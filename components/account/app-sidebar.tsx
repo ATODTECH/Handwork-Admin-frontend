@@ -57,7 +57,7 @@ const AppSidebar = ({ nav, onSignOut, showSupport = true, supportHref = "/contac
       {/* On mobile the sidebar renders in a portal, outside the shell's font: re-apply it without affecting layout */}
       <div className="contents font-site">
         <SidebarHeader className="px-3 pt-5 pb-3 group-data-[collapsible=icon]:px-1">
-          <Link href="/" className="flex items-center gap-2 overflow-hidden group-data-[collapsible=icon]:justify-center" aria-label="Handwork Expert home">
+          <Link href="/" className="flex items-center gap-2 overflow-hidden group-data-[collapsible=icon]:justify-center" aria-label="HandWorkExpert home">
             <LogoWordmark className="h-9 text-white group-data-[collapsible=icon]:hidden" />
             <LogoMark className="hidden h-6 text-white group-data-[collapsible=icon]:block" />
           </Link>

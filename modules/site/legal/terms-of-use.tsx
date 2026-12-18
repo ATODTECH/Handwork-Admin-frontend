@@ -18,8 +18,8 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          These Terms and Conditions (&ldquo;Terms&rdquo;) are a binding agreement between you and Handwork Expert, a product of ATOD
-          Technology (&ldquo;Handwork Expert&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), for your use of our website{" "}
+          These Terms and Conditions (&ldquo;Terms&rdquo;) are a binding agreement between you and HandWorkExpert, a product of ATOD
+          Technology (&ldquo;HandWorkExpert&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), for your use of our website{" "}
           <a href="https://www.handworkexpert.com" className="font-semibold text-hw-secondary">www.handworkexpert.com</a>, the customer and
           artisan dashboards, our mobile app and related services (the &ldquo;Services&rdquo;).
         </p>
@@ -37,7 +37,7 @@ const SECTIONS: LegalSection[] = [
       <LegalList
         items={[
           <><b>Customer</b>: someone who uses the Services to get work done.</>,
-          <><b>Artisan</b>: a service provider (for example a plumber, electrician, tailor or mechanic) who offers services through Handwork Expert.</>,
+          <><b>Artisan</b>: a service provider (for example a plumber, electrician, tailor or mechanic) who offers services through HandWorkExpert.</>,
           <><b>Request</b>: a description of a job a customer posts, publicly or privately to one artisan.</>,
           <><b>Offer</b>: an artisan&apos;s proposed price and terms for a request.</>,
           <><b>Booking</b>: an agreed job between a customer and an artisan, created when a customer accepts an offer or an artisan accepts a direct booking.</>,
@@ -51,7 +51,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Handwork Expert is a marketplace. We help customers and artisans find each other, agree a job, pay and get paid safely. We check
+          HandWorkExpert is a marketplace. We help customers and artisans find each other, agree a job, pay and get paid safely. We check
           artisans&apos; identity before they can be found, but <b>artisans are independent and are not our employees or agents</b>. The
           contract for the work itself is between the customer and the artisan.
         </p>
@@ -133,14 +133,14 @@ const SECTIONS: LegalSection[] = [
       <>
         <LegalList
           items={[
-            "Customers pay Handwork Expert, never the artisan directly. Payment is made once, for the full agreed price, through Paystack.",
+            "Customers pay HandWorkExpert, never the artisan directly. Payment is made once, for the full agreed price, through Paystack.",
             "We hold the payment until the job is complete. Holding it does not make us a bank, and no interest is earned or paid on it.",
             "Before paying, a customer may decline the artisan's price and cancel the booking at no cost. If a booking that came from a request is cancelled before payment, the request takes offers again.",
             "Prices are in Nigerian naira and include everything the artisan agreed to provide, unless the offer listed extra charges.",
           ]}
         />
         <p>
-          <b>Do not arrange or pay for a job found on Handwork Expert outside the platform.</b> Payments made outside Handwork Expert are not
+          <b>Do not arrange or pay for a job found on HandWorkExpert outside the platform.</b> Payments made outside HandWorkExpert are not
           held, protected or refundable by us, and doing so may lead to your account being suspended.
         </p>
       </>
@@ -165,7 +165,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <>
         <p>
-          Using Handwork Expert is free for customers. When a job is released, we keep a <b>service fee of 10% of the price</b>, and the
+          Using HandWorkExpert is free for customers. When a job is released, we keep a <b>service fee of 10% of the price</b>, and the
           artisan receives the rest. Rewards under Refer &amp; earn can lower this fee or the customer&apos;s price (see below).
         </p>
         <p>We may change our fees with notice. A change does not affect a booking that was already agreed.</p>
@@ -210,7 +210,7 @@ const SECTIONS: LegalSection[] = [
     content: (
       <LegalList
         items={[
-          "Your earnings and released advances are added to your Handwork Expert wallet.",
+          "Your earnings and released advances are added to your HandWorkExpert wallet.",
           "You can withdraw your wallet balance to your verified bank account. Each withdrawal is checked by our staff and sent through Paystack. Only one withdrawal can be open at a time.",
           "If a transfer fails, the money goes back to your wallet.",
           "We may hold a withdrawal, or money in a wallet, while we look into suspected fraud, a reported problem or a breach of these Terms.",
@@ -245,7 +245,7 @@ const SECTIONS: LegalSection[] = [
           "Customers and artisans can message each other about a request or a booking. Messages must be about the job and respectful.",
           "A conversation becomes read-only when the request stops taking offers or the booking is closed.",
           "Our staff may read messages to settle a problem, review a report or keep the platform safe, and may remove messages that break these Terms.",
-          "Be careful about sharing personal contact details in messages, and never use messages to arrange payment outside Handwork Expert.",
+          "Be careful about sharing personal contact details in messages, and never use messages to arrange payment outside HandWorkExpert.",
         ]}
       />
     ),
@@ -295,7 +295,7 @@ const SECTIONS: LegalSection[] = [
             "post false, misleading, defamatory, obscene, hateful or discriminatory content, or content you don't have the right to share;",
             "harass, threaten or abuse other users or our staff;",
             "offer, request or advertise illegal goods or services, or spam other users;",
-            "take a job found on Handwork Expert off the platform to avoid our fees or protections;",
+            "take a job found on HandWorkExpert off the platform to avoid our fees or protections;",
             "upload malware, try to access accounts or systems that aren't yours, or disrupt the Services;",
             "scrape, copy or collect data from the Services, or use bots or automated tools, without our written permission;",
             "copy, modify, reverse engineer or resell the Services.",
@@ -320,7 +320,7 @@ const SECTIONS: LegalSection[] = [
     title: "Our intellectual property",
     content: (
       <p>
-        The Services, including our name, logo, design, software and text, belong to Handwork Expert or our licensors. We give you a
+        The Services, including our name, logo, design, software and text, belong to HandWorkExpert or our licensors. We give you a
         limited, non-exclusive, non-transferable, revocable licence to use the Services, including installing the mobile app on your own
         devices, for their intended purpose. You may not use our brand without written permission.
       </p>
@@ -376,7 +376,7 @@ const SECTIONS: LegalSection[] = [
           loss or damage caused by the work, conduct or property of a customer or artisan.
         </p>
         <p>
-          Our total liability to you for any claim about a booking is limited to the amount paid through Handwork Expert for that booking, and
+          Our total liability to you for any claim about a booking is limited to the amount paid through HandWorkExpert for that booking, and
           for any other claim to the fees we earned from you in the 12 months before the claim. Nothing in these Terms limits liability that
           cannot be limited under Nigerian law.
         </p>
@@ -388,7 +388,7 @@ const SECTIONS: LegalSection[] = [
     title: "Indemnity",
     content: (
       <p>
-        You agree to compensate Handwork Expert for claims, losses and reasonable costs arising from your breach of these Terms, your misuse
+        You agree to compensate HandWorkExpert for claims, losses and reasonable costs arising from your breach of these Terms, your misuse
         of the Services, or, for artisans, the work you carry out.
       </p>
     ),
@@ -431,7 +431,7 @@ const SECTIONS: LegalSection[] = [
     title: "Contact us",
     content: (
       <p className="flex flex-col">
-        <b>Handwork Expert (ATOD Technology)</b>
+        <b>HandWorkExpert (ATOD Technology)</b>
         <span>Email: {email}</span>
         <span>Phone: {SITE_CONTACT.phone}</span>
         <span>Address: {SITE_CONTACT.address}, {SITE_CONTACT.city}</span>
@@ -444,7 +444,7 @@ const TermsOfUse = () => (
   <LegalDocument
     title="Terms and Conditions"
     lastUpdated={LEGAL_LAST_UPDATED}
-    intro={<p>Please read these terms carefully. They explain how Handwork Expert works, what we expect from customers and artisans, and how payments, refunds and disputes are handled.</p>}
+    intro={<p>Please read these terms carefully. They explain how HandWorkExpert works, what we expect from customers and artisans, and how payments, refunds and disputes are handled.</p>}
     sections={SECTIONS}
   />
 )

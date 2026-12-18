@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import BookingsIndex from "@/modules/bookings"
 
 export const metadata: Metadata = {
-  title: "Bookings - HandworkExpert",
+  title: "Bookings - HandWorkExpert",
 }
 
 const BookingsPage = () => <BookingsIndex />

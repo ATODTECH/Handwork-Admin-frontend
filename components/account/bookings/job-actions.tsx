@@ -23,7 +23,7 @@ export const JobRequest = ({ booking }: { booking: Booking }) => (
   </div>
 )
 
-/** Accept with a final price. The customer then pays Handwork Expert, and we pay the artisan once they confirm the job is done */
+/** Accept with a final price. The customer then pays HandWorkExpert, and we pay the artisan once they confirm the job is done */
 const AcceptDialog = ({ booking, open, onOpenChange }: { booking: Booking, open: boolean, onOpenChange: (open: boolean) => void }) => {
   const [price, setPrice] = useState(String(Math.round(Number(booking.budget)) || ""))
   const [touched, setTouched] = useState(false)

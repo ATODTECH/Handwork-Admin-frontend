@@ -6,7 +6,7 @@ export type TicketStatus = "OPEN" | "WAITING" | "RESOLVED"
 export interface TicketMessage {
   id: number
   from_staff: boolean
-  /** Staff show as "Ngozi from Handwork Expert" to users, and by full name to other staff */
+  /** Staff show as "Ngozi from HandWorkExpert" to users, and by full name to other staff */
   author_name: string
   text: string
   created_at: string
