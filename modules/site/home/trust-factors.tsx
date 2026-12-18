@@ -12,7 +12,7 @@ export const TrustFactorsSection = () => (
   <section className={cn("w-full bg-white py-20 xl:py-26", sectionX)}>
     <div className="grid gap-12 lg:grid-cols-[minmax(0,38.5rem)_1fr] lg:gap-16 xl:gap-35">
       <SectionHeading
-        eyebrow="Why Handwork Expert"
+        eyebrow="Why HandWorkExpert"
         title="Services Guaranteed. Trust Built In."
         intro="Every job on the platform is backed by three commitments, so you can book without second thoughts."
         introClassName="max-w-120"

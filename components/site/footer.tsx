@@ -63,7 +63,7 @@ export const Footer = () => (
     <div className="grid gap-12 lg:grid-cols-[28.75rem_1fr] lg:gap-16">
       {/* Brand */}
       <div className="flex flex-col gap-5">
-        <Link href="/" className="w-fit" aria-label="Handwork Expert home">
+        <Link href="/" className="w-fit" aria-label="HandWorkExpert home">
           <Logo tone="light" className="h-16" />
         </Link>
         <p className="text-2xl leading-7.25 font-medium text-secondary-orange">Trusted Hands. Expert Work.</p>
@@ -96,7 +96,7 @@ export const Footer = () => (
     </div>
 
     <div className="flex flex-col gap-3 border-t border-white/12 py-7 text-sm text-site-muted-dark sm:flex-row sm:items-center sm:justify-between">
-      <span>&copy; {new Date().getFullYear()} Handwork Expert. All rights reserved.</span>
+      <span>&copy; {new Date().getFullYear()} HandWorkExpert. All rights reserved.</span>
       <span>{SITE_CONTACT.city}</span>
     </div>
 

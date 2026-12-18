@@ -102,7 +102,7 @@ const ChatPanel = ({ thread, isPending, isError, onRetry, onSend, sending, sendE
               {sending ? <Spinner /> : <SendHorizontal />}
             </Button>
           </div>
-          <p className="px-1 text-[11px] text-hw-grey-500">Keep payments on Handwork Expert: we only protect money paid here.</p>
+          <p className="px-1 text-[11px] text-hw-grey-500">Keep payments on HandWorkExpert: we only protect money paid here.</p>
         </form>
       ) : (
         thread && (

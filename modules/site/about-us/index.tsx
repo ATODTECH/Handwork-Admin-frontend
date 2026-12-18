@@ -58,7 +58,7 @@ const AboutUsIndex = () => (
             Trusted Hands. Expert Work.
           </h1>
           <p className="max-w-150 text-lg leading-[1.6] text-site-muted-dark sm:text-xl">
-            Handwork Expert connects customers with skilled professionals across Nigeria. Find an expert, request custom work, or post a need with your budget.
+            HandWorkExpert connects customers with skilled professionals across Nigeria. Find an expert, request custom work, or post a need with your budget.
           </p>
           <div className="flex flex-col gap-4 pt-2 425xl:flex-row">
             <FindExpertButton />
@@ -82,7 +82,7 @@ const AboutUsIndex = () => (
         <SectionHeading
           eyebrow="Who we are"
           title="Connecting Talent. Building Trust. Creating Opportunities"
-          intro="Handwork Expert is a digital marketplace that connects individuals, households and businesses with skilled artisans, craftsmen and service professionals. We believe finding the right professional should be simple, convenient and reliable, whether you need plumbing, electrical repairs or carpentry, or fashion, beauty, cleaning and car repairs."
+          intro="HandWorkExpert is a digital marketplace that connects individuals, households and businesses with skilled artisans, craftsmen and service professionals. We believe finding the right professional should be simple, convenient and reliable, whether you need plumbing, electrical repairs or carpentry, or fashion, beauty, cleaning and car repairs."
           className="gap-5"
         />
       </div>
@@ -104,7 +104,7 @@ const AboutUsIndex = () => (
     {/* Three ways in */}
     <Section className="bg-site-sand">
       <div className="flex flex-col gap-12">
-        <SectionHeading eyebrow="How you can use Handwork Expert" title="One platform, three ways in" />
+        <SectionHeading eyebrow="How you can use HandWorkExpert" title="One platform, three ways in" />
         <ol className="grid gap-6 md:grid-cols-3">
           <WayCard number="01" icon={Search} title="Find an Expert" description="Browse categories and compare verified artisans by their reviews and ratings.">
             <FindExpertButton />
@@ -125,7 +125,7 @@ const AboutUsIndex = () => (
       <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,40rem)_1fr] lg:gap-16 xl:gap-24">
         <Photo src={aboutMechanic} alt="A mechanic smiling while repairing a car engine" sizes="(min-width: 1024px) 640px, 100vw" className="aspect-640/594 w-full" />
         <SectionHeading
-          eyebrow="What drives Handwork Expert"
+          eyebrow="What drives HandWorkExpert"
           title="Our Mission"
           tone="dark"
           intro="To make reliable skilled professionals, custom-made products and personalised services easy to reach, while giving artisans the digital tools, visibility and opportunities they need to grow their businesses and improve their livelihoods."
@@ -155,7 +155,7 @@ const AboutUsIndex = () => (
     {/* Purpose: an orange panel with the photo set into its bottom-right corner */}
     <Section className="bg-white pt-0 sm:pt-0 xl:pt-0">
       <div className="relative overflow-hidden rounded-[32px] bg-secondary-orange lg:grid lg:min-h-133 lg:grid-cols-[minmax(0,1fr)_34%] lg:rounded-[40px]">
-        <div className="flex flex-col gap-10 p-6 sm:p-10 lg:order-1 lg:justify-center lg:gap-14 lg:py-16 lg:pr-0 lg:pl-24">
+        <div className="flex flex-col gap-10 p-6 sm:p-10 lg:order-1 lg:justify-center lg:gap-14 lg:py-16 lg:pr-12 lg:pl-24">
           <h2 className="text-4xl font-bold tracking-[-0.02em] text-white sm:text-5xl lg:hidden">Our Purpose</h2>
           <blockquote className="border-l-2 border-white pl-6 text-base leading-[2] text-white sm:pl-12 sm:text-lg">
             To bridge the gap between skilled talent, customer needs and economic opportunity, promoting creativity, entrepreneurship, dignity and financial independence through skilled work.
@@ -192,7 +192,7 @@ const AboutUsIndex = () => (
     {/* Why choose us */}
     <Section className="bg-site-cream">
       <div className="flex flex-col gap-12">
-        <SectionHeading eyebrow="Why us" title="Why Choose Handwork Expert?" />
+        <SectionHeading eyebrow="Why us" title="Why Choose HandWorkExpert?" />
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {reasons.map(({ icon, title, description }) => (
             <li key={title} className="flex flex-col items-center gap-4 rounded-3xl bg-white px-6 py-9 text-center">
@@ -209,7 +209,7 @@ const AboutUsIndex = () => (
     <Section className="bg-white">
       <ClosingBanner
         title="Your Skills. Your Future. Your Opportunity."
-        description="Whether you need a reliable professional or want to turn your skills into greater opportunities, Handwork Expert is here to connect you."
+        description="Whether you need a reliable professional or want to turn your skills into greater opportunities, HandWorkExpert is here to connect you."
       />
     </Section>
   </>

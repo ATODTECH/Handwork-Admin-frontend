@@ -20,9 +20,9 @@ import AssignServiceDialog from "./assign-service-dialog"
 import { ReportsBadge, StaffStageBadge, serviceLabel } from "./columns"
 
 const QUICK_REASONS = [
-  "Asking to pay outside Handwork Expert",
+  "Asking to pay outside HandWorkExpert",
   "Contact details or advertising in the listing",
-  "Something we don't allow on Handwork Expert",
+  "Something we don't allow on HandWorkExpert",
   "Fake, duplicate or misleading",
 ]
 

@@ -15,7 +15,7 @@ const FAQIndex = () => (
   <>
     <PhotoHero
       image={faqHero}
-      eyebrow="Handwork Expert Help Centre"
+      eyebrow="HandWorkExpert Help Centre"
       title="Frequently Asked Questions"
       intro="Everything you need to know about our services."
     />

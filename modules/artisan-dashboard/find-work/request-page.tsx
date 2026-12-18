@@ -272,7 +272,7 @@ const RequestView = ({ request }: { request: ProviderRequest }) => {
 
       <p className="flex items-start gap-2 text-xs text-hw-grey-500">
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-hw-secondary" />
-        Customers pay Handwork Expert, and we hold the money until they confirm the job is done. Don&apos;t take payment outside the
+        Customers pay HandWorkExpert, and we hold the money until they confirm the job is done. Don&apos;t take payment outside the
         platform: we can only protect payments made here.
       </p>
     </div>

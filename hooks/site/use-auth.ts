@@ -112,7 +112,7 @@ export const useRegister = () => {
       }
       const isOtherSide = data.role !== role
       const target = startSession(data, isOtherSide ? accountArea(role) : undefined)
-      toast.success(isOtherSide ? "You already have an account, so we signed you in." : `Welcome to Handwork Expert, ${first_name}!`)
+      toast.success(isOtherSide ? "You already have an account, so we signed you in." : `Welcome to HandWorkExpert, ${first_name}!`)
       router.replace(target)
     },
   })

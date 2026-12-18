@@ -66,7 +66,7 @@ const BookingsIndex = () => {
     <section className="flex flex-col gap-6">
       <PageHeader
         title={heading?.title ?? "Bookings"}
-        description={heading?.description ?? "Every booking on Handwork Expert."}
+        description={heading?.description ?? "Every booking on HandWorkExpert."}
         action={null}
       />
 

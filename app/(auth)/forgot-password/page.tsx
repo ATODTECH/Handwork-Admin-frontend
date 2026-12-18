@@ -3,7 +3,7 @@ import { ForgotPassword } from "@/modules/site/auth/forgot-password"
 
 export const metadata = siteMetadata({
   title: "Reset your password",
-  description: "Get a code by email and choose a new password for your Handwork Expert account.",
+  description: "Get a code by email and choose a new password for your HandWorkExpert account.",
   path: "/forgot-password",
 })
 

@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
-const SITE_NAME = "Handwork Expert"
+const SITE_NAME = "HandWorkExpert"
 const DEFAULT_IMAGE = "/og-image.jpg"
 export const DEFAULT_DESCRIPTION =
-  "Handwork Expert connects you with verified, skilled artisans for plumbing, electrical work, painting, carpentry, and more. Book trusted professionals near you in minutes."
+  "HandWorkExpert connects you with verified, skilled artisans for plumbing, electrical work, painting, carpentry, and more. Book trusted professionals near you in minutes."
 
 interface SiteMetadataOptions {
   title: string

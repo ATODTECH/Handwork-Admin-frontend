@@ -43,7 +43,7 @@ export const HeroSection = () => {
     <section
       id="home"
       aria-roledescription="carousel"
-      aria-label="Professionals on Handwork Expert"
+      aria-label="Professionals on HandWorkExpert"
       className={cn("relative isolate flex min-h-svh w-full items-center overflow-hidden bg-secondary-blue pt-28 pb-16 lg:min-h-[max(100svh,52rem)]", sectionX)}
     >
       {/* Background photo, a soft-light scrim, then the blurred navy band the copy sits on */}

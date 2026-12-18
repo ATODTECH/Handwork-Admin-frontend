@@ -20,14 +20,14 @@ export const faqTopics: FaqTopic[] = [
     title: "Getting Started",
     items: [
       {
-        question: "What is Handwork Expert?",
+        question: "What is HandWorkExpert?",
         answer:
-          "Handwork Expert is a Nigerian marketplace that connects customers with verified artisans. Your payment is held safely until the job is done.",
+          "HandWorkExpert is a Nigerian marketplace that connects customers with verified artisans. Your payment is held safely until the job is done.",
       },
       {
         question: "How does it work?",
         answer:
-          "Post a request describing what you need (with photos or videos, location, budget and deadline). Approved artisans who offer that service send you offers with their price, timing and what's included. Compare them, chat with the artisans, and accept the one you like. You then pay through Handwork Expert, the artisan does the job, and they're paid once you confirm it's done.",
+          "Post a request describing what you need (with photos or videos, location, budget and deadline). Approved artisans who offer that service send you offers with their price, timing and what's included. Compare them, chat with the artisans, and accept the one you like. You then pay through HandWorkExpert, the artisan does the job, and they're paid once you confirm it's done.",
       },
       {
         question: "How much does it cost to use?",
@@ -106,7 +106,7 @@ export const faqTopics: FaqTopic[] = [
       {
         question: "How do I get paid?",
         answer:
-          "When the customer confirms the job (or 48 hours pass after you mark it done with no problem reported), the price minus our 10% fee is added to your Handwork Expert wallet. You can then withdraw it to your bank account; our team approves each withdrawal and it's sent through Paystack.",
+          "When the customer confirms the job (or 48 hours pass after you mark it done with no problem reported), the price minus our 10% fee is added to your HandWorkExpert wallet. You can then withdraw it to your bank account; our team approves each withdrawal and it's sent through Paystack.",
       },
       {
         question: "Can I get part of the money before the job is finished?",
@@ -123,7 +123,7 @@ export const faqTopics: FaqTopic[] = [
       {
         question: "How do I pay?",
         answer:
-          "You pay the full agreed price once, through Paystack, using the payment options it offers, such as card or bank transfer. Always pay through Handwork Expert, never to the artisan directly: payments made outside the platform aren't protected.",
+          "You pay the full agreed price once, through Paystack, using the payment options it offers, such as card or bank transfer. Always pay through HandWorkExpert, never to the artisan directly: payments made outside the platform aren't protected.",
       },
       {
         question: "Is my money safe?",

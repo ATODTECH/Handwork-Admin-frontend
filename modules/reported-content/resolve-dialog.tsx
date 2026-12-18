@@ -96,7 +96,7 @@ const ResolveForm = ({ report, onDone }: { report: ReportForStaff, onDone: () =>
         error={error}
         touched={touched}
         maxLength={MAX_NOTE}
-        placeholder={removing ? "e.g. Asking customers to pay outside Handwork Expert isn't allowed." : "What you found and why you decided this."}
+        placeholder={removing ? "e.g. Asking customers to pay outside HandWorkExpert isn't allowed." : "What you found and why you decided this."}
         disabled={isPending}
       />
 

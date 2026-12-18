@@ -8,7 +8,7 @@ const HEADER = '[data-tour="header-actions"]'
 
 export const CUSTOMER_TOUR: TourStep[] = [
   {
-    title: "Welcome to Handwork Expert 👋",
+    title: "Welcome to HandWorkExpert 👋",
     description: "Here's a quick look around, so you know where everything is. It takes less than a minute.",
   },
   {
@@ -35,7 +35,7 @@ export const CUSTOMER_TOUR: TourStep[] = [
   {
     element: navTarget(ACCOUNT_ROUTES.customerPayments),
     title: "Your money is safe",
-    description: "You pay Handwork Expert, not the artisan. We hold the payment until you confirm the job is done.",
+    description: "You pay HandWorkExpert, not the artisan. We hold the payment until you confirm the job is done.",
   },
   {
     element: HEADER,
@@ -52,7 +52,7 @@ export const CUSTOMER_TOUR: TourStep[] = [
 export const ARTISAN_TOUR: TourStep[] = [
   {
     title: "You're approved! 🎉",
-    description: "Welcome to Handwork Expert. Here's a quick look at how to find jobs and get paid.",
+    description: "Welcome to HandWorkExpert. Here's a quick look at how to find jobs and get paid.",
   },
   {
     element: navTarget(ACCOUNT_ROUTES.artisanFindWork),
@@ -72,7 +72,7 @@ export const ARTISAN_TOUR: TourStep[] = [
   {
     element: navTarget(ACCOUNT_ROUTES.artisanMessages),
     title: "Talk to customers",
-    description: "Answer questions about a request or a booking. Keep everything on Handwork Expert so you're protected.",
+    description: "Answer questions about a request or a booking. Keep everything on HandWorkExpert so you're protected.",
   },
   {
     element: navTarget(ACCOUNT_ROUTES.artisanSchedule),

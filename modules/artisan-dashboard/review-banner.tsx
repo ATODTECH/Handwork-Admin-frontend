@@ -24,7 +24,7 @@ const ReviewBanner = () => {
         <AlertTitle className="line-clamp-none">Your Account Is Under Review</AlertTitle>
         <AlertDescription>
           <p>
-            Thanks for joining Handwork Expert! Our team is checking your details. We&apos;ll notify you once you&apos;re
+            Thanks for joining HandWorkExpert! Our team is checking your details. We&apos;ll notify you once you&apos;re
             approved; until then, you can&apos;t find work or be booked.
           </p>
         </AlertDescription>

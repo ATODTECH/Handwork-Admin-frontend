@@ -116,7 +116,7 @@ export const RegisterFormField = ({
       /** checkbox content */
       isCheckboxCont={(
         <div className="ml-1.5 text-[13px] lg:text-sm font-normal leading-normal">
-          I agree to Handwork Expert&apos;s{" "}
+          I agree to HandWorkExpert&apos;s{" "}
           <Link href="/policy" target="_blank" className={"text-hw-primary"}>
             Privacy Policy
           </Link>{" "}&amp;{" "}

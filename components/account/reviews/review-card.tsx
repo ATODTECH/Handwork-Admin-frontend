@@ -94,7 +94,7 @@ const ReviewCard = ({ review, canReply = false, actions, compact = false, report
             {review.verified ? (
               <span className="inline-flex items-center gap-1 text-xs text-hw-text-green-solid">
                 <BadgeCheck className="size-3.5" />
-                Paid job on Handwork Expert
+                Paid job on HandWorkExpert
               </span>
             ) : (
               <span className="text-xs text-hw-grey-500">Older rating, not tied to a job</span>

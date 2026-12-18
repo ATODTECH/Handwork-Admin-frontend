@@ -21,7 +21,7 @@ export const LegalDocument = ({ title, lastUpdated, intro, sections }: LegalDocu
     <header className="p-5 py-10 pt-24 sm:px-16 xl:px-28 bg-secondary-blue text-primary-white">
       <h1 className="text-2xl sm:text-3xl font-bold">{title}</h1>
       <p className="mt-2 flex flex-col text-base sm:text-lg text-hw-primary font-semibold">
-        <span>Handwork Expert</span>
+        <span>HandWorkExpert</span>
         <span>Last updated: {lastUpdated}</span>
       </p>
     </header>

@@ -23,7 +23,7 @@ const ApproveDialog = ({ withdrawal, onOpenChange }: ApproveDialogProps) => {
         <DialogHeader>
           <DialogTitle>Send {withdrawal && formatNairaAmount(withdrawal.amount)}?</DialogTitle>
           <DialogDescription>
-            Paystack sends it from Handwork Expert&apos;s balance straight away. Check the account matches the artisan.
+            Paystack sends it from HandWorkExpert&apos;s balance straight away. Check the account matches the artisan.
           </DialogDescription>
         </DialogHeader>
         {withdrawal && (

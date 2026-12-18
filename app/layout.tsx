@@ -19,8 +19,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.handworkexpert.com"),
   title: {
-    default: "Handwork Expert",
-    template: "%s | Handwork Expert",
+    default: "HandWorkExpert",
+    template: "%s | HandWorkExpert",
   },
 };
 

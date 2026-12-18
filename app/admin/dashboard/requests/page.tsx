@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import RequestsModerationIndex from "@/modules/requests-moderation"
 
 export const metadata: Metadata = {
-  title: "Requests and Offers - HandworkExpert",
+  title: "Requests and Offers - HandWorkExpert",
 }
 
 const RequestsPage = () => <RequestsModerationIndex />

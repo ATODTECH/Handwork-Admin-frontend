@@ -55,7 +55,7 @@ export const ProHandyAppSection = () => (
         <SectionHeading
           eyebrow="Works in your browser"
           title="Book an Artisan From Any Phone"
-          intro="Handwork Expert works right in your browser, so you can find, book and pay for help wherever you are."
+          intro="HandWorkExpert works right in your browser, so you can find, book and pay for help wherever you are."
           introClassName="max-w-140"
         />
         <ul className="flex flex-col gap-4 py-1">
