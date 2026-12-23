@@ -97,7 +97,7 @@ const UserManagementIndex = () => {
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="-mx-1 max-w-full overflow-x-auto px-1 pb-1">
-          <FilterTabs
+          <FilterTabs tour="tabs"
             label="Account type"
             tabs={tabs}
             value={status}
@@ -108,7 +108,7 @@ const UserManagementIndex = () => {
             className="w-fit"
           />
         </div>
-        <div className="w-full sm:w-80">
+        <div className="w-full sm:w-80" data-tour="search">
           <FormField
             name="user-search"
             label="Search"
@@ -125,6 +125,7 @@ const UserManagementIndex = () => {
       </div>
 
       <DataTable
+        tour="table"
         label="Users"
         columns={columns}
         data={pageRows}

@@ -88,9 +88,9 @@ const SupportInboxIndex = () => {
       <PageHeader title={heading?.title ?? "Support"} description={heading?.description ?? "Help requests."} action={null} />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="-mx-1 overflow-x-auto px-1 pb-1">
-          <FilterTabs label="Requests" tabs={tabs} value={status} onChange={setStatus} className="w-fit" />
+          <FilterTabs tour="tabs" label="Requests" tabs={tabs} value={status} onChange={setStatus} className="w-fit" />
         </div>
-        <div className="w-full sm:w-80">
+        <div className="w-full sm:w-80" data-tour="search">
           <FormField
             name="support-search"
             label="Search"
@@ -102,7 +102,7 @@ const SupportInboxIndex = () => {
           />
         </div>
       </div>
-      <SectionCard title={TABS.find(({ value }) => value === status)?.label ?? "Requests"}>
+      <SectionCard tour="table" title={TABS.find(({ value }) => value === status)?.label ?? "Requests"}>
         {list.isPending ? (
           <ListSkeleton rows={5} />
         ) : list.isError ? (

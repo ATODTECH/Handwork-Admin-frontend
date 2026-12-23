@@ -66,9 +66,10 @@ const ArtisanVerificationIndex = () => {
         action={null}
       />
 
-      <FilterTabs label="Artisan status" tabs={tabs} value={status} onChange={changeStatus} className="w-fit" />
+      <FilterTabs tour="tabs" label="Artisan status" tabs={tabs} value={status} onChange={changeStatus} className="w-fit" />
 
       <DataTable
+        tour="table"
         label="Artisans"
         columns={columns}
         data={pageRows}

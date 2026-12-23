@@ -64,7 +64,7 @@ const ListCard = <T,>({ title, description, href, linkLabel, items, empty, rende
 )
 
 const Stats = ({ data, loading }: { data?: AdminOverview, loading: boolean }) => (
-  <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5">
+  <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5" data-tour="stats">
     <StatCard
       label="Revenue This Month"
       value={data && formatNairaAmount(data.revenue.this_month)}
@@ -134,7 +134,7 @@ const DashboardOverview = () => {
 
       <Stats data={data} loading={overview.isPending} />
 
-      <div className="grid gap-6 xl:grid-cols-2">
+      <div className="grid gap-6 xl:grid-cols-2" data-tour="queues">
         <ListCard
           title="Artisans Awaiting Review"
           description={data ? `${formatCount(data.artisans.awaiting_review)} finished onboarding and can't take jobs until approved.` : "Finished onboarding, waiting for approval."}

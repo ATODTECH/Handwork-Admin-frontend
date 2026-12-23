@@ -39,7 +39,7 @@ const Headlines = ({ data, period }: { data: Analytics, period: string }) => {
     { label: "New Artisans", value: count(now.new_artisans), current: now.new_artisans, prior: before.new_artisans, icon: Wrench, tone: "neutral" as const },
   ]
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3" data-tour="headlines">
       {tiles.map(({ label, value, current, prior, icon, tone }) => (
         <StatCard key={label} label={label} value={value} hint={changeLabel(current, prior, period)} icon={icon} tone={tone} />
       ))}
@@ -236,8 +236,8 @@ const ReportsIndex = () => {
       <PageHeader title={heading?.title ?? "Reports"} description={heading?.description ?? "How the marketplace is doing."} action={null} />
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <FilterTabs label="Period" tabs={RANGES} value={`${range}`} onChange={(next) => setRange(Number(next) as AnalyticsRange)} className="w-fit" />
-        <div className="flex items-center gap-2">
+        <FilterTabs tour="tabs" label="Period" tabs={RANGES} value={`${range}`} onChange={(next) => setRange(Number(next) as AnalyticsRange)} className="w-fit" />
+        <div className="flex items-center gap-2" data-tour="report-actions">
           <Button variant="outline" size="sm" disabled={!data} onClick={() => setAsTable((table) => !table)}>
             {asTable ? "Show Charts" : "Show as Table"}
           </Button>

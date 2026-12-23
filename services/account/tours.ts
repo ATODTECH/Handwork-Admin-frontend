@@ -1,4 +1,5 @@
 import { queryOptions } from "@tanstack/react-query"
+import { accountSession } from "@/lib/auth/session"
 import { accountHttp } from "@/lib/http/client"
 import { queryKeys } from "@/lib/query/keys"
 
@@ -7,13 +8,23 @@ export interface SeenTours {
   seen: string[]
 }
 
-export const toursService = {
-  /** The dashboard walkthroughs this account has finished or skipped */
-  seen: (signal?: AbortSignal) => accountHttp.get<SeenTours>("/api/tours", { signal }),
-  markSeen: (tour: string) => accountHttp.post<SeenTours>("/api/tours", { tour }),
+/** Where a set of tours keeps its "seen" flags: the customer/artisan session or the staff session */
+export interface TourStore {
+  queryKey: readonly unknown[]
+  fetchSeen: (signal?: AbortSignal) => Promise<SeenTours>
+  markSeen: (tour: string) => Promise<SeenTours>
+  /** The signed-in person, so this browser's copy of the flag is per account */
+  userId: () => string | null
 }
 
-export const seenToursQuery = () =>
-  queryOptions({ queryKey: queryKeys.account.tours(), queryFn: ({ signal }) => toursService.seen(signal), staleTime: Infinity })
+/** Same endpoint for both sessions: the API keeps the list on the signed-in user */
+export const accountTourStore: TourStore = {
+  queryKey: queryKeys.account.tours(),
+  fetchSeen: (signal) => accountHttp.get<SeenTours>("/api/tours", { signal }),
+  markSeen: (tour) => accountHttp.post<SeenTours>("/api/tours", { tour }),
+  userId: () => accountSession.getUserId(),
+}
 
-export const markTourSeen = toursService.markSeen
+export const seenToursQuery = (store: TourStore = accountTourStore) =>
+  queryOptions({ queryKey: store.queryKey, queryFn: ({ signal }) => store.fetchSeen(signal), staleTime: Infinity })
+

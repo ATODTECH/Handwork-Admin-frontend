@@ -69,9 +69,10 @@ const AdvancesIndex = () => {
         action={null}
       />
 
-      <FilterTabs label="Advance status" tabs={tabs} value={status} onChange={changeStatus} className="w-fit" />
+      <FilterTabs tour="tabs" label="Advance status" tabs={tabs} value={status} onChange={changeStatus} className="w-fit" />
 
       <DataTable
+        tour="table"
         label="Advance requests"
         columns={columns}
         data={pageRows}
