@@ -12,6 +12,7 @@ export const queryKeys = {
     analytics: (months: number) => [...queryKeys.admin.all, "analytics", months] as const,
     notifications: (days: number) => [...queryKeys.admin.all, "notifications", days] as const,
     me: () => [...queryKeys.admin.all, "me"] as const,
+    tours: () => [...queryKeys.admin.all, "tours"] as const,
     supportRoot: () => [...queryKeys.admin.all, "support"] as const,
     supportTickets: (status: string) => [...queryKeys.admin.supportRoot(), status] as const,
     supportCounts: () => [...queryKeys.admin.supportRoot(), "counts"] as const,

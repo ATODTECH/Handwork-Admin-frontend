@@ -71,10 +71,11 @@ const BookingsIndex = () => {
       />
 
       <div className="-mx-1 overflow-x-auto px-1 pb-1">
-        <FilterTabs label="Booking stage" tabs={tabs} value={status} onChange={changeStatus} className="w-fit" />
+        <FilterTabs tour="tabs" label="Booking stage" tabs={tabs} value={status} onChange={changeStatus} className="w-fit" />
       </div>
 
       <DataTable
+        tour="table"
         label="Bookings"
         columns={columns}
         data={pageRows}

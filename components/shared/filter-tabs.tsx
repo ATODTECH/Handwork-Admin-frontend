@@ -18,12 +18,14 @@ interface FilterTabsProps<T extends string> {
   /** `segmented` is the grey pill bar; `pill` is separate outlined chips with counts. */
   variant?: "segmented" | "pill"
   className?: string
+  /** Marker the admin page tours point at */
+  tour?: string
 }
 
 /** Switches which slice of a list is shown. The list itself sits outside. */
-export function FilterTabs<T extends string>({ label, tabs, value, onChange, variant = "segmented", className }: FilterTabsProps<T>) {
+export function FilterTabs<T extends string>({ label, tabs, value, onChange, variant = "segmented", className, tour }: FilterTabsProps<T>) {
   return (
-    <Tabs value={value} onValueChange={(next) => onChange(next as T)} className={className}>
+    <Tabs value={value} onValueChange={(next) => onChange(next as T)} className={className} data-tour={tour}>
       <TabsList
         aria-label={label}
         className={cn(

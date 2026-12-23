@@ -6,10 +6,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { driver, type DriveStep, type PopoverDOM } from "driver.js"
 import { toast } from "sonner"
 import "driver.js/dist/driver.css"
-import { accountSession } from "@/lib/auth/session"
-import { queryKeys } from "@/lib/query/keys"
 import { SWITCH_PARAM } from "@/lib/sides"
-import { markTourSeen, seenToursQuery } from "@/services/account/tours"
+import { accountTourStore, seenToursQuery, type TourStore } from "@/services/account/tours"
 
 export interface TourStep {
   /** CSS selector of what to point at; leave out for a centred message */
@@ -26,13 +24,24 @@ interface ProductTourProps {
   autoStartPath: string
   /** False while the tour wouldn't make sense yet, e.g. an artisan still under review */
   enabled?: boolean
+  /** False: only starts when asked (a button, or `?tour=` in the address) */
+  autoStart?: boolean
+  /** Which session keeps the "seen" flag; the customer/artisan one by default */
+  store?: TourStore
+  /** Roomier cards, for tours with longer explanations */
+  wide?: boolean
 }
 
 const START_EVENT = "hw:start-tour"
-const storageKey = (id: string) => `hw_tour_${id}_${accountSession.getUserId() ?? "anon"}`
+/** `?tour=<id>` starts that tour once the page has loaded, for a tour that lives on another page */
+export const TOUR_PARAM = "tour"
+const storageKey = (id: string, store: TourStore) => `hw_tour_${id}_${store.userId() ?? "anon"}`
 
 /** Shows the tour again, from Help & Support for example */
 export const startProductTour = (id: string) => window.dispatchEvent(new CustomEvent(START_EVENT, { detail: id }))
+
+/** A link that opens `path` and starts the tour there */
+export const tourHref = (path: string, id: string) => `${path}?${TOUR_PARAM}=${encodeURIComponent(id)}`
 
 /** Visible on screen? A collapsed mobile sidebar's links exist in the DOM but aren't shown */
 const isVisible = (selector: string) => {
@@ -72,13 +81,13 @@ const toDriveSteps = (steps: TourStep[]): DriveStep[] =>
  * Starts once per account: finishing or skipping it is saved on the account (so other browsers and devices
  * don't show it again) and in this browser (so it stays off even if saving fails).
  */
-const ProductTour = ({ id, steps, autoStartPath, enabled = true }: ProductTourProps) => {
+const ProductTour = ({ id, steps, autoStartPath, enabled = true, autoStart = true, store = accountTourStore, wide = false }: ProductTourProps) => {
   const pathname = usePathname()
   const running = useRef(false)
   const queryClient = useQueryClient()
-  const onHome = enabled && pathname === autoStartPath
+  const onHome = enabled && autoStart && pathname === autoStartPath
   // Only asked on the dashboard home, where the tour can start on its own
-  const { data: seenTours } = useQuery({ ...seenToursQuery(), enabled: onHome })
+  const { data: seenTours } = useQuery({ ...seenToursQuery(store), enabled: onHome })
 
   const start = useCallback(() => {
     if (running.current) return
@@ -91,7 +100,7 @@ const ProductTour = ({ id, steps, autoStartPath, enabled = true }: ProductTourPr
       prevBtnText: "Back",
       doneBtnText: "Got It",
       closeBtnLabel: "Skip Tour",
-      popoverClass: "hw-tour",
+      popoverClass: wide ? "hw-tour hw-tour-wide" : "hw-tour",
       overlayOpacity: 0.55,
       stagePadding: 6,
       stageRadius: 10,
@@ -102,24 +111,41 @@ const ProductTour = ({ id, steps, autoStartPath, enabled = true }: ProductTourPr
       },
       onDestroyed: () => {
         running.current = false
-        window.localStorage.setItem(storageKey(id), "seen")
-        markTourSeen(id)
-          .then(({ seen }) => queryClient.setQueryData(queryKeys.account.tours(), { seen }))
+        window.localStorage.setItem(storageKey(id, store), "seen")
+        store
+          .markSeen(id)
+          .then(({ seen }) => queryClient.setQueryData(store.queryKey, { seen }))
           .catch(() => {})
       },
     })
     tour.drive()
-  }, [id, steps, queryClient])
+  }, [id, steps, queryClient, store, wide])
 
   // First visit to the dashboard home, on a new account
   useEffect(() => {
     // Being asked about their other side (`SideManager`): the tour can wait for the next visit
     if (new URLSearchParams(window.location.search).has(SWITCH_PARAM)) return
-    if (!onHome || !seenTours || seenTours.seen.includes(id) || window.localStorage.getItem(storageKey(id))) return
+    if (new URLSearchParams(window.location.search).has(TOUR_PARAM)) return
+    if (!onHome || !seenTours || seenTours.seen.includes(id) || window.localStorage.getItem(storageKey(id, store))) return
     // Let the page and sidebar settle so targets have their final position
     const timer = window.setTimeout(start, 800)
     return () => window.clearTimeout(timer)
-  }, [onHome, seenTours, id, start])
+  }, [onHome, seenTours, id, start, store])
+
+  // Sent here from another page to take this tour (`tourHref`)
+  useEffect(() => {
+    if (!enabled) return
+    const params = new URLSearchParams(window.location.search)
+    if (params.get(TOUR_PARAM) !== id) return
+    // The address is tidied when the tour starts, so a re-render before then doesn't lose the request
+    const timer = window.setTimeout(() => {
+      params.delete(TOUR_PARAM)
+      const query = params.toString()
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}`)
+      start()
+    }, 800)
+    return () => window.clearTimeout(timer)
+  }, [enabled, id, pathname, start])
 
   // "Take the tour" from anywhere in the dashboard
   useEffect(() => {

@@ -44,6 +44,8 @@ export interface DataTableProps<TData extends object> {
   minWidthClassName?: string
   rowClassName?: (row: TData) => string | undefined
   className?: string
+  /** Marker the admin page tours point at */
+  tour?: string
 }
 
 const NO_ROWS: never[] = []
@@ -67,6 +69,7 @@ export function DataTable<TData extends object>({
   minWidthClassName = "min-w-[950px]",
   rowClassName,
   className,
+  tour,
 }: DataTableProps<TData>) {
 
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
@@ -96,7 +99,7 @@ export function DataTable<TData extends object>({
         </FilterInput>
       )}
 
-      <div className={cn("shrink-0 overflow-hidden border border-hw-grey-200 ", className)}>
+      <div className={cn("shrink-0 overflow-hidden border border-hw-grey-200 ", className)} data-tour={tour}>
         <ProgressBar className={isRefreshing ? "visible" : "invisible"} />
         {showError ? (
           <WidgetError message={error!.message} onRetry={() => onRetry?.()} isRetrying={isRetrying} className="py-16" />

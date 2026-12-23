@@ -82,7 +82,7 @@ const StaffNotificationsIndex = () => {
       <PageHeader title={heading?.title ?? "Notifications"} description={heading?.description ?? "What needs your attention."} action={null} />
 
       {waiting.length > 0 && (
-        <div className="flex flex-wrap gap-2" aria-label="Waiting on Staff">
+        <div className="flex flex-wrap gap-2" aria-label="Waiting on Staff" data-tour="waiting">
           {waiting.map(([kind, count]) => {
             const { icon: Icon, label } = KINDS[kind]
             return (
@@ -97,7 +97,7 @@ const StaffNotificationsIndex = () => {
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <FilterTabs
+        <FilterTabs tour="tabs"
           label="Show"
           tabs={[
             { label: "Needs Action", value: "action", count: data?.needs_action },
@@ -107,13 +107,13 @@ const StaffNotificationsIndex = () => {
           onChange={setView}
           className="w-fit"
         />
-        <Button variant="outline" size="sm" disabled={!unseenIds.length} onClick={() => markSeen(unseenIds)}>
+        <Button variant="outline" size="sm" disabled={!unseenIds.length} onClick={() => markSeen(unseenIds)} data-tour="mark-seen">
           <CheckCheck data-icon="inline-start" />
           Mark All as Seen
         </Button>
       </div>
 
-      <SectionCard title={view === "action" ? "Waiting on Staff" : "Recent Activity"}>
+      <SectionCard tour="table" title={view === "action" ? "Waiting on Staff" : "Recent Activity"}>
         {isPending ? (
           <ListSkeleton rows={5} />
         ) : isError ? (

@@ -68,7 +68,7 @@ const ReportedContentIndex = () => {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="-mx-1 overflow-x-auto px-1 pb-1">
-          <FilterTabs
+          <FilterTabs tour="tabs"
             label="Report status"
             tabs={tabs}
             value={status}
@@ -80,6 +80,7 @@ const ReportedContentIndex = () => {
           />
         </div>
         <FilterSelect
+          tour="type-filter"
           label="What was reported"
           options={TYPE_OPTIONS}
           value={type}
@@ -91,6 +92,7 @@ const ReportedContentIndex = () => {
       </div>
 
       <DataTable
+        tour="table"
         label="Reports"
         columns={columns}
         data={pageRows}

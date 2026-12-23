@@ -69,7 +69,7 @@ const RequestsModerationIndex = () => {
 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="-mx-1 overflow-x-auto px-1 pb-1">
-          <FilterTabs
+          <FilterTabs tour="tabs"
             label="Request stage"
             tabs={tabs}
             value={status}
@@ -80,7 +80,7 @@ const RequestsModerationIndex = () => {
             className="w-fit"
           />
         </div>
-        <div className="w-full sm:w-80">
+        <div className="w-full sm:w-80" data-tour="search">
           <FormField
             name="request-search"
             label="Search"
@@ -102,6 +102,7 @@ const RequestsModerationIndex = () => {
       }} />}
 
       <DataTable
+        tour="table"
         label="Requests"
         columns={columns}
         data={pageRows}

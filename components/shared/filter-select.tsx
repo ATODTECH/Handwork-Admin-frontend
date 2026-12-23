@@ -20,10 +20,12 @@ interface FilterSelectProps<T extends string> {
   onChange: (value: T | undefined) => void
   filter?: string
   className?: string
+  /** Marker the admin page tours point at */
+  tour?: string
 }
 
 /** A toolbar filter. Highlighted while it narrows the results. */
-export const FilterSelect = <T extends string> ({ label, options, value, onChange, filter, className }: FilterSelectProps<T>) => {
+export const FilterSelect = <T extends string> ({ label, options, value, onChange, filter, className, tour }: FilterSelectProps<T>) => {
   const isActive = value !== undefined
 
   return (
@@ -34,6 +36,7 @@ export const FilterSelect = <T extends string> ({ label, options, value, onChang
     >
       <SelectTrigger
         aria-label={label}
+        data-tour={tour}
         render={
           <button>
             {filter ? 

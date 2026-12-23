@@ -69,9 +69,10 @@ const PayoutsIndex = () => {
         action={null}
       />
 
-      <FilterTabs label="Withdrawal status" tabs={tabs} value={status} onChange={changeStatus} className="w-fit" />
+      <FilterTabs tour="tabs" label="Withdrawal status" tabs={tabs} value={status} onChange={changeStatus} className="w-fit" />
 
       <DataTable
+        tour="table"
         label="Withdrawals"
         columns={columns}
         data={pageRows}

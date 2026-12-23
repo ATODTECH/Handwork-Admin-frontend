@@ -76,7 +76,7 @@ const ServicesIndex = () => {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" data-tour="search">
         <FormField
           name="service-search"
           label="Search"
@@ -104,6 +104,7 @@ const ServicesIndex = () => {
       </div>
 
       <DataTable
+        tour="table"
         label="Services"
         columns={columns}
         data={pageRows}

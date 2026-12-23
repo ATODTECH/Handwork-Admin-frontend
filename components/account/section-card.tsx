@@ -11,12 +11,14 @@ interface SectionCardProps {
   className?: string
   titleClassName?: string
   contentClassName?: string
+  /** Marker the page tours point at */
+  tour?: string
   children: React.ReactNode
 }
 
 /** A titled dashboard panel */
-const SectionCard = ({ id, title, description, action, className, titleClassName, contentClassName, children }: SectionCardProps) => (
-  <Card id={id} className={cn("gap-5 rounded-2xl shadow-none ring-hw-border", id && "scroll-mt-24", className)}>
+const SectionCard = ({ id, title, description, action, className, titleClassName, contentClassName, tour, children }: SectionCardProps) => (
+  <Card id={id} data-tour={tour} className={cn("gap-5 rounded-2xl shadow-none ring-hw-border", id && "scroll-mt-24", className)}>
     <CardHeader>
       <CardTitle className={cn("text-base font-semibold text-hw-grey-900", titleClassName)}>{title}</CardTitle>
       {description && <CardDescription>{description}</CardDescription>}

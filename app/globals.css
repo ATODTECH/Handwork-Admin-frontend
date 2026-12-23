@@ -273,3 +273,25 @@
 .hw-tour .driver-popover-close-btn {
   color: #858585;
 }
+/* Admin console tours explain more per step */
+.driver-popover.hw-tour.hw-tour-wide {
+  max-width: min(420px, calc(100vw - 32px));
+}
+.hw-tour .driver-popover-description ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  list-style: disc;
+}
+.hw-tour .driver-popover-description li {
+  margin-top: 4px;
+}
+.hw-tour .driver-popover-description li::marker {
+  color: var(--color-hw-primary);
+}
+.hw-tour .driver-popover-description p + p {
+  margin-top: 8px;
+}
+.hw-tour .driver-popover-description strong {
+  font-weight: 600;
+  color: var(--color-primary-text);
+}
