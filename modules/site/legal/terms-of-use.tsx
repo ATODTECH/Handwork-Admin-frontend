@@ -84,7 +84,7 @@ const SECTIONS: LegalSection[] = [
         <p>Before customers can find or book you, you must complete onboarding and be approved by our staff. Onboarding asks for:</p>
         <LegalList
           items={[
-            "your NIN and a photo of a valid ID (NIN slip or card, driver's licence or international passport);",
+            "your NIN and a photo of a valid ID (NIN slip or card, driver's licence, international passport or voter's card);",
             "where you work (state, city and address);",
             "the services you offer, your experience, price range, working days and work photos;",
             "the bank account your earnings will be paid into, which must be in your own name.",

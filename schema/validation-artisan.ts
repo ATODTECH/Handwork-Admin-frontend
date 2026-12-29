@@ -37,7 +37,7 @@ export const identitySchema = Yup.object({
     .trim()
     .required("NIN is required")
     .matches(/^\d{11}$/, "NIN must be exactly 11 digits"),
-  documentType: Yup.mixed<IdDocumentType>().oneOf(["DL", "PSP", "NIN"]).required("Choose a document type"),
+  documentType: Yup.mixed<IdDocumentType>().oneOf(["DL", "PSP", "NIN", "VC"]).required("Choose a document type"),
   document: Yup.mixed<File>()
     .test("type", `Upload a photo, or a ${DOCUMENT_UPLOAD.label} file`, (file) => !file || acceptsFile(file, ID_UPLOAD.accept))
     .test("size", "Your ID must be 5MB or smaller", (file) => !file || file.size <= ID_UPLOAD.maxBytes)
