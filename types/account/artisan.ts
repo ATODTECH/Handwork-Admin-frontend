@@ -2,7 +2,7 @@
 export type VerificationStatus = "PENDING" | "APPROVED" | "REJECTED"
 
 /** ID types the API accepts (`User.DOCUMENT_TYPE`) */
-export type IdDocumentType = "DL" | "PSP" | "NIN"
+export type IdDocumentType = "DL" | "PSP" | "NIN" | "VC"
 
 /** One of these is true on a skill; the form picks exactly one */
 export type WorkAvailability = "weekdays_only" | "weekends_only" | "weekdays_and_weekends"

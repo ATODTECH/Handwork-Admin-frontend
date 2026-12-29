@@ -30,7 +30,7 @@ const STEPS: Record<OnboardingStepId, StepConfig> = {
   identity: {
     icon: FileCheck2,
     title: "Upload Your ID",
-    description: "Your NIN and a driver's licence, passport or NIN slip.",
+    description: "Your NIN and a NIN slip or card, driver's licence, passport or voter's card.",
     intro: "We use these to verify who you are. They're never shown to customers.",
     Form: IdentityStep,
   },

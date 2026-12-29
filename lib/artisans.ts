@@ -6,6 +6,7 @@ export const ID_DOCUMENT_LABELS: Record<IdDocumentType, string> = {
   NIN: "NIN slip or card",
   DL: "Driver's licence",
   PSP: "International passport",
+  VC: "Voter's card",
 }
 
 export const VERIFICATION_STATUS: Record<VerificationStatus, { label: string, tone: SemanticTone }> = {

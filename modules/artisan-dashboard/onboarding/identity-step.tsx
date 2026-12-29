@@ -1,7 +1,7 @@
 "use client"
 
 import { useFormik } from "formik"
-import { CreditCard, IdCard, ScanFace } from "lucide-react"
+import { CreditCard, IdCard, ScanFace, Vote } from "lucide-react"
 import ChoiceCardGroup, { type ChoiceOption } from "@/components/form/choice-card-group"
 import FormField from "@/components/form/form-field"
 import { fieldState, textFieldProps, touch } from "@/components/form/formik-field-props"
@@ -17,6 +17,7 @@ const DOCUMENT_TYPES: ChoiceOption<IdDocumentType>[] = [
   { value: "NIN", label: "NIN Slip or Card", icon: ScanFace },
   { value: "DL", label: "Driver's Licence", icon: CreditCard },
   { value: "PSP", label: "International Passport", icon: IdCard },
+  { value: "VC", label: "Voter's Card", icon: Vote },
 ]
 
 const API_FIELDS: Record<string, keyof IdentityFormValues> = {
@@ -64,7 +65,7 @@ const IdentityStep = () => {
         options={DOCUMENT_TYPES}
         value={formik.values.documentType}
         onValueChange={(value) => formik.setFieldValue("documentType", value)}
-        columns={3}
+        columns={2}
       />
 
       <ImageDropzone
