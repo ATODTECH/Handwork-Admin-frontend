@@ -36,8 +36,8 @@ type ComboboxFieldProps<V extends string | number> = BaseProps<V> &
         multiple: true
         value: V[]
         onValueChange: (value: V[]) => void
-        /** Text options only: also offer whatever is typed, when it isn't in the list */
-        creatable?: V extends string ? boolean : never
+        /** Also offer whatever is typed, when it isn't in the list: gets the text, returns the value to save */
+        toNewValue?: (typed: string) => V
       }
     | { multiple?: false, value: V | null, onValueChange: (value: V | null) => void }
   )
@@ -45,19 +45,30 @@ type ComboboxFieldProps<V extends string | number> = BaseProps<V> &
 const toLabel = <V extends string | number>(option: ComboboxOption<V>) => option.label
 const isSameOption = <V extends string | number>(a: ComboboxOption<V>, b: ComboboxOption<V>) => a.value === b.value
 
+/** Case, punctuation and extra spaces don't matter: "dei dei" is "Dei-Dei" */
+const toWords = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()
+
+/** Every typed word is somewhere in the label */
+const matchesWords = (label: string, query: string) => {
+  const words = toWords(label)
+  return toWords(query).split(" ").every((word) => words.includes(word))
+}
+
 /** Searchable select (single) or tag picker (multiple), built on shadcn Combobox. */
 const ComboboxField = <V extends string | number>(props: ComboboxFieldProps<V>) => {
   const { name, label, description, error, touched, options, placeholder, emptyText = "No matches found.", disabled, onTouch } = props
   const anchor = useComboboxAnchor()
   const showError = isFieldInvalid({ error, touched })
   const [typed, setTyped] = useState("")
-  const creatable = props.multiple && props.creatable
-  // Picked earlier but not in the list
-  const custom = creatable ? props.value.filter((value) => !options.some((option) => option.value === value)) : []
-  const known = custom.length ? [...options, ...custom.map((value) => ({ value, label: String(value) }))] : options
-  const newText = typed.trim().replace(/\s+/g, " ")
-  const canAdd = creatable && newText && !known.some((option) => option.label.toLowerCase() === newText.toLowerCase())
-  const items = canAdd ? [...known, { value: newText as V, label: `Add "${newText}"` }] : known
+  const toNewValue = props.multiple ? props.toNewValue : undefined
+  const newValue = toNewValue && toWords(typed) ? toNewValue(typed.trim().replace(/\s+/g, " ")) : null
+  const canAdd = newValue !== null && !options.some((option) => toWords(String(option.value)) === toWords(String(newValue)))
+  const items = canAdd ? [...options, { value: newValue, label: `Add "${newValue}"` }] : options
+  /** Picked ones show their full value when the list can change or be added to, so they still make sense outside it */
+  const toPicked = (value: V): ComboboxOption<V> => {
+    const option = options.find((option) => option.value === value)
+    return option && !toNewValue ? option : { value, label: String(value) }
+  }
   const controlProps = {
     id: name,
     "aria-invalid": showError,
@@ -93,7 +104,13 @@ const ComboboxField = <V extends string | number>(props: ComboboxFieldProps<V>) 
           {...shared}
           multiple
           onInputValueChange={setTyped}
-          value={known.filter((option) => props.value.includes(option.value))}
+          filter={
+            toNewValue
+              ? (option: ComboboxOption<V>, query: string) =>
+                matchesWords(option.label, query) || toWords(String(option.value)) === toWords(query)
+              : undefined
+          }
+          value={props.value.map(toPicked)}
           onValueChange={(selected: ComboboxOption<V>[]) => props.onValueChange(selected.map((option) => option.value))}
         >
           <ComboboxChips ref={anchor} className="min-h-11">

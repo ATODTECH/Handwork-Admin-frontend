@@ -11,6 +11,7 @@ import { useMarketers, useSetMarketerActive } from "@/hooks/admin/use-marketers"
 import type { Marketer } from "@/types/admin/marketers"
 import { marketerColumns } from "./columns"
 import MarketerDialog from "./marketer-dialog"
+import SignupsSheet from "./signups-sheet"
 
 const DeactivateDialog = ({ marketer, onClose }: { marketer: Marketer | null, onClose: () => void }) => {
   const setActive = useSetMarketerActive()
@@ -49,10 +50,12 @@ const MarketersPanel = ({ isAdmin }: { isAdmin: boolean }) => {
   const { mutate: setActive } = useSetMarketerActive()
   const [editing, setEditing] = useState<Marketer | "new" | null>(null)
   const [deactivating, setDeactivating] = useState<Marketer | null>(null)
+  const [viewing, setViewing] = useState<Marketer | null>(null)
 
   const columns = useMemo(
     () =>
       marketerColumns(
+        setViewing,
         isAdmin
           ? { onEdit: setEditing, onDeactivate: setDeactivating, onReactivate: ({ id }) => setActive({ id, active: true }) }
           : undefined,
@@ -89,6 +92,7 @@ const MarketersPanel = ({ isAdmin }: { isAdmin: boolean }) => {
         emptyMessage="No marketers yet."
       />
       <MarketerDialog target={editing} usedAreas={(list.data ?? []).flatMap(({ areas }) => areas)} onClose={() => setEditing(null)} />
+      <SignupsSheet marketer={viewing} onClose={() => setViewing(null)} />
       <DeactivateDialog marketer={deactivating} onClose={() => setDeactivating(null)} />
     </SectionCard>
   )

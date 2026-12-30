@@ -647,8 +647,8 @@ export const ADMIN_PAGE_TOURS: AdminPageTour[] = [
             ? "<strong>Staff</strong>: add team members with <strong>Add Staff</strong> (they're emailed a temporary password), change roles between Admin and Support, or deactivate someone who left."
             : "<strong>Staff</strong>: who's on the team. Only Admins can add or change staff.",
           isAdmin
-            ? "<strong>Marketers</strong>: add the people who sign up users in the field. Each gets a 6-digit referral code; their signups are counted here."
-            : "<strong>Marketers</strong>: the people who sign up users in the field, their codes and signups. Only Admins can add or change them.",
+            ? "<strong>Marketers</strong>: add the people who sign up users in the field. Each gets a 6-digit referral code; <strong>View Signups</strong> lists who joined with it."
+            : "<strong>Marketers</strong>: the people who sign up users in the field and their codes. <strong>View Signups</strong> lists who joined with each. Only Admins can add or change them.",
           "<strong>Guides</strong>: replay the console tour or any page's guide.",
         ]),
       },

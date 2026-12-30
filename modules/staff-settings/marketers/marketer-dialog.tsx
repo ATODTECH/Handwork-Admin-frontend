@@ -9,12 +9,13 @@ import { CopyButton } from "@/components/shared/copy-button"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useSaveMarketer } from "@/hooks/admin/use-marketers"
+import { AREA_STATES, areaInState, areaOptions, stateOfArea } from "@/lib/areas"
 import { formLevelError, toFormErrors } from "@/lib/form-errors"
 import { toApiError } from "@/lib/http/errors"
-import { LAGOS_AREAS } from "@/lib/locations"
 import type { Marketer, MarketerDetails } from "@/types/admin/marketers"
 
 const PHONE = /^\+?\d{7,14}$/
+const STATE_OPTIONS = AREA_STATES.map((state) => ({ value: state, label: state }))
 const FIELDS = { name: "name", phone: "phone", areas: "areas" } as const
 
 /** The new marketer's code, ready to send to them */
@@ -50,6 +51,8 @@ const MarketerForm = ({ marketer, usedAreas, onSaved, onCancel }: MarketerFormPr
     phone: marketer?.phone ?? "",
     areas: marketer?.areas ?? [],
   })
+  /** Only chooses which areas are listed; each area is saved with its own state */
+  const [state, setState] = useState(() => (marketer?.areas[0] ? stateOfArea(marketer.areas[0]) : null))
   const [touched, setTouched] = useState(false)
   const apiError = save.error ? toApiError(save.error) : null
   const apiErrors = apiError ? toFormErrors(apiError, FIELDS) : {}
@@ -62,7 +65,6 @@ const MarketerForm = ({ marketer, usedAreas, onSaved, onCancel }: MarketerFormPr
     areas: details.areas.length ? undefined : "Choose at least one area.",
   }
   const errorFor = (field: keyof MarketerDetails) => invalid[field] ?? apiErrors[field]
-  const areaOptions = [...new Set([...LAGOS_AREAS, ...usedAreas])].sort().map((area) => ({ value: area, label: area }))
 
   const change = (next: Partial<MarketerDetails>) => {
     if (save.error) save.reset()
@@ -93,11 +95,17 @@ const MarketerForm = ({ marketer, usedAreas, onSaved, onCancel }: MarketerFormPr
         onChange={(event) => change({ phone: event.target.value })} error={errorFor("phone")} touched={touched}
       />
       <ComboboxField
-        multiple creatable
-        name="marketer-areas" label="Areas They Cover" placeholder="Search, e.g. Yaba"
-        description="Pick as many as you need. If one isn't listed, type it and choose Add."
-        options={areaOptions} value={values.areas} disabled={save.isPending}
-        onValueChange={(areas) => change({ areas })} error={errorFor("areas")} touched={touched}
+        name="marketer-state" label="State" placeholder="Choose a state"
+        options={STATE_OPTIONS} value={state} disabled={save.isPending} onValueChange={setState}
+        error={state || details.areas.length ? undefined : "Choose a state."} touched={touched}
+      />
+      <ComboboxField
+        multiple
+        name="marketer-areas" label="Areas They Cover" placeholder={state ? `Search areas in ${state}` : "Choose a state first"}
+        description="Pick as many as you need. If one isn't listed, type it and choose Add. For areas in another state, change the state above; the ones you've picked stay."
+        options={state ? areaOptions(state, [...usedAreas, ...values.areas]) : []} value={values.areas}
+        toNewValue={state ? (area) => areaInState(area, state) : undefined} disabled={!state || save.isPending}
+        onValueChange={(areas) => change({ areas })} error={state ? errorFor("areas") : undefined} touched={touched}
       />
       {formError && (
         <p role="alert" className="flex items-center gap-2 text-sm text-destructive">
