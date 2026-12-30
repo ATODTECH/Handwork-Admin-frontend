@@ -51,21 +51,8 @@ const AREAS_BY_STATE: Record<string, readonly string[]> = {
 
 export const AREA_STATES = Object.keys(AREAS_BY_STATE)
 
-/** "Yaba" in Lagos is saved as "Yaba, Lagos", because some names exist in more than one state */
-export const areaInState = (area: string, state: string) => {
-  const suffix = `, ${state}`
-  return area.toLowerCase().endsWith(suffix.toLowerCase()) ? area.slice(0, -suffix.length) + suffix : area + suffix
-}
-
-/** The state an area was saved with. The first ones were saved without it, when only Lagos was offered */
-export const stateOfArea = (area: string) =>
-  AREA_STATES.find((state) => area.endsWith(`, ${state}`)) ?? (AREAS_BY_STATE.Lagos.includes(area) ? "Lagos" : null)
-
-/** A state's areas: the list above plus ones others typed in, shown without the state */
-export const areaOptions = (state: string, used: readonly string[]) => {
-  const listed = AREAS_BY_STATE[state].map((area) => areaInState(area, state))
-  const typedIn = used.filter((area) => area.endsWith(`, ${state}`))
-  return [...new Set([...listed, ...typedIn])]
+/** A state's areas: the list above plus ones typed in for other marketers there */
+export const areaOptions = (state: string, typedIn: readonly string[]) =>
+  [...new Set([...(AREAS_BY_STATE[state] ?? []), ...typedIn])]
     .sort((a, b) => a.localeCompare(b))
-    .map((area) => ({ value: area, label: area.slice(0, -`, ${state}`.length) }))
-}
+    .map((area) => ({ value: area, label: area }))

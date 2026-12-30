@@ -47,6 +47,11 @@ export const marketerColumns = (onView: (marketer: Marketer) => void, actions?: 
       ),
     }),
     column.display({
+      id: "state",
+      header: "State",
+      cell: ({ row: { original } }) => original.state || <span className="text-hw-grey-500">Not set</span>,
+    }),
+    column.display({
       id: "areas",
       header: "Areas",
       cell: ({ row: { original } }) => (

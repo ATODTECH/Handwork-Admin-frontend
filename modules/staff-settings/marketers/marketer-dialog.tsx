@@ -9,14 +9,14 @@ import { CopyButton } from "@/components/shared/copy-button"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useSaveMarketer } from "@/hooks/admin/use-marketers"
-import { AREA_STATES, areaInState, areaOptions, stateOfArea } from "@/lib/areas"
+import { AREA_STATES, areaOptions } from "@/lib/areas"
 import { formLevelError, toFormErrors } from "@/lib/form-errors"
 import { toApiError } from "@/lib/http/errors"
 import type { Marketer, MarketerDetails } from "@/types/admin/marketers"
 
 const PHONE = /^\+?\d{7,14}$/
 const STATE_OPTIONS = AREA_STATES.map((state) => ({ value: state, label: state }))
-const FIELDS = { name: "name", phone: "phone", areas: "areas" } as const
+const FIELDS = { name: "name", phone: "phone", state: "state", areas: "areas" } as const
 
 /** The new marketer's code, ready to send to them */
 const Added = ({ marketer, onDone }: { marketer: Marketer, onDone: () => void }) => (
@@ -38,21 +38,20 @@ const Added = ({ marketer, onDone }: { marketer: Marketer, onDone: () => void })
 interface MarketerFormProps {
   /** Undefined when adding */
   marketer?: Marketer
-  /** Areas already used by other marketers, offered beside the usual ones */
-  usedAreas: string[]
+  /** Everyone already added: areas typed in for them are offered too */
+  marketers: Marketer[]
   onSaved: (marketer: Marketer) => void
   onCancel: () => void
 }
 
-const MarketerForm = ({ marketer, usedAreas, onSaved, onCancel }: MarketerFormProps) => {
+const MarketerForm = ({ marketer, marketers, onSaved, onCancel }: MarketerFormProps) => {
   const save = useSaveMarketer()
   const [values, setValues] = useState<MarketerDetails>({
     name: marketer?.name ?? "",
     phone: marketer?.phone ?? "",
+    state: marketer?.state ?? "",
     areas: marketer?.areas ?? [],
   })
-  /** Only chooses which areas are listed; each area is saved with its own state */
-  const [state, setState] = useState(() => (marketer?.areas[0] ? stateOfArea(marketer.areas[0]) : null))
   const [touched, setTouched] = useState(false)
   const apiError = save.error ? toApiError(save.error) : null
   const apiErrors = apiError ? toFormErrors(apiError, FIELDS) : {}
@@ -62,13 +61,20 @@ const MarketerForm = ({ marketer, usedAreas, onSaved, onCancel }: MarketerFormPr
   const invalid: Partial<Record<keyof MarketerDetails, string>> = {
     name: details.name ? undefined : "Enter their full name.",
     phone: PHONE.test(details.phone) ? undefined : "Enter a valid phone number, e.g. 08012345678",
+    state: details.state ? undefined : "Choose a state.",
     areas: details.areas.length ? undefined : "Choose at least one area.",
   }
+  const areas = areaOptions(values.state, marketers.filter(({ state }) => values.state && state === values.state).flatMap(({ areas }) => areas))
   const errorFor = (field: keyof MarketerDetails) => invalid[field] ?? apiErrors[field]
 
   const change = (next: Partial<MarketerDetails>) => {
     if (save.error) save.reset()
     setValues({ ...values, ...next })
+  }
+
+  /** Areas belong to the state, so a new one starts them again. With none set before, they're kept */
+  const changeState = (state: string | null) => {
+    if ((state ?? "") !== values.state) change({ state: state ?? "", areas: values.state ? [] : values.areas })
   }
 
   const submit = (event: React.FormEvent) => {
@@ -96,16 +102,15 @@ const MarketerForm = ({ marketer, usedAreas, onSaved, onCancel }: MarketerFormPr
       />
       <ComboboxField
         name="marketer-state" label="State" placeholder="Choose a state"
-        options={STATE_OPTIONS} value={state} disabled={save.isPending} onValueChange={setState}
-        error={state || details.areas.length ? undefined : "Choose a state."} touched={touched}
+        options={STATE_OPTIONS} value={values.state || null} disabled={save.isPending}
+        onValueChange={changeState} error={errorFor("state")} touched={touched}
       />
       <ComboboxField
-        multiple
-        name="marketer-areas" label="Areas They Cover" placeholder={state ? `Search areas in ${state}` : "Choose a state first"}
-        description="Pick as many as you need. If one isn't listed, type it and choose Add. For areas in another state, change the state above; the ones you've picked stay."
-        options={state ? areaOptions(state, [...usedAreas, ...values.areas]) : []} value={values.areas}
-        toNewValue={state ? (area) => areaInState(area, state) : undefined} disabled={!state || save.isPending}
-        onValueChange={(areas) => change({ areas })} error={state ? errorFor("areas") : undefined} touched={touched}
+        multiple toNewValue={(area) => area}
+        name="marketer-areas" label="Areas They Cover" placeholder={values.state ? `Search areas in ${values.state}` : "Choose a state first"}
+        description="Pick as many as you need. If one isn't listed, type it and choose Add."
+        options={areas} value={values.areas} disabled={!values.state || save.isPending}
+        onValueChange={(areas) => change({ areas })} error={values.state ? errorFor("areas") : undefined} touched={touched}
       />
       {formError && (
         <p role="alert" className="flex items-center gap-2 text-sm text-destructive">
@@ -128,11 +133,11 @@ const MarketerForm = ({ marketer, usedAreas, onSaved, onCancel }: MarketerFormPr
 interface MarketerDialogProps {
   /** "new" to add one, a marketer to edit them, null when closed */
   target: Marketer | "new" | null
-  usedAreas: string[]
+  marketers: Marketer[]
   onClose: () => void
 }
 
-const MarketerDialog = ({ target, usedAreas, onClose }: MarketerDialogProps) => {
+const MarketerDialog = ({ target, marketers, onClose }: MarketerDialogProps) => {
   const [added, setAdded] = useState<Marketer | null>(null)
   const close = () => {
     setAdded(null)
@@ -146,7 +151,7 @@ const MarketerDialog = ({ target, usedAreas, onClose }: MarketerDialogProps) => 
         ) : target && (
           <MarketerForm
             marketer={target === "new" ? undefined : target}
-            usedAreas={usedAreas}
+            marketers={marketers}
             onSaved={(marketer) => (target === "new" ? setAdded(marketer) : close())}
             onCancel={close}
           />

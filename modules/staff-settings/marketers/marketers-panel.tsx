@@ -91,7 +91,7 @@ const MarketersPanel = ({ isAdmin }: { isAdmin: boolean }) => {
         className="rounded-xl"
         emptyMessage="No marketers yet."
       />
-      <MarketerDialog target={editing} usedAreas={(list.data ?? []).flatMap(({ areas }) => areas)} onClose={() => setEditing(null)} />
+      <MarketerDialog target={editing} marketers={list.data ?? []} onClose={() => setEditing(null)} />
       <SignupsSheet marketer={viewing} onClose={() => setViewing(null)} />
       <DeactivateDialog marketer={deactivating} onClose={() => setDeactivating(null)} />
     </SectionCard>

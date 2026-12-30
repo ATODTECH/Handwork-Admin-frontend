@@ -59,6 +59,7 @@ const SignupsSheet = ({ marketer, onClose }: { marketer: Marketer | null, onClos
             </p>
             <DetailRow label="Referral Code">{marketer.code}</DetailRow>
             <DetailRow label="Phone">{marketer.phone}</DetailRow>
+            <DetailRow label="State">{marketer.state || "Not set"}</DetailRow>
             <DetailRow label="Areas">{marketer.areas.join(", ")}</DetailRow>
           </div>
           <DetailSection title="Signups">
