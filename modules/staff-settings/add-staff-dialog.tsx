@@ -1,10 +1,11 @@
 "use client"
 
 import { useState } from "react"
-import { Check, CircleAlert, Copy, ShieldCheck, UserRound } from "lucide-react"
+import { CircleAlert, ShieldCheck, UserRound } from "lucide-react"
 import ChoiceCardGroup from "@/components/form/choice-card-group"
 import FormField from "@/components/form/form-field"
 import SubmitButton from "@/components/form/submit-button"
+import { CopyButton } from "@/components/shared/copy-button"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { useCreateStaff } from "@/hooks/admin/use-staff"
@@ -26,15 +27,6 @@ const ROLE_OPTIONS = (["SUPPORT", "ADMIN"] as StaffRole[]).map((role) => ({
 
 /** Shown once after adding someone: the email may not arrive, so the admin can pass it on themselves */
 const Created = ({ staff, onDone }: { staff: CreatedStaff, onDone: () => void }) => {
-  const [copied, setCopied] = useState(false)
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(staff.temporary_password)
-      setCopied(true)
-    } catch {
-      setCopied(false)
-    }
-  }
   return (
     <>
       <DialogHeader>
@@ -46,10 +38,7 @@ const Created = ({ staff, onDone }: { staff: CreatedStaff, onDone: () => void })
       </DialogHeader>
       <div className="flex items-center justify-between gap-3 rounded-xl border border-hw-border bg-muted px-4 py-3">
         <code className="text-sm font-semibold break-all text-hw-grey-900">{staff.temporary_password}</code>
-        <Button type="button" variant="outline" size="sm" onClick={copy}>
-          {copied ? <Check data-icon="inline-start" /> : <Copy data-icon="inline-start" />}
-          {copied ? "Copied" : "Copy"}
-        </Button>
+        <CopyButton text={staff.temporary_password} />
       </div>
       <DialogFooter>
         <Button onClick={onDone}>Done</Button>

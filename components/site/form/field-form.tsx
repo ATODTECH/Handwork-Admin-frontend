@@ -22,6 +22,7 @@ const EMAIL_FIELD: FieldConfig = { name: "email", label: "Email", type: "email",
 const NEW_PASSWORD_FIELD: FieldConfig = { name: "password", label: "Password", type: "password", autoComplete: "new-password" }
 const PASSWORD_FIELD: FieldConfig = { name: "password", label: "Password", type: "password", autoComplete: "current-password" }
 const PHONE_FIELD: FieldConfig = { name: "phone", label: "Phone", type: "tel", autoComplete: "tel-national" }
+const REFERRAL_FIELD: FieldConfig = { name: "referralCode", label: "Referral code (optional)", placeholder: "Enter the code you were given", autoComplete: "off", optional: true }
 const LEGAL_FIELD: FieldConfig = { name: "agreeToTerms", type: "checkbox" }
 
 /** API stores `contact` in international form, e.g. +2348012345678 */
@@ -33,6 +34,7 @@ const API_FIELD_TO_FORM: Record<string, keyof RegisterFormValues> = {
   email: "email",
   password: "password",
   contact: "phone",
+  referral_code: "referralCode",
 }
 
 
@@ -45,7 +47,7 @@ export const RegisterFormField = ({
   role: AccountRole
   /** In a dialog: switch to the login dialog instead of navigating to /login */
   onLogin?: () => void
-  /** From an invite link (`/register?ref=CODE`) */
+  /** From an invite link (`/register?ref=CODE`): fills in the field */
   referralCode?: string
 }) => {
   const { mutate: RegisterUser, isPending} = useRegister()
@@ -63,11 +65,12 @@ export const RegisterFormField = ({
       password: "",
       countryCode: "+234",
       phone: "",
+      referralCode: referralCode ?? "",
       agreeToTerms: false,
     },
     validationSchema: registerSchema,
     onSubmit: async (values: RegisterFormValues, { setFieldValue, setFieldTouched, resetForm }: FormikHelpers<RegisterFormValues>) => {
-      const { firstName, lastName, email, password, countryCode, phone } = registerSchema.cast(values)
+      const { firstName, lastName, email, password, countryCode, phone, referralCode: code } = registerSchema.cast(values)
       RegisterUser({
         first_name: firstName,
         last_name: lastName,
@@ -75,7 +78,7 @@ export const RegisterFormField = ({
         password,
         contact: toContact(countryCode, phone),
         role,
-        ...(referralCode && { referral_code: referralCode }),
+        ...(code && { referral_code: code }),
       }, {
         onSuccess: () => resetForm(),
 				onError: (error) => {
@@ -94,7 +97,7 @@ export const RegisterFormField = ({
     <FieldShell
       key={config.name}
       config={config}
-      value={formik.values[config.name]}
+      value={formik.values[config.name] ?? ""}
       focused={focusedField === config.name}
       error={formik.errors[config.name]}
       touched={formik.touched[config.name]}
@@ -156,6 +159,7 @@ export const RegisterFormField = ({
             )}
             {renderField(NEW_PASSWORD_FIELD)}
             {renderField(PHONE_FIELD)}
+            {renderField(REFERRAL_FIELD)}
             {renderField(LEGAL_FIELD)}
             <button
               type="submit"

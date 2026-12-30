@@ -50,6 +50,9 @@ const UserSheet = ({ user, onOpenChange, onDeactivate }: UserSheetProps) => {
                 <DetailRow label="Artisan Since">{formatActivityDate(user.artisan_since)}</DetailRow>
               </>
             )}
+            <DetailRow label="Referral Code">
+              {user.referral ? [user.referral.code, user.referral.owner && `(${user.referral.owner})`].filter(Boolean).join(" ") : "None"}
+            </DetailRow>
             <DetailRow label="Last Signed In">{user.last_login ? formatActivityDate(user.last_login) : "No record"}</DetailRow>
             <DetailRow label="Bookings">{user.bookings}</DetailRow>
             <DetailRow label="Open Bookings">{user.open_bookings}</DetailRow>
