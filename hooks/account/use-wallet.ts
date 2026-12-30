@@ -19,7 +19,7 @@ export const useRequestWithdrawal = () => {
     meta: { silentError: true },
     onSuccess: async ({ amount }) => {
       await refresh()
-      toast.success(`Withdrawal of ${formatNairaAmount(amount)} requested. We'll let you know when it's sent.`)
+      toast.success(`Your ${formatNairaAmount(amount)} withdrawal request has been submitted. We'll review it within 24 hours and email you once it's sent.`)
     },
   })
 }
