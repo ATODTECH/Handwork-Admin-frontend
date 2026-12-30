@@ -73,6 +73,10 @@ export const registerSchema = Yup.object({
         this.createError({ message: `Enter a valid ${country.name} phone number` })
       );
     }),
+  referralCode: Yup
+    .string()
+    .transform((code: string) => code.replace(/\s/g, "").toUpperCase())
+    .matches(/^[A-Z0-9]{4,12}$/, { message: "We don't recognise this code. Check it or leave it blank.", excludeEmptyString: true }),
   agreeToTerms: Yup
     .boolean()
     .required()

@@ -19,6 +19,8 @@ export const SiteLogin = () => (
 
 export const SiteRegister = ({ role, referralCode }: { role: AccountRole, referralCode?: string }) => {
   const isUser = role === "USER"
+  // Switching between customer and artisan keeps the code from the link
+  const otherRole = new URLSearchParams({ ...(isUser && { role: "artisan" }), ...(referralCode && { ref: referralCode }) }).toString()
 
   return (
     <Card className="w-full">
@@ -28,17 +30,12 @@ export const SiteRegister = ({ role, referralCode }: { role: AccountRole, referr
         </CardTitle>
         <CardDescription>
           {isUser ? "Book trusted artisans near you." : "Get jobs from customers near you."}{" "}
-          <Link href={isUser ? "/register?role=artisan" : "/register"} className="text-hw-primary">
+          <Link href={otherRole ? `/register?${otherRole}` : "/register"} className="text-hw-primary">
             {isUser ? "Are you an artisan?" : "Looking to hire?"}
           </Link>
         </CardDescription>
       </CardHeader>
       <CardContent className="px-0">
-        {referralCode && (
-          <p className="mx-6 mb-4 rounded-lg bg-[#FEF1ED] px-3 py-2 text-center text-sm text-hw-grey-700">
-            You were invited by a friend. Their code <strong className="font-semibold text-hw-grey-900">{referralCode}</strong> is applied.
-          </p>
-        )}
         {/* key: reset the form when switching role */}
         <RegisterFormField key={role} role={role} referralCode={referralCode} />
       </CardContent>

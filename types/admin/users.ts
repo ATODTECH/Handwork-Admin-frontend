@@ -1,4 +1,4 @@
-export type UserFilter = "customers" | "artisans" | "both" | "staff" | "deactivated"
+export type UserFilter = "all" | "customers" | "artisans" | "both" | "staff" | "deactivated"
 
 export type UserCounts = Record<UserFilter, number>
 
@@ -26,4 +26,6 @@ export interface AdminUser {
   bookings: number
   /** Not yet finished, cancelled or settled */
   open_bookings: number
+  /** The code they signed up with and whose it is; null if they didn't use one */
+  referral: { code: string, owner: string | null, kind: "MARKETER" | "FRIEND" } | null
 }

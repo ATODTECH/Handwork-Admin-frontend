@@ -106,7 +106,7 @@ const FieldShell = ({
                 onFocus={onFocus}
                 onBlur={onBlur}
                 onChange={onChange}
-                required
+                required={!config.optional}
               />
               {(config.name==="password") ? (
                 <button

@@ -4,9 +4,10 @@ import { queryKeys } from "@/lib/query/keys"
 import { adminUserCountsQuery, adminUsersQuery, deactivateUserMutation, reactivateUserMutation } from "@/services/admin/users"
 import type { UserFilter } from "@/types/admin/users"
 
-export const useAdminUsers = (status: UserFilter) => useQuery(adminUsersQuery(status))
+/** `code`: only people who signed up with that referral code; "" for everyone */
+export const useAdminUsers = (status: UserFilter, code: string) => useQuery(adminUsersQuery(status, code))
 
-export const useAdminUserCounts = () => useQuery(adminUserCountsQuery())
+export const useAdminUserCounts = (code: string) => useQuery(adminUserCountsQuery(code))
 
 /** Moves the account between tabs and can change the artisan and dashboard figures, so refetch them */
 const useRefreshAccounts = () => {

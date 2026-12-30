@@ -5,23 +5,26 @@ import type { AdminUser, UserCounts, UserFilter } from "@/types/admin/users"
 
 // Staff-only endpoints; router routes have no trailing slash
 export const adminUsersService = {
-  list: (status: UserFilter, signal?: AbortSignal) => http.get<AdminUser[]>("/api/admin/users", { params: { status }, signal }),
-  counts: (signal?: AbortSignal) => http.get<UserCounts>("/api/admin/users/counts", { signal }),
+  /** `code`: only people who signed up with that referral code; "" for everyone */
+  list: (status: UserFilter, code: string, signal?: AbortSignal) =>
+    http.get<AdminUser[]>("/api/admin/users", { params: { status, ...(code && { referral_code: code }) }, signal }),
+  counts: (code: string, signal?: AbortSignal) =>
+    http.get<UserCounts>("/api/admin/users/counts", { params: code ? { referral_code: code } : undefined, signal }),
   /** Blocks sign-in and hides an artisan from customers; the reason is emailed to them */
   deactivate: ({ id, reason }: { id: string, reason: string }) => http.post<AdminUser>(`/api/admin/users/${id}/deactivate`, { reason }),
   reactivate: (id: string) => http.post<AdminUser>(`/api/admin/users/${id}/reactivate`),
 }
 
-export const adminUsersQuery = (status: UserFilter) =>
+export const adminUsersQuery = (status: UserFilter, code: string) =>
   queryOptions({
-    queryKey: queryKeys.admin.users(status),
-    queryFn: ({ signal }) => adminUsersService.list(status, signal),
+    queryKey: queryKeys.admin.users(status, code),
+    queryFn: ({ signal }) => adminUsersService.list(status, code, signal),
   })
 
-export const adminUserCountsQuery = () =>
+export const adminUserCountsQuery = (code: string) =>
   queryOptions({
-    queryKey: queryKeys.admin.userCounts(),
-    queryFn: ({ signal }) => adminUsersService.counts(signal),
+    queryKey: queryKeys.admin.userCounts(code),
+    queryFn: ({ signal }) => adminUsersService.counts(code, signal),
   })
 
 export const deactivateUserMutation = () =>

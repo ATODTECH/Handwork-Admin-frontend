@@ -17,16 +17,17 @@ export type RegisterType = {
   /** International format, e.g. +2348012345678 */
   contact: string
   role: AccountRole
-  /** A friend's invite code (Refer & earn); the API ignores unknown codes */
+  /** A marketer's code or a friend's invite code; the API refuses ones it doesn't know */
   referral_code?: string
 }
 
-export type FieldName = "firstName" | "lastName" | "phone" | "email" | "password" | "countryCode" | "agreeToTerms"
+export type FieldName = "firstName" | "lastName" | "phone" | "email" | "password" | "countryCode" | "referralCode" | "agreeToTerms"
 
 export interface FieldConfig {
   name: FieldName
   label?: string
   placeholder?: string
   autoComplete?: string
+  optional?: boolean
   type?: "text" | "email" | "tel" | "password" | "checkbox"
 }

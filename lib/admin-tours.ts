@@ -359,7 +359,7 @@ export const ADMIN_PAGE_TOURS: AdminPageTour[] = [
         element: TABS,
         title: "Account types",
         description: list([
-          "<strong>Customers</strong> and <strong>Artisans</strong>.",
+          "<strong>All</strong>, <strong>Customers</strong> and <strong>Artisans</strong>.",
           "<strong>Customer and Artisan</strong>: one account with both sides. They switch sides from their account menu.",
           "<strong>Staff</strong>: the team. Staff are managed in Settings → Staff, not here.",
           "<strong>Deactivated</strong>: accounts that can't sign in.",
@@ -367,8 +367,11 @@ export const ADMIN_PAGE_TOURS: AdminPageTour[] = [
       },
       {
         element: SEARCH,
-        title: "Search",
-        description: p("Type a name, email, phone number or area. It searches the tab you're on."),
+        title: "Referral code and search",
+        description: p(
+          "Pick a marketer's <strong>Referral Code</strong> to see only the people they signed up. Use the All tab for their total: someone with both sides is counted once there.",
+          "To search the tab you're on, type a name, email, phone number, area or code.",
+        ),
       },
       {
         element: TABLE,
@@ -633,16 +636,19 @@ export const ADMIN_PAGE_TOURS: AdminPageTour[] = [
       {
         element: PAGE_HEADER,
         title: "Settings",
-        description: p("Your own details and password, the staff list, and every guide in the console."),
+        description: p("Your own details and password, the staff and marketer lists, and every guide in the console."),
       },
       {
         element: TABS,
-        title: "Three tabs",
+        title: "Four tabs",
         description: list([
           "<strong>My Profile</strong>: your name, phone and photo (other staff see your name on what you settle) and your <strong>password</strong>. If you were given a temporary password, change it now.",
           isAdmin
             ? "<strong>Staff</strong>: add team members with <strong>Add Staff</strong> (they're emailed a temporary password), change roles between Admin and Support, or deactivate someone who left."
             : "<strong>Staff</strong>: who's on the team. Only Admins can add or change staff.",
+          isAdmin
+            ? "<strong>Marketers</strong>: add the people who sign up users in the field. Each gets a 6-digit referral code; their signups are counted here."
+            : "<strong>Marketers</strong>: the people who sign up users in the field, their codes and signups. Only Admins can add or change them.",
           "<strong>Guides</strong>: replay the console tour or any page's guide.",
         ]),
       },

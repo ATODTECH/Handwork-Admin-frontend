@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import {
   Combobox,
   ComboboxChip,
@@ -31,7 +32,13 @@ interface BaseProps<V extends string | number> extends Omit<FieldFrameProps, "cl
 
 type ComboboxFieldProps<V extends string | number> = BaseProps<V> &
   (
-    | { multiple: true, value: V[], onValueChange: (value: V[]) => void }
+    | {
+        multiple: true
+        value: V[]
+        onValueChange: (value: V[]) => void
+        /** Text options only: also offer whatever is typed, when it isn't in the list */
+        creatable?: V extends string ? boolean : never
+      }
     | { multiple?: false, value: V | null, onValueChange: (value: V | null) => void }
   )
 
@@ -43,13 +50,21 @@ const ComboboxField = <V extends string | number>(props: ComboboxFieldProps<V>) 
   const { name, label, description, error, touched, options, placeholder, emptyText = "No matches found.", disabled, onTouch } = props
   const anchor = useComboboxAnchor()
   const showError = isFieldInvalid({ error, touched })
+  const [typed, setTyped] = useState("")
+  const creatable = props.multiple && props.creatable
+  // Picked earlier but not in the list
+  const custom = creatable ? props.value.filter((value) => !options.some((option) => option.value === value)) : []
+  const known = custom.length ? [...options, ...custom.map((value) => ({ value, label: String(value) }))] : options
+  const newText = typed.trim().replace(/\s+/g, " ")
+  const canAdd = creatable && newText && !known.some((option) => option.label.toLowerCase() === newText.toLowerCase())
+  const items = canAdd ? [...known, { value: newText as V, label: `Add "${newText}"` }] : known
   const controlProps = {
     id: name,
     "aria-invalid": showError,
     "aria-describedby": showError ? fieldErrorId(name) : undefined,
   }
   const shared = {
-    items: options,
+    items,
     itemToStringLabel: toLabel<V>,
     isItemEqualToValue: isSameOption<V>,
     disabled,
@@ -77,7 +92,8 @@ const ComboboxField = <V extends string | number>(props: ComboboxFieldProps<V>) 
         <Combobox
           {...shared}
           multiple
-          value={options.filter((option) => props.value.includes(option.value))}
+          onInputValueChange={setTyped}
+          value={known.filter((option) => props.value.includes(option.value))}
           onValueChange={(selected: ComboboxOption<V>[]) => props.onValueChange(selected.map((option) => option.value))}
         >
           <ComboboxChips ref={anchor} className="min-h-11">

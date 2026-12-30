@@ -38,6 +38,19 @@ export const userColumns = (onView: (user: AdminUser) => void) =>
       cell: ({ row: { original } }) => formatLocation(original) ?? "Not set",
     }),
     column.display({
+      id: "referral",
+      header: "Referral Code",
+      cell: ({ row: { original: { referral } } }) =>
+        referral ? (
+          <div className="flex flex-col">
+            <span className="font-medium text-hw-grey-900 tabular-nums">{referral.code}</span>
+            <span className="max-w-40 truncate text-xs text-hw-grey-500">{referral.owner}</span>
+          </div>
+        ) : (
+          <span className="text-hw-grey-500">None</span>
+        ),
+    }),
+    column.display({
       id: "bookings",
       header: "Bookings",
       meta: { cellClassName: "text-hw-grey-700 tabular-nums" },

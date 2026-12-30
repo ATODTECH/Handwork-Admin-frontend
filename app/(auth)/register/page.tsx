@@ -9,7 +9,7 @@ export const metadata = siteMetadata({
 
 const REFERRAL_CODE = /^[A-Za-z0-9]{4,12}$/
 
-/** `?role=artisan` for professionals; `?ref=CODE` from a friend's invite link */
+/** `?role=artisan` for professionals; `?ref=CODE` from an invite link (a friend's or a marketer's) */
 const Register = async ({ searchParams }: { searchParams: Promise<{ role?: string, ref?: string }> }) => {
   const { role, ref } = await searchParams
   const referralCode = ref && REFERRAL_CODE.test(ref) ? ref.toUpperCase() : undefined

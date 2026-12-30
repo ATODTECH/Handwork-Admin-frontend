@@ -15,6 +15,9 @@ export const ROUTES = {
   settings: "/admin/dashboard/settings",
 } as const
 
+/** Users who signed up with a referral code */
+export const usersByCodeRoute = (code: string) => `${ROUTES.users}?code=${encodeURIComponent(code)}`
+
 /**
  * Customer/artisan account routes
  */
@@ -100,5 +103,5 @@ export const PAGE_HEADINGS: Record<string, { title: string, description?: string
   [ROUTES.reports]: { title: "Reports", description: "How the marketplace is doing: money, bookings, requests and sign-ups by month, compared with the period before. Months are Lagos months; money counts jobs once the artisan is paid." },
   [ROUTES.support]: { title: "Support", description: "Help requests customers and artisans send from their dashboard. Replies reach them in the app and by email. (Website contact-form messages go to the website's email inbox.)" },
   [ROUTES.notifications]: { title: "Notifications", description: "What's waiting on staff across the console (artisans to review, problems, payouts and reports) and what happened recently." },
-  [ROUTES.settings]: { title: "Settings", description: "Your profile and password, and who on your team can use the admin console." },
+  [ROUTES.settings]: { title: "Settings", description: "Your profile and password, your team, and your field marketers." },
 }
