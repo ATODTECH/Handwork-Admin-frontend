@@ -4,7 +4,7 @@ export const SITE_CONTACT = {
   hours: { days: "Monday to Saturday", time: "8:00 AM to 5:30 PM (WAT)" },
   email: "support@handworkexpert.com",
   city: "Lagos, Nigeria",
-  address: "No 40, Babs-Williams Close, off San bus stop, Lekki",
+  address: "67 Iju Rd, Pen-Cinema, Lagos 101232",
 }
 
 /** The phone number also takes WhatsApp messages; its links want digits only */
